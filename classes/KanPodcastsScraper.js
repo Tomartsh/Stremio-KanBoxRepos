@@ -8,6 +8,16 @@ const {
 } = require("./constants.js");
 const BaseScraper = require("./BaseScraper.js");
 const { rethrowIfKanBlocked } = require("./kanSession.js");
+const {
+    KIDS_SUBTYPE,
+    ADULT_SUBTYPE,
+    normalizePodcastTitle,
+    parseKidsShowCards,
+    mergeKidsShows,
+    matchKidsShows,
+    subtypeForAdultSeries,
+    extractDatePublished
+} = require("./kanKidsPodcasts.js");
 
 const log4js = require("log4js");
 var logger = log4js.getLogger("KanPodcastsScraper");
@@ -23,6 +33,36 @@ class KanPodcastsScraper extends BaseScraper {
 
         // Initialize KanPodcasts-specific properties
         this._kanPodcastsJSONObj = {};
+
+        // Normalized titles of the kids shows found this run (Set), or null
+        // when the kids lobby could not be read.
+        this._kidsTitles = null;
+    }
+
+    /**
+     * Origin of a series page, so links on a kankids.org.il page are made
+     * absolute against kankids.org.il and not kan.org.il.
+     */
+    baseUrlFor(pageUrl) {
+        try {
+            const { origin } = new URL(pageUrl);
+            if (origin && origin !== "null") return origin;
+        } catch (error) {
+            // A relative or empty URL is a kan.org.il page.
+        }
+        return KAN_BASE_URL;
+    }
+
+    /**
+     * Subtype published for this series by the previous run, "p" when the
+     * catalog predates subtype or has no such series. null: no index.
+     */
+    publishedSubtype(seriesId) {
+        const index = this._seriesIndex;
+        if (!index || !index.byId) return null;
+        const record = index.byId.get(String(seriesId));
+        if (!record || !record.series) return null;
+        return record.series.subtype || ADULT_SUBTYPE;
     }
 
     /**
@@ -66,7 +106,7 @@ class KanPodcastsScraper extends BaseScraper {
             // Extract episode link for comparison
             const episodeLinkElem = firstEpisodeElem.querySelector("a.card-body");
             const episodeLink = episodeLinkElem?.getAttribute("href") || "";
-            const fullEpisodeLink = episodeLink.startsWith("/") ? KAN_BASE_URL + episodeLink : episodeLink;
+            const fullEpisodeLink = episodeLink.startsWith("/") ? this.baseUrlFor(pageUrl) + episodeLink : episodeLink;
 
             // Compare with stored last_episode_id
             if (state.last_episode_id && state.last_episode_id === fullEpisodeLink) {
@@ -89,11 +129,140 @@ class KanPodcastsScraper extends BaseScraper {
      * Main scraping logic - required by BaseScraper
      */
     async crawlContent() {
-        // Crawl regular podcasts
-        await this.crawlPodcasts(PODCASTS.KAN_CATEGORIES, "p", "Podcasts");
+        // 1. The kids shows, from the kids podcasts lobby. null: not readable.
+        const kidsShows = await this.discoverKidsShows();
+        this._kidsTitles = kidsShows
+            ? new Set(kidsShows.map((show) => normalizePodcastTitle(show.title)).filter(Boolean))
+            : null;
 
-        // Crawl kids podcasts (commented out in original)
-        //await this.crawlPodcasts(PODCASTS.KAN_CHILDREN_CATEGORIES, "h", "Podcasts");
+        // 2. The Kan podcasts. A series whose title is a kids show is
+        //    published as "h" (הסכתים לילדים) and not "p".
+        const adultSeries = await this.crawlPodcasts(PODCASTS.KAN_CATEGORIES, ADULT_SUBTYPE, "Podcasts");
+
+        // 3. A kids show with no Kan podcast of the same title is scraped
+        //    from the kids site. Only when the Kan list was read in full,
+        //    or every show would look unmatched.
+        if (kidsShows && adultSeries && !this._listingIncomplete) {
+            await this.crawlUnmatchedKidsShows(kidsShows, adultSeries);
+        } else if (kidsShows && !adultSeries) {
+            logger.warn("crawlContent => Kan podcast list unavailable, skipping kids-only shows");
+        }
+    }
+
+    /**
+     * Kids shows from the lobby (first 8) plus the "load more" endpoint,
+     * page after page until a page adds nothing new.
+     * @returns {Promise<Array|null>} shows, or null when the lobby or a
+     * page could not be read. null keeps the previously published subtypes.
+     */
+    async discoverKidsShows() {
+        try {
+            const lobby = await this.fetchCatalogDocument(PODCASTS.KIDS_LOBBY_URL, false);
+            if (lobby.timeout || !lobby.doc) {
+                logger.warn("discoverKidsShows => Kids podcasts lobby not available, keeping published kids subtypes");
+                return null;
+            }
+            const lists = [parseKidsShowCards(lobby.doc, { base: PODCASTS.KIDS_BASE_URL })];
+            if (lists[0].length === 0) {
+                logger.warn("discoverKidsShows => No shows on the kids lobby (page layout changed?), keeping published kids subtypes");
+                return null;
+            }
+
+            let known = lists[0].length;
+            for (let page = 1; page <= PODCASTS.KIDS_MAX_RECOMMENDED_PAGES; page++) {
+                const loaded = await this.fetchCatalogDocument(PODCASTS.KIDS_GET_RECOMMENDED_URL, false, {
+                    nodeId: PODCASTS.KIDS_LOBBY_NODE_ID,
+                    currentPageNumber: page,
+                    itemsPerPage: PODCASTS.KIDS_ITEMS_PER_PAGE,
+                    componentItemsToSkip: 0,
+                    componentItemsToTake: 2147483647
+                });
+                if (loaded.timeout || !loaded.doc) {
+                    logger.warn(`discoverKidsShows => Page ${page} of the kids shows not available, keeping published kids subtypes`);
+                    return null;
+                }
+                lists.push(parseKidsShowCards(loaded.doc, { base: PODCASTS.KIDS_BASE_URL }));
+                const total = mergeKidsShows(...lists).length;
+                if (total === known) break; // nothing new: the last page was empty
+                known = total;
+            }
+
+            const shows = mergeKidsShows(...lists);
+            logger.info(`discoverKidsShows => Found ${shows.length} kids shows`);
+            return shows;
+        } catch (error) {
+            rethrowIfKanBlocked(error);
+            logger.warn(`discoverKidsShows => ${error.message}, keeping published kids subtypes`);
+            return null;
+        }
+    }
+
+    /**
+     * Scrape the kids shows that no Kan podcast series matches, from
+     * kankids.org.il, as subtype "h".
+     */
+    async crawlUnmatchedKidsShows(kidsShows, adultSeries) {
+        const { matched, unmatched } = matchKidsShows(
+            kidsShows,
+            adultSeries.map((series) => ({ id: series.id, title: series.title }))
+        );
+        logger.info(`crawlUnmatchedKidsShows => ${matched.length} kids shows match a Kan podcast, ${unmatched.length} do not`);
+        if (unmatched.length === 0) return;
+
+        await this.processBatch(
+            unmatched,
+            async (show) => this.processKidsOnlyShow(show),
+            "podcast-series (kids only)"
+        );
+    }
+
+    async processKidsOnlyShow(show) {
+        const pageUrl = show.url;
+        const stremioId = this.seriesIdFor(pageUrl, PODCASTS.SUBPREFIX_KIDS, show.title);
+        logger.debug(`processKidsOnlyShow => ${show.title} (StremioID: ${stremioId})`);
+
+        if (this.isIncrementalMode() && this.publishedSubtype(stremioId) === KIDS_SUBTYPE) {
+            const shouldScrape = await this.shouldScrapeSeriesQuickCheck(stremioId, show.title, pageUrl);
+            if (!shouldScrape) return null;
+        }
+
+        return this.scrapeAndStoreSeries({
+            stremioId,
+            title: show.title,
+            description: show.description || "",
+            pageUrl,
+            programId: show.id,
+            posterUrl: show.poster || "",
+            subType: KIDS_SUBTYPE,
+            type: "Podcasts",
+            afterEpisodes: (episodes) => this.addKidsEpisodeDates(episodes)
+        });
+    }
+
+    /**
+     * Kids listing cards have no li.date-local. Read datePublished from the
+     * newest episodes' JSON-LD (bounded, one request each) and order by it.
+     */
+    async addKidsEpisodeDates(episodes) {
+        const limit = Math.min(episodes.length, PODCASTS.KIDS_DATE_LOOKUP_LIMIT);
+        for (let i = 0; i < limit; i++) {
+            const episode = episodes[i];
+            if (episode.released || !episode.episodeLink) continue;
+            try {
+                const loaded = await this.fetchCatalogDocument(episode.episodeLink, false);
+                if (loaded.timeout || !loaded.doc) continue;
+                episode.released = extractDatePublished(loaded.doc);
+            } catch (error) {
+                rethrowIfKanBlocked(error);
+                logger.debug(`addKidsEpisodeDates => ${episode.episodeLink}: ${error.message}`);
+            }
+        }
+        // Dated episodes first, newest first. The undated tail keeps listing order.
+        const time = (episode) => (episode.released ? new Date(episode.released).getTime() : 0);
+        return episodes
+            .map((episode, order) => ({ episode, order }))
+            .sort((a, b) => (time(b.episode) - time(a.episode)) || (a.order - b.order))
+            .map((entry) => entry.episode);
     }
 
     /**
@@ -105,6 +274,7 @@ class KanPodcastsScraper extends BaseScraper {
      * @param {string} categoryId - The category ID to fetch (regular or kids)
      * @param {string} subType - The subtype identifier ("p" for regular, "h" for kids)
      * @param {string} type - The content type (usually "series")
+     * @returns {Promise<Array|null>} the series list, null when it could not be read
      */
     async crawlPodcasts(categoryId, subType, type){
         logger.trace(`crawlPodcasts => Entering (category: ${categoryId}, subType: ${subType})`);
@@ -117,12 +287,12 @@ class KanPodcastsScraper extends BaseScraper {
             logger.debug(`crawlPodcasts => Found ${seriesList.length} series.`);
         } catch (error) {
             logger.error(`crawlPodcasts => Error cannot get series list for category ${categoryId}:`, error);
-            return;
+            return null;
         }
 
         if (!Array.isArray(seriesList) || seriesList.length === 0) {
             logger.warn(`crawlPodcasts => No series returned from mobile API for category ${categoryId}`);
-            return;
+            return null;
         }
 
         // Filter out invalid series before processing
@@ -143,6 +313,7 @@ class KanPodcastsScraper extends BaseScraper {
         );
 
         logger.trace(`crawlPodcasts => Exiting (category: ${categoryId})`);
+        return validSeriesList;
     }
 
     /**
@@ -158,24 +329,60 @@ class KanPodcastsScraper extends BaseScraper {
         const stremioId = this.seriesIdFor(pageUrl, PODCASTS.SUBPREFIX, title);
         const podcastImageUrl = series.media_group?.[0]?.media_item?.[0]?.src || "";
 
-        logger.debug(`processOneSeries => Processing: ${title} (OriginalID: ${programId}, StremioID: ${stremioId})`);
+        // A kids show is published as "h", every other Kan podcast as "p".
+        const published = this.publishedSubtype(stremioId);
+        const effectiveSubType = subType === ADULT_SUBTYPE
+            ? subtypeForAdultSeries(title, this._kidsTitles, published)
+            : subType;
+        // The episodes did not change, but the subtype did (a show moved
+        // to or from the kids list). Publish it again even if the quick
+        // check below would skip it.
+        const subtypeChanged = published !== null && published !== effectiveSubType;
+
+        logger.debug(`processOneSeries => Processing: ${title} (OriginalID: ${programId}, StremioID: ${stremioId}, subtype: ${effectiveSubType})`);
 
         // In incremental mode, do a quick check first
-        if (this.isIncrementalMode()) {
+        if (this.isIncrementalMode() && !subtypeChanged) {
             const shouldScrape = await this.shouldScrapeSeriesQuickCheck(stremioId, title, pageUrl);
             if (!shouldScrape) {
                 logger.debug(`processOneSeries => Skipping unchanged series: ${title}`);
                 return null;
             }
         }
+        if (subtypeChanged) {
+            logger.info(`processOneSeries => ${title}: subtype ${published} -> ${effectiveSubType}, scraping again`);
+        }
 
+        return this.scrapeAndStoreSeries({
+            stremioId,
+            title,
+            description,
+            pageUrl,
+            programId,
+            posterUrl: podcastImageUrl,
+            subType: effectiveSubType,
+            type
+        });
+    }
+
+    /**
+     * Scrape one series' episode pages and add the series to the catalog.
+     * @param {object} info - stremioId, title, description, pageUrl, programId,
+     *   posterUrl, subType, type; afterEpisodes(episodes) may return a changed list.
+     */
+    async scrapeAndStoreSeries(info) {
+        const { stremioId, title, description, pageUrl, programId, posterUrl, subType, type } = info;
         try {
             const episodeResult = await this.getEpisodes(programId, pageUrl);
             if (episodeResult && episodeResult.failed) {
                 this.noteFailedSeries({ id: stremioId, link: pageUrl, name: title });
                 return null;
             }
-            const episodes = Array.isArray(episodeResult) ? episodeResult : [];
+            let episodes = Array.isArray(episodeResult) ? episodeResult : [];
+            if (episodes.length > 0 && typeof info.afterEpisodes === "function") {
+                episodes = (await info.afterEpisodes(episodes)) || episodes;
+            }
+            const podcastImageUrl = posterUrl || episodes.find((ep) => ep.thumbnail)?.thumbnail || "";
 
             if (episodes.length > 0) {
                 logger.debug(`processOneSeries => Found ${episodes.length} episodes for ${title}`);
@@ -325,6 +532,7 @@ class KanPodcastsScraper extends BaseScraper {
         logger.debug(`getEpisodes => Scraping episodes from: ${pageUrl}`);
 
         try {
+            const baseUrl = this.baseUrlFor(pageUrl);
             const allEpisodes = [];
             const seenEpisodeLinks = new Set(); // Track unique episodes to detect duplicates
 
@@ -382,7 +590,7 @@ class KanPodcastsScraper extends BaseScraper {
 
                 for (const episodeElem of episodeElements) {
                     try {
-                        const episode = await this.parseEpisodeElement(episodeElem, programId);
+                        const episode = await this.parseEpisodeElement(episodeElem, programId, baseUrl);
                         if (episode) {
                             // Check if this episode is already in our list (by episodeLink)
                             if (seenEpisodeLinks.has(episode.episodeLink)) {
@@ -442,7 +650,7 @@ class KanPodcastsScraper extends BaseScraper {
      * NOTE: Stream URLs are NOT fetched during scraping to avoid Cloudflare rate limiting.
      * The episodeLink is stored and streams are resolved on-demand when user plays.
      */
-    async parseEpisodeElement(episodeElem, programId) {
+    async parseEpisodeElement(episodeElem, programId, baseUrl = KAN_BASE_URL) {
         logger.trace(`parseEpisodeElement => Parsing episode element`);
 
         try {
@@ -461,7 +669,7 @@ class KanPodcastsScraper extends BaseScraper {
 
             // Make link absolute
             if (episodeLink.startsWith("/")) {
-                episodeLink = KAN_BASE_URL + episodeLink;
+                episodeLink = baseUrl + episodeLink;
             }
 
             // Extract title - titles are in h3 elements
@@ -488,7 +696,7 @@ class KanPodcastsScraper extends BaseScraper {
             // Extract image
             const imgElem = episodeElem.querySelector("img.img-full");
             const episodeImgUrl = imgElem
-                ? utils.getImageFromUrl(imgElem.getAttribute("src"), "p")
+                ? utils.getImageFromUrl(imgElem.getAttribute("src"), baseUrl === PODCASTS.KIDS_BASE_URL ? "k" : "p")
                 : "";
 
             // Extract description
