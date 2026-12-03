@@ -278,7 +278,16 @@ module.exports = {
         BASE_MOB_API: 'https://mobapi.kan.org.il/api/mobile/subClass',
         URL: "https://www.kan.org.il/lobby/podcasts-lobby/",
         KAN_CATEGORIES: "4451", 
-        KAN_CHILDREN_CATEGORIES: "4562",
+        // Kids podcasts: the lobby lists the first 8 shows, the load-more endpoint the rest.
+        // The old mobile category (4562) no longer returns anything.
+        KIDS_BASE_URL: "https://www.kankids.org.il",
+        KIDS_LOBBY_URL: "https://www.kankids.org.il/lobby-kids/podcasts-kids/",
+        KIDS_GET_RECOMMENDED_URL: "https://www.kankids.org.il/umbraco/surface/RecommendedPodcast/GetRecommended",
+        KIDS_LOBBY_NODE_ID: "419086",
+        KIDS_ITEMS_PER_PAGE: 8,
+        KIDS_MAX_RECOMMENDED_PAGES: 20,
+        KIDS_DATE_LOOKUP_LIMIT: 30,
+        SUBPREFIX_KIDS: "kidspodcasts",
         SUBPREFIX: "podcasts",
         USER_AGENT: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36'
     },

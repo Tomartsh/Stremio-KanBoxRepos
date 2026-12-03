@@ -120,6 +120,8 @@ Check if the server is running.
 | reshet | Reshet (Channel 13) | TV Series | |
 | livetv | Various | Live TV | |
 
+`kanPodcasts` also reads the kids podcasts lobby (`/lobby-kids/podcasts-kids/` and its load-more endpoint). A kids show is matched to the Kan podcast of the same title, and that series is published with subtype `h` (הסכתים לילדים) instead of `p`. A kids show with no Kan podcast is scraped from kankids.org.il. If the kids lobby cannot be read, series already published as `h` stay `h`.
+
 ## Environment Variables
 
 Create `classes/.env`:
