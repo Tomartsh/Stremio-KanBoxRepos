@@ -149,6 +149,26 @@ CREATE INDEX IF NOT EXISTS idx_scrape_state_lookup ON scrape_state(scraper_name,
 CREATE INDEX IF NOT EXISTS idx_scrape_state_last_scraped ON scrape_state(last_scraped_at);
 CREATE INDEX IF NOT EXISTS idx_scrape_state_series ON scrape_state(series_id);
 
+
+-- ============================================================================
+-- DB VERSION TABLE (dedicated catalog marker for the addon daily check)
+-- ============================================================================
+-- Scrapers bump this row after a successful publish. The addon reads it at
+-- 12:00 Asia/Jerusalem and reloads the catalog only when version changed.
+-- Apply this section on the live database before the addon check can work.
+-- Do not rely on series.updated_at for this signal.
+
+CREATE TABLE IF NOT EXISTS db_version (
+    id TEXT PRIMARY KEY,
+    version BIGINT NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    source TEXT
+);
+
+INSERT INTO db_version (id, version)
+VALUES ('catalog', 0)
+ON CONFLICT (id) DO NOTHING;
+
 -- ============================================================================
 -- FUNCTIONS AND TRIGGERS
 -- ============================================================================
@@ -163,6 +183,24 @@ BEGIN
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
+
+-- Atomically increment the catalog marker. Called by classes/DbVersion.js.
+CREATE OR REPLACE FUNCTION bump_db_version(p_source TEXT DEFAULT NULL)
+RETURNS TABLE(id TEXT, version BIGINT, updated_at TIMESTAMPTZ, source TEXT)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN QUERY
+    INSERT INTO db_version (id, version, updated_at, source)
+    VALUES ('catalog', 1, NOW(), p_source)
+    ON CONFLICT (id) DO UPDATE
+        SET version = db_version.version + 1,
+            updated_at = NOW(),
+            source = COALESCE(EXCLUDED.source, db_version.source)
+    RETURNING db_version.id, db_version.version, db_version.updated_at, db_version.source;
+END;
+$$;
 
 -- Triggers to auto-update updated_at
 DROP TRIGGER IF EXISTS update_scrape_state_updated_at ON scrape_state;
@@ -200,6 +238,7 @@ GRANT SELECT ON TABLE streams TO anon, authenticated, service_role;
 -- authenticated keeps SELECT. service_role keeps SELECT here and writes below.
 GRANT SELECT ON TABLE sync_logs TO authenticated, service_role;
 GRANT SELECT ON TABLE scrape_state TO authenticated, service_role;
+GRANT SELECT ON TABLE db_version TO anon, authenticated, service_role;
 
 -- Clear anon if a previous run of this script, or the pre-30 Oct 2026
 -- Supabase default privileges, already granted Data API access. REVOKE is a
@@ -207,6 +246,7 @@ GRANT SELECT ON TABLE scrape_state TO authenticated, service_role;
 -- older default granted SELECT, INSERT, UPDATE, and DELETE together.
 REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLE sync_logs FROM anon;
 REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLE scrape_state FROM anon;
+REVOKE INSERT, UPDATE, DELETE ON TABLE db_version FROM anon;
 
 -- Service role write access (for scraper updates)
 GRANT INSERT, UPDATE, DELETE ON TABLE series TO service_role;
@@ -214,6 +254,7 @@ GRANT INSERT, UPDATE, DELETE ON TABLE videos TO service_role;
 GRANT INSERT, UPDATE, DELETE ON TABLE streams TO service_role;
 GRANT INSERT, UPDATE, DELETE ON TABLE sync_logs TO service_role;
 GRANT INSERT, UPDATE, DELETE ON TABLE scrape_state TO service_role;
+GRANT INSERT, UPDATE, DELETE ON TABLE db_version TO service_role;
 
 -- SERIAL / BIGSERIAL inserts that omit the id call nextval() on the backing
 -- sequence. nextval() requires USAGE. service_role is the only role that
@@ -223,6 +264,9 @@ GRANT INSERT, UPDATE, DELETE ON TABLE scrape_state TO service_role;
 GRANT USAGE, SELECT ON SEQUENCE streams_id_seq TO service_role;
 GRANT USAGE, SELECT ON SEQUENCE sync_logs_id_seq TO service_role;
 GRANT USAGE, SELECT ON SEQUENCE scrape_state_id_seq TO service_role;
+
+REVOKE ALL ON FUNCTION bump_db_version(TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION bump_db_version(TEXT) TO service_role;
 
 -- Defaults for objects created later by the role running this script.
 -- They do not change the tables above, and a new table still needs its own
@@ -267,6 +311,7 @@ USING (true);
 -- Enable RLS for sync_logs and scrape_state
 ALTER TABLE sync_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE scrape_state ENABLE ROW LEVEL SECURITY;
+ALTER TABLE db_version ENABLE ROW LEVEL SECURITY;
 
 -- Policies: service role only (internal scraper use)
 DROP POLICY IF EXISTS "Service role can manage sync_logs" ON sync_logs;
@@ -279,6 +324,19 @@ WITH CHECK (true);
 DROP POLICY IF EXISTS "Service role can manage scrape_state" ON scrape_state;
 CREATE POLICY "Service role can manage scrape_state"
 ON scrape_state FOR ALL
+TO service_role
+USING (true)
+WITH CHECK (true);
+
+-- Addon (anon key) may only read the marker. Scrapers write via service_role.
+DROP POLICY IF EXISTS "Enable read access for all users on db_version" ON db_version;
+CREATE POLICY "Enable read access for all users on db_version"
+ON db_version FOR SELECT
+USING (true);
+
+DROP POLICY IF EXISTS "Service role can manage db_version" ON db_version;
+CREATE POLICY "Service role can manage db_version"
+ON db_version FOR ALL
 TO service_role
 USING (true)
 WITH CHECK (true);
