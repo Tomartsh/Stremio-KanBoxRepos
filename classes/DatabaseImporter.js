@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const utils = require('./utilities.js');
 const { LOG4JS } = require('./constants');
+const { bumpDbVersion } = require('./DbVersion.js');
 
 const log4js = require('log4js');
 
@@ -45,6 +46,21 @@ class DatabaseImporter {
     }
 
     /**
+     * Bump the dedicated catalog marker after a successful import.
+     * A missing table or RPC must not fail the import itself.
+     */
+    async _bumpAfterPublish() {
+        try {
+            const marker = await bumpDbVersion(this.db, 'import');
+            logger.info(`DatabaseImporter => db_version is now ${marker.version}`);
+            return marker;
+        } catch (error) {
+            logger.error(`DatabaseImporter => Failed to bump db_version: ${error.message}`);
+            return null;
+        }
+    }
+
+    /**
      * Import all JSON files from build directory
      */
     async importAll() {
@@ -63,6 +79,7 @@ class DatabaseImporter {
 
             this.results.endTime = new Date();
             this.logResults();
+            await this._bumpAfterPublish();
 
         } catch (error) {
             logger.error('DatabaseImporter => Fatal error during import:', error);

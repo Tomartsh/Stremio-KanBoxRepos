@@ -4,6 +4,7 @@ const log4js = require('log4js');
 const { LOG4JS } = require('./constants');
 const DeltaUpdater = require('./DeltaUpdater.js');
 const { seriesLatestEpisodeDate } = require('./educationalRelease.js');
+const { bumpDbVersion, incrementalHasChanges } = require('./DbVersion.js');
 
 log4js.configure({
     appenders: {
@@ -22,11 +23,29 @@ log4js.configure({
 const logger = log4js.getLogger("DatabaseUpdater");
 
 class DatabaseUpdater {
-    constructor() {
-        this.supabase = createClient(
+    constructor(options = {}) {
+        this.supabase = options.supabase || createClient(
             process.env.SUPABASE_URL,
             process.env.SUPABASE_SERVICE_ROLE_KEY
         );
+        this.bumpDbVersion = options.bumpDbVersion || bumpDbVersion;
+        this.createDeltaUpdater = options.createDeltaUpdater || ((log) => new DeltaUpdater(log));
+    }
+
+    /**
+     * Bump the dedicated catalog marker after a successful publish.
+     * A missing table or RPC must not fail the scrape itself.
+     * @param {string} scraper
+     */
+    async _bumpAfterPublish(scraper) {
+        try {
+            const marker = await this.bumpDbVersion(this.supabase, scraper);
+            logger.info(`DatabaseUpdater => db_version is now ${marker.version}`);
+            return marker;
+        } catch (error) {
+            logger.error(`DatabaseUpdater => Failed to bump db_version: ${error.message}`);
+            return null;
+        }
     }
 
     /**
@@ -215,6 +234,8 @@ class DatabaseUpdater {
             logger.info(`   Videos: ${videosInserted} (prepared: ${videosToInsert.length})`);
             logger.info(`   Streams: ${streamsToInsert.length}`);
 
+            await this._bumpAfterPublish(scraper);
+
             return {
                 success: true,
                 series: seriesToInsert.length,
@@ -241,8 +262,14 @@ class DatabaseUpdater {
         logger.info(`DatabaseUpdater => Starting incremental update for ${scraper}...`);
 
         try {
-            const deltaUpdater = new DeltaUpdater(logger);
+            const deltaUpdater = this.createDeltaUpdater(logger);
             const result = await deltaUpdater.updateIncrementally(scraper, jsonData, deltaTracker);
+
+            if (incrementalHasChanges(result)) {
+                await this._bumpAfterPublish(scraper);
+            } else {
+                logger.info(`DatabaseUpdater => Incremental update for ${scraper} made no changes; db_version left unchanged`);
+            }
 
             return {
                 success: true,
