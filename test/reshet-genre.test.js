@@ -64,11 +64,22 @@ function scraperWith(fetchData) {
     scraper.tmdbHelper.searchTMDBSeries = async () => null;
     scraper.previousCatalogRemote = false;
     const original = utils.fetchData;
+    const originalResult = utils.fetchDataResult;
     utils.fetchData = fetchData;
+    utils.fetchDataResult = async (url, asJson, params, headers) => {
+        try {
+            const doc = await fetchData(url, asJson, params, headers);
+            return { doc: doc == null ? null : doc, timeout: false, error: null };
+        } catch (error) {
+            const timeout = /timeout/i.test(String(error && error.message));
+            return { doc: null, timeout: timeout, error: error };
+        }
+    };
     return {
         scraper: scraper,
         restore: () => {
             utils.fetchData = original;
+            utils.fetchDataResult = originalResult;
         }
     };
 }

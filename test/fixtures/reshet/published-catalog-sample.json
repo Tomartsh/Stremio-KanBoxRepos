@@ -1,0 +1,160 @@
+{
+  "source": "output/stremio-reshet.zip",
+  "timestamp": "2026-12-08T22:50:22.197Z",
+  "seriesCount": 269,
+  "videoCount": 13503,
+  "drops": [
+    {
+      "id": "il_reshet_million_drop_902985840",
+      "name": "אל תפילו את המיליון",
+      "link": "https://13tv.co.il/all-shows/million-drop-902985840",
+      "videos": 83,
+      "streamUrls": 0
+    },
+    {
+      "id": "il_reshet_netali_and_almog",
+      "name": "נטעלי ואלמוג",
+      "link": "https://13tv.co.il/all-shows/netali-and-almog",
+      "videos": 68,
+      "streamUrls": 68
+    },
+    {
+      "id": "il_reshet_haolamhaboker_shishi",
+      "name": "העולם הבוקר בשישי",
+      "link": "https://13tv.co.il/all-shows/haolamhaboker-shishi",
+      "videos": 57,
+      "streamUrls": 57
+    },
+    {
+      "id": "il_reshet_the_x_factor_israel_902985987",
+      "name": "The X Factor ישראל",
+      "link": "https://13tv.co.il/all-shows/the-x-factor-israel-902985987",
+      "videos": 35,
+      "streamUrls": 0
+    },
+    {
+      "id": "il_reshet_peking_express",
+      "name": "פקין אקספרס",
+      "link": "https://13tv.co.il/all-shows/peking-express",
+      "videos": 35,
+      "streamUrls": 0
+    },
+    {
+      "id": "il_reshet_ad_hachatuna_902985927",
+      "name": "עד החתונה",
+      "link": "https://13tv.co.il/all-shows/ad-hachatuna-902985927",
+      "videos": 25,
+      "streamUrls": 0
+    },
+    {
+      "id": "il_reshet_loving_anna",
+      "name": "לאהוב את אנה",
+      "link": "https://13tv.co.il/all-shows/loving-anna",
+      "videos": 23,
+      "streamUrls": 0
+    },
+    {
+      "id": "il_reshet_password",
+      "name": "פאסוורד",
+      "link": "https://13tv.co.il/all-shows/password",
+      "videos": 19,
+      "streamUrls": 0
+    }
+  ],
+  "samples": {
+    "withStreams": {
+      "id": "il_reshet_netali_and_almog",
+      "name": "נטעלי ואלמוג",
+      "link": "https://13tv.co.il/all-shows/netali-and-almog",
+      "type": "series",
+      "subtype": "r",
+      "publishedVideoCount": 68,
+      "meta": {
+        "id": "il_reshet_netali_and_almog",
+        "type": "series",
+        "name": "נטעלי ואלמוג",
+        "link": "https://13tv.co.il/all-shows/netali-and-almog",
+        "background": "https://media.reshet.tv/image/upload/v1711090256/uploads/2024/903987403.jpg",
+        "poster": "https://media.reshet.tv/image/upload/v1711090256/uploads/2024/903987403.jpg",
+        "posterShape": "poster",
+        "logo": "https://media.reshet.tv/image/upload/v1711090256/uploads/2024/903987403.jpg",
+        "description": "",
+        "genres": [
+          "תכניות אקטואליה"
+        ],
+        "videos": [
+          {
+            "reshetEpisodeId": "903897237",
+            "id": "il_reshet_netali_and_almog:1:1",
+            "name": "נטעלי ואלמוג 17.01.24 – התכנית המלאה",
+            "season": "1",
+            "episode": 1,
+            "description": "",
+            "thumbnail": "https://media3.reshet.tv/image/upload/t_vod-player-poster/v1705332603/uploads/2024/903894079.jpg",
+            "episodeLink": "https://13tv.co.il/all-shows/netali-and-almog/season-1/episode-903897237",
+            "streams": [
+              {
+                "url": "https://cdnapisec.kaltura.com/p/2748741/sp/2748741/playManifest/entryId/1_vdwqo9ka/flavorIds/1_8yg8xw4v,1_6rznwgo9,1_bqw0dzzw,1_ga5dreti,1_lyfrst3x,1_rzcwqsdk/deliveryProfileId/18022/protocol/https/format/applehttp/a.m3u8",
+                "name": "נטעלי ואלמוג 17.01.24 – התכנית המלאה"
+              }
+            ],
+            "released": "2024-01-16T22:00:00.000Z"
+          },
+          {
+            "reshetEpisodeId": "903899225",
+            "id": "il_reshet_netali_and_almog:1:2",
+            "name": "נטעלי ואלמוג 18.01.24 – התכנית המלאה",
+            "season": "1",
+            "episode": 2,
+            "description": "",
+            "thumbnail": "https://media3.reshet.tv/image/upload/t_vod-player-poster/v1705332603/uploads/2024/903894079.jpg",
+            "episodeLink": "https://13tv.co.il/all-shows/netali-and-almog/season-1/episode-903899225",
+            "streams": [
+              {
+                "url": "https://cdnapisec.kaltura.com/p/2748741/sp/2748741/playManifest/entryId/1_hdz8jva2/flavorIds/1_26ribda4,1_yg46xynb,1_7n89ll98,1_v1rwalrv,1_97xpajgu,1_ssd0lwwh/deliveryProfileId/18022/protocol/https/format/applehttp/a.m3u8",
+                "name": "נטעלי ואלמוג 18.01.24 – התכנית המלאה"
+              }
+            ],
+            "released": "2024-01-17T22:00:00.000Z"
+          }
+        ]
+      }
+    },
+    "withoutStreams": {
+      "id": "il_reshet_password",
+      "name": "פאסוורד",
+      "link": "https://13tv.co.il/all-shows/password",
+      "type": "series",
+      "subtype": "r",
+      "publishedVideoCount": 19,
+      "meta": {
+        "id": "il_reshet_password",
+        "type": "series",
+        "name": "פאסוורד",
+        "link": "https://13tv.co.il/all-shows/password",
+        "background": "https://media.reshet.tv/image/upload/v1693459228/uploads/2023/903693015.jpg",
+        "poster": "https://media.reshet.tv/image/upload/v1693459228/uploads/2023/903693015.jpg",
+        "posterShape": "poster",
+        "logo": "https://media.reshet.tv/image/upload/v1693459228/uploads/2023/903693015.jpg",
+        "description": "",
+        "genres": [
+          "שעשועונים"
+        ],
+        "videos": [
+          {
+            "reshetEpisodeId": "903693169",
+            "id": "il_reshet_password:1:1",
+            "name": "פאסוורד, עונה 1, פרק 1: הראל סקעת",
+            "season": "1",
+            "episode": 1,
+            "description": "משחק הטלוויזיה המצליח בארצות הברית נוחת בישראל - שני זוגות מתחרים ביניהם, מי יפצח ראשון את הסיסמה. לעזרת המתמודדים הגיע האורח המיוחד של הערב, אחד הזמרים הכי מוכ",
+            "thumbnail": "https://media3.reshet.tv/image/upload/t_vod-player-poster/v1693941747/uploads/2023/903701020.jpg",
+            "episodeLink": "https://13tv.co.il/all-shows/password/season-1/episode-903693169",
+            "streams": [],
+            "released": "2023-09-04T21:00:00.000Z"
+          }
+        ]
+      }
+    }
+  }
+}
