@@ -4,6 +4,12 @@
  * updateFromJSON deletes that scraper's Supabase rows before inserting, and
  * writeJSONToFile replaces the ZIP. A run that was blocked, or that kept the
  * series list while dropping episodes, must leave both alone.
+ *
+ * A confirmed removal is different from a scrape that lost episodes. The
+ * scraper records one only after a 404/410 or an empty VOD page, and only
+ * when the listing itself did not look like an outage. Those series may
+ * leave the catalog when the series-count and video-count limits still hold.
+ * Any loss that was not confirmed still refuses the publish.
  */
 
 const fs = require("fs");
@@ -143,6 +149,7 @@ function seriesVideoDrops(previous, counts) {
         drops.push({
             id,
             name: (next && next.name) || (prev && prev.name) || id,
+            link: (prev && prev.link) || (next && next.link) || "",
             previous: previousCount,
             current: currentCount
         });
@@ -155,6 +162,22 @@ function dropIsSevere(drop) {
     const lost = drop.previous - drop.current;
     if (drop.previous >= 3 && drop.current <= 1) return true;
     if (lost >= 3) return true;
+    return false;
+}
+
+/**
+ * A confirmed removal matches the published series id or its normalized
+ * link. The name is not enough: two shows can share one.
+ */
+function isConfirmedRemoval(drop, confirmedRemovals) {
+    const id = drop && drop.id != null ? String(drop.id) : "";
+    const link = normalizeSeriesLink(drop && drop.link);
+    for (const removal of confirmedRemovals || []) {
+        if (!removal || typeof removal !== "object") continue;
+        if (id && removal.id != null && String(removal.id) === id) return true;
+        const removalLink = normalizeSeriesLink(removal.link);
+        if (link && removalLink && link === removalLink) return true;
+    }
     return false;
 }
 
@@ -277,7 +300,8 @@ function decidePublish({
     seriesRatio = KAN_SESSION.FULL_CATALOG_SERIES_RATIO,
     seriesKeepRatio = KAN_SESSION.SERIES_KEEP_RATIO,
     jsonKeepRatio = KAN_SESSION.JSON_KEEP_RATIO,
-    descriptionKeepRatio = KAN_SESSION.DESCRIPTION_KEEP_RATIO
+    descriptionKeepRatio = KAN_SESSION.DESCRIPTION_KEEP_RATIO,
+    confirmedRemovals = []
 }) {
     const file = exportFilename || scraperName;
     const blockedRun = blocked || http403 > 0 || isKanBlockedError(scrapeError);
@@ -318,6 +342,7 @@ function decidePublish({
     }
 
     const seriesDrops = seriesVideoDrops(previous, counts);
+    const waivedRemovals = [];
     if (shouldCheckVideoCount({ catalogComplete, counts, previous, seriesRatio })) {
         const reasons = [];
         const minimum = previous.videos * videoKeepRatio;
@@ -351,13 +376,19 @@ function decidePublish({
             }
         }
         const severe = seriesDrops.filter(dropIsSevere);
-        if (severe.length > 0) {
-            const sample = severe.slice(0, 8).map((drop) => `${drop.name} ${drop.previous}->${drop.current}`).join(", ");
-            reasons.push(`${severe.length} series lost videos (${sample})`);
+        const unexplained = [];
+        for (const drop of severe) {
+            if (isConfirmedRemoval(drop, confirmedRemovals)) waivedRemovals.push(drop);
+            else unexplained.push(drop);
+        }
+        if (unexplained.length > 0) {
+            const sample = unexplained.slice(0, 8).map((drop) => `${drop.name} ${drop.previous}->${drop.current}`).join(", ");
+            reasons.push(`${unexplained.length} series lost videos (${sample})`);
         }
         if (reasons.length > 0) {
             const refused = refusal(scraperName, file, reasons.join("; "), false);
             refused.seriesDrops = seriesDrops;
+            refused.waivedRemovals = waivedRemovals;
             return refused;
         }
     }
@@ -368,7 +399,8 @@ function decidePublish({
         status: "published",
         series: counts.series || 0,
         videos: counts.videos || 0,
-        seriesDrops
+        seriesDrops,
+        waivedRemovals
     };
 }
 
@@ -505,6 +537,7 @@ module.exports = {
     measureCatalog,
     formatCatalogComparison,
     seriesVideoDrops,
+    isConfirmedRemoval,
     countZipBuffer,
     shouldCheckVideoCount,
     decidePublish,

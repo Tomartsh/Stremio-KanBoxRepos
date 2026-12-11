@@ -1516,6 +1516,7 @@ class DeltaTracker {
             newVideos: [],
             updatedVideos: [],
             skippedSeries: 0,
+            removedSeries: [],
             errors: []
         };
     }
@@ -1540,6 +1541,17 @@ class DeltaTracker {
         this.changes.skippedSeries++;
     }
 
+    addRemovedSeries(seriesId) {
+        const id = String(seriesId || "");
+        if (!id) return;
+        if (!this.changes.removedSeries) this.changes.removedSeries = [];
+        if (!this.changes.removedSeries.includes(id)) this.changes.removedSeries.push(id);
+    }
+
+    removedSeriesIds() {
+        return (this.changes.removedSeries || []).slice();
+    }
+
     addError(error, context) {
         this.changes.errors.push({ error: error.message, context, timestamp: new Date() });
     }
@@ -1551,6 +1563,7 @@ class DeltaTracker {
             newVideos: this.changes.newVideos.length,
             updatedVideos: this.changes.updatedVideos.length,
             skippedSeries: this.changes.skippedSeries,
+            removedSeries: (this.changes.removedSeries || []).length,
             errors: this.changes.errors.length,
             totalChanges: this.changes.newSeries.length +
                           this.changes.updatedSeries.length +
@@ -1570,6 +1583,7 @@ class DeltaTracker {
             newVideos: [],
             updatedVideos: [],
             skippedSeries: 0,
+            removedSeries: [],
             errors: []
         };
     }
@@ -1692,14 +1706,16 @@ function hasSeriesChanged(listData, dbSeries) {
  * @param {object} jsonData - The scraped JSON object
  * @param {object} logger - Logger instance
  */
-async function updateDatabaseFromJSON(scraperName, jsonData, logger) {
+async function updateDatabaseFromJSON(scraperName, jsonData, logger, dbUpdater) {
     const DatabaseUpdater = require('./DatabaseUpdater');
-    const dbUpdater = new DatabaseUpdater();
+    const updater = dbUpdater || new DatabaseUpdater();
 
     logger.info(`updateDatabase => Starting bulk database update for ${scraperName}...`);
 
     try {
-        const result = await dbUpdater.updateFromJSON(scraperName, jsonData);
+        // updateFromJSON deletes this scraper's rows, then inserts jsonData.
+        // A series that is not in jsonData is therefore removed from Supabase.
+        const result = await updater.updateFromJSON(scraperName, jsonData);
         logger.info(`updateDatabase => ✅ Updated ${result.series} series, ${result.videos} videos, ${result.streams} streams in ${result.duration}s`);
         return result;
     } catch (error) {

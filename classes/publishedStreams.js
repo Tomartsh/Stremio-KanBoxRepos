@@ -8,7 +8,9 @@
  * `https://r.il.cdn-redge.media/.../playlist.m3u8?fmp4`
  * or a YouTube link. `fmp4` is a container hint, not a credential.
  * A signed or expiring URL (token, exp, hdnts, CloudFront policy, a JWT)
- * is not reused.
+ * is not reused. Published Reshet streams are Kaltura playManifest URLs
+ * with the entry id in the path and no expiry query, so those are reusable.
+ * A playManifest URL that grows a token or exp query is refetched.
  */
 
 const EXPIRING_QUERY_KEYS = new Set([
