@@ -619,6 +619,126 @@ test("a reshet id change is compared by link, and a shifted id is not a differen
     assert.equal(lost.seriesDrops[0].current, 0);
 });
 
+test("the Dec 11 Reshet refusal is the unexplained video loss, and confirmed Kaltura removals can publish", () => {
+    const fixture = JSON.parse(fs.readFileSync(
+        path.join(__dirname, "fixtures/reshet/published-catalog-sample.json"),
+        "utf8"
+    ));
+    assert.equal(fixture.seriesCount, 269);
+    assert.equal(fixture.videoCount, 13503);
+    const perSeries = {};
+    for (const drop of fixture.drops) {
+        perSeries[drop.id] = { name: drop.name, link: drop.link, videos: drop.videos };
+    }
+    for (let index = 1; index <= 13; index++) {
+        perSeries[`il_reshet_extra_${index}`] = {
+            name: `סדרה ${index}`,
+            link: `https://13tv.co.il/all-shows/extra-${index}`,
+            videos: 4
+        };
+    }
+    const lostVideos = Object.values(perSeries).reduce((sum, row) => sum + row.videos, 0);
+    const previous = {
+        series: fixture.seriesCount,
+        videos: fixture.videoCount,
+        jsonBytes: 1000000,
+        described: 13000,
+        perSeries
+    };
+    const current = {
+        series: 245,
+        videos: fixture.videoCount - lostVideos,
+        jsonBytes: 950000,
+        described: 12600,
+        perSeries: {}
+    };
+    const refused = decidePublish({
+        scraperName: "Reshet",
+        exportFilename: "stremio-reshet",
+        counts: current,
+        previous,
+        catalogComplete: true
+    });
+    assert.equal(refused.published, false);
+    assert.equal(
+        refused.line,
+        "Reshet => Refusing to publish stremio-reshet: 21 series lost videos " +
+        "(אל תפילו את המיליון 83->0, נטעלי ואלמוג 68->0, העולם הבוקר בשישי 57->0, " +
+        "The X Factor ישראל 35->0, פקין אקספרס 35->0, עד החתונה 25->0, לאהוב את אנה 23->0, פאסוורד 19->0). " +
+        "The existing ZIP and Supabase rows were left unchanged."
+    );
+
+    const confirmed = Object.keys(perSeries).map((id) => ({
+        id,
+        link: perSeries[id].link,
+        name: perSeries[id].name,
+        reason: "kaltura-404"
+    }));
+    const allowed = decidePublish({
+        scraperName: "Reshet",
+        exportFilename: "stremio-reshet",
+        counts: current,
+        previous,
+        catalogComplete: true,
+        confirmedRemovals: confirmed
+    });
+    assert.equal(allowed.published, true);
+    assert.equal(allowed.waivedRemovals.length, 21);
+
+    const tooMany = decidePublish({
+        scraperName: "Reshet",
+        exportFilename: "stremio-reshet",
+        counts: Object.assign({}, current, { series: 200 }),
+        previous,
+        catalogComplete: true,
+        confirmedRemovals: confirmed
+    });
+    assert.equal(tooMany.published, false);
+    assert.match(tooMany.reason, /series count 200 is 74\.3%/);
+});
+
+test("a playable series is not waived with the shows whose manifests 404", () => {
+    const previous = {
+        series: 20,
+        videos: 200,
+        jsonBytes: 1000,
+        perSeries: {
+            il_reshet_password: {
+                name: "פאסוורד",
+                link: "https://13tv.co.il/all-shows/password",
+                videos: 19
+            },
+            il_reshet_netali_and_almog: {
+                name: "נטעלי ואלמוג",
+                link: "https://13tv.co.il/all-shows/netali-and-almog",
+                videos: 68
+            }
+        }
+    };
+    const counts = {
+        series: 18,
+        videos: 190,
+        jsonBytes: 1000,
+        perSeries: {}
+    };
+    const blocked = decidePublish({
+        scraperName: "Reshet",
+        exportFilename: "stremio-reshet",
+        counts,
+        previous,
+        catalogComplete: true,
+        confirmedRemovals: [{
+            id: "il_reshet_password",
+            link: "https://13tv.co.il/all-shows/password",
+            reason: "kaltura-404"
+        }]
+    });
+    assert.equal(blocked.published, false);
+    assert.match(blocked.reason, /נטעלי ואלמוג 68->0/);
+    assert.equal(blocked.waivedRemovals.length, 1);
+    assert.equal(blocked.waivedRemovals[0].id, "il_reshet_password");
+});
+
 test("local zip counts are read from the output directory", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kan-gate-"));
     const zip = new AdmZip();

@@ -1,4 +1,5 @@
 const { createClient } = require('@supabase/supabase-js');
+const { deleteSeriesTree } = require('./catalogRemoval.js');
 require('dotenv').config({ path: './classes/.env' });
 
 /**
@@ -15,8 +16,13 @@ require('dotenv').config({ path: './classes/.env' });
  * Used when incremental scraping is enabled.
  */
 class DeltaUpdater {
-    constructor(logger) {
+    constructor(logger, options = {}) {
         this.logger = logger;
+
+        if (options && options.supabase) {
+            this.supabase = options.supabase;
+            return;
+        }
 
         // Initialize Supabase client
         const supabaseUrl = process.env.SUPABASE_URL;
@@ -41,13 +47,22 @@ class DeltaUpdater {
         this.logger.info(`DeltaUpdater => Starting incremental update for ${scraperName}...`);
 
         const summary = {
-            series: { inserted: 0, updated: 0, skipped: 0 },
-            videos: { inserted: 0, updated: 0 },
+            series: { inserted: 0, updated: 0, skipped: 0, removed: 0 },
+            videos: { inserted: 0, updated: 0, removed: 0 },
             streams: { inserted: 0 },
             duration: 0
         };
 
         try {
+            const removedIds = typeof deltaTracker.removedSeriesIds === "function"
+                ? deltaTracker.removedSeriesIds().filter((id) => !jsonData || jsonData[id] == null)
+                : [];
+            if (removedIds.length > 0) {
+                const deleted = await deleteSeriesTree(this.supabase, removedIds, this.logger);
+                summary.series.removed = deleted.series;
+                summary.videos.removed = deleted.videos;
+            }
+
             // Get delta summary
             const delta = deltaTracker.getSummary();
             this.logger.info(`DeltaUpdater => Delta summary: ${JSON.stringify(delta)}`);
@@ -82,9 +97,11 @@ class DeltaUpdater {
             this.logger.info(`DeltaUpdater => ✅ Incremental update complete: ` +
                 `${summary.series.inserted} new series, ` +
                 `${summary.series.updated} updated series, ` +
+                `${summary.series.removed} removed series, ` +
                 `${summary.series.skipped} skipped, ` +
                 `${summary.videos.inserted} new videos, ` +
                 `${summary.videos.updated} updated videos, ` +
+                `${summary.videos.removed} removed videos, ` +
                 `${summary.streams.inserted} new streams ` +
                 `in ${summary.duration}s`);
 

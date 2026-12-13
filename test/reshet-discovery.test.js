@@ -163,13 +163,20 @@ test("a real vort page fixture parses 37 episodes across three seasons", async (
         };
     };
     const original = utils.fetchData;
+    const originalResult = utils.fetchDataResult;
     const fetched = [];
     utils.fetchData = async (url) => {
         fetched.push(url);
         return vortPage;
     };
+    utils.fetchDataResult = async (url) => {
+        const doc = await utils.fetchData(url);
+        return { doc: doc, timeout: false, error: null };
+    };
     try {
-        const videos = await scraper.getEpisodes("vort", "il_reshet_vort");
+        const loaded = await scraper.getEpisodes("vort", "il_reshet_vort");
+        assert.equal(loaded.status, "ok");
+        const videos = loaded.videos;
         assert.equal(Array.isArray(videos), true);
         assert.equal(videos.length, 37);
 
@@ -203,6 +210,7 @@ test("a real vort page fixture parses 37 episodes across three seasons", async (
         assert.equal(fetched[0].includes("/all-shows/vort.json"), true);
     } finally {
         utils.fetchData = original;
+        utils.fetchDataResult = originalResult;
     }
 });
 

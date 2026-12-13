@@ -4,6 +4,7 @@ const log4js = require('log4js');
 const { LOG4JS } = require('./constants');
 const DeltaUpdater = require('./DeltaUpdater.js');
 const { seriesLatestEpisodeDate } = require('./educationalRelease.js');
+const { catalogRemovalPlan } = require('./catalogRemoval.js');
 
 log4js.configure({
     appenders: {
@@ -22,11 +23,15 @@ log4js.configure({
 const logger = log4js.getLogger("DatabaseUpdater");
 
 class DatabaseUpdater {
-    constructor() {
-        this.supabase = createClient(
-            process.env.SUPABASE_URL,
-            process.env.SUPABASE_SERVICE_ROLE_KEY
-        );
+    constructor(options = {}) {
+        if (options && options.supabase) {
+            this.supabase = options.supabase;
+        } else {
+            this.supabase = createClient(
+                process.env.SUPABASE_URL,
+                process.env.SUPABASE_SERVICE_ROLE_KEY
+            );
+        }
     }
 
     /**
@@ -115,6 +120,13 @@ class DatabaseUpdater {
 
             if (existingSeries && existingSeries.length > 0) {
                 const seriesIds = existingSeries.map(s => s.id);
+                const removalPlan = catalogRemovalPlan(seriesIds, jsonData);
+                if (removalPlan.removed.length > 0) {
+                    logger.info(
+                        `DatabaseUpdater => ${removalPlan.removed.length} series are absent from the new catalog and will be deleted: ` +
+                        removalPlan.removed.slice(0, 20).join(", ")
+                    );
+                }
 
                 // Get all video IDs first
                 const { data: allVideos } = await this.supabase
@@ -241,7 +253,7 @@ class DatabaseUpdater {
         logger.info(`DatabaseUpdater => Starting incremental update for ${scraper}...`);
 
         try {
-            const deltaUpdater = new DeltaUpdater(logger);
+            const deltaUpdater = new DeltaUpdater(logger, { supabase: this.supabase });
             const result = await deltaUpdater.updateIncrementally(scraper, jsonData, deltaTracker);
 
             return {

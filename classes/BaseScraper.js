@@ -112,6 +112,7 @@ class BaseScraper {
         }
 
         this._failedSeries = [];
+        this._confirmedRemovals = [];
         this._listingIncomplete = false;
         this._seriesIndex = null;
         this._publishedStreams = null;
@@ -221,6 +222,7 @@ class BaseScraper {
                 );
             }
         }
+        if (this._listingIncomplete) this._confirmedRemovals = [];
         let counts = measureCatalog(this._jsonObj);
         let previous = null;
         if (!scrapeError && !blocked && counts.series > 0) {
@@ -241,7 +243,8 @@ class BaseScraper {
             blocked,
             http403: runState.http403 || 0,
             allowEmpty,
-            catalogComplete: this.catalogIsComplete
+            catalogComplete: this.catalogIsComplete,
+            confirmedRemovals: this._confirmedRemovals || []
         });
         decision.series = counts.series;
         decision.videos = counts.videos;
@@ -260,6 +263,15 @@ class BaseScraper {
             this.isRunning = false;
             this.lastResult = decision;
             return decision;
+        }
+
+        if (decision.waivedRemovals && decision.waivedRemovals.length > 0) {
+            const listed = decision.waivedRemovals.slice(0, 15).map((drop) => {
+                return `${drop.name} ${drop.previous}->${drop.current}`;
+            }).join(", ");
+            this.logger.info(
+                `${this.scraperName} => Publishing without ${decision.waivedRemovals.length} confirmed removals: ${listed}`
+            );
         }
 
         this.logMissingReleased();
@@ -505,23 +517,62 @@ class BaseScraper {
      * Update the database with the scraped data
      * Uses incremental or bulk update based on mode
      */
+    createDatabaseUpdater() {
+        const DatabaseUpdater = require("./DatabaseUpdater.js");
+        return new DatabaseUpdater();
+    }
+
+    /**
+     * Series confirmed gone and omitted from this catalog. Incremental
+     * updates delete these ids. The bulk replace deletes them because they
+     * are not in the JSON it inserts after clearing the scraper.
+     */
+    rememberConfirmedRemovals() {
+        if (!this.deltaTracker || typeof this.deltaTracker.addRemovedSeries !== "function") return [];
+        const ids = [];
+        for (const removal of this._confirmedRemovals || []) {
+            if (!removal || !removal.id) continue;
+            const id = String(removal.id);
+            if (this._jsonObj && Object.prototype.hasOwnProperty.call(this._jsonObj, id)) continue;
+            this.deltaTracker.addRemovedSeries(id);
+            ids.push(id);
+        }
+        return ids;
+    }
+
+    async markRemovedSeriesInactive() {
+        if (!this.stateManager || typeof this.stateManager.markInactive !== "function") return;
+        if (!this.deltaTracker || typeof this.deltaTracker.removedSeriesIds !== "function") return;
+        for (const id of this.deltaTracker.removedSeriesIds()) {
+            try {
+                await this.stateManager.markInactive(id);
+            } catch (error) {
+                this.logger.warn(`${this.scraperName} => Could not mark ${id} inactive: ${error.message}`);
+            }
+        }
+    }
+
     async updateDatabase() {
         this.logger.trace("updateDatabase => Entered");
+        this.rememberConfirmedRemovals();
+        await this.markRemovedSeriesInactive();
 
         try {
             const dbKey = this.getDatabaseKey();
+            const dbUpdater = this.createDatabaseUpdater();
 
             if (this.incrementalMode && this.deltaTracker) {
-                // Incremental update - only new/changed items
+                // Incremental update - only new/changed items, plus confirmed removals
                 this.logger.debug("updateDatabase => Starting incremental database update");
-                const DatabaseUpdater = require('./DatabaseUpdater.js');
-                const dbUpdater = new DatabaseUpdater();
                 const result = await dbUpdater.updateIncrementally(dbKey, this._jsonObj, this.deltaTracker);
-                this.logger.info(`updateDatabase => ✅ Incremental update: ${result.series.inserted} new, ${result.series.updated} updated series in ${result.duration}s`);
+                const removed = result.series && result.series.removed ? result.series.removed : 0;
+                this.logger.info(`updateDatabase => ✅ Incremental update: ${result.series.inserted} new, ${result.series.updated} updated, ${removed} removed series in ${result.duration}s`);
             } else {
-                // Full bulk update
+                // Full bulk update. updateFromJSON deletes this scraper's rows,
+                // then inserts the catalog, so a series left out of _jsonObj is
+                // removed from Supabase as well as from the ZIP.
                 this.logger.debug("updateDatabase => Starting bulk database update");
-                const result = await updateDatabaseFromJSON(dbKey, this._jsonObj, this.logger);
+                const result = await updateDatabaseFromJSON(dbKey, this._jsonObj, this.logger, dbUpdater);
                 this.logger.info(`updateDatabase => ✅ Updated ${result.series} series, ${result.videos} videos, ${result.streams} streams in ${result.duration}s`);
             }
         } catch (error) {
@@ -726,6 +777,33 @@ class BaseScraper {
         this.logger.warn(
             `${this.scraperName} => Page timed out for ${identity.link || identity.id || identity.name}. ` +
             "Previous episodes will be kept if this series was already published."
+        );
+    }
+
+    /**
+     * A series the source confirmed is gone (HTTP 404/410 or an empty VOD
+     * page), not a timeout. The publish gate may omit it when the catalog
+     * limits still hold. An outage clears this list before that decision.
+     */
+    noteConfirmedRemoval(identity) {
+        if (!identity) return;
+        if (!this._confirmedRemovals) this._confirmedRemovals = [];
+        const row = {
+            id: identity.id || "",
+            link: identity.link || "",
+            name: identity.name || "",
+            reason: identity.reason || ""
+        };
+        const key = row.id || row.link;
+        if (!key) return;
+        const duplicate = this._confirmedRemovals.some((item) => {
+            return (row.id && item.id === row.id) || (row.link && item.link === row.link);
+        });
+        if (duplicate) return;
+        this._confirmedRemovals.push(row);
+        this.logger.info(
+            `${this.scraperName} => ${row.name || row.id} is confirmed removed` +
+            `${row.reason ? ` (${row.reason})` : ""}. It will be left out of this catalog if the publish gate accepts the run.`
         );
     }
 
