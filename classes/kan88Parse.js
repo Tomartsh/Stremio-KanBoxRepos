@@ -4,6 +4,8 @@
  * "Last page" control means one page, not a failed scrape.
  */
 
+const { KAN_BASE_URL } = require("./constants.js");
+
 function readLastPageNumber(doc) {
     if (!doc || typeof doc.querySelector !== "function") return 1;
     const last = doc.querySelector('li[class*="pagination-page__item"][title*="Last page"]');
@@ -40,9 +42,15 @@ function elementText(element) {
 function cardHref(card) {
     if (!card) return "";
     const own = card.getAttribute && card.getAttribute("href");
-    if (own) return own;
-    const anchor = card.querySelector("a.card-body, a.card-img.card-media, a");
-    return (anchor && anchor.getAttribute("href")) || "";
+    let href = own;
+    if (!href) {
+        const anchor = card.querySelector("a.card-body, a.card-img.card-media, a");
+        href = (anchor && anchor.getAttribute("href")) || "";
+    }
+    // Root-relative lobby links. String concat keeps decoded Hebrew slugs;
+    // new URL() would percent-encode them.
+    if (href.startsWith("/")) return KAN_BASE_URL + href;
+    return href;
 }
 
 function cleanKan88Title(title) {
@@ -74,8 +82,9 @@ function parseSeriesCard(card) {
 function parseEpisodeCard(card) {
     const body = card && card.querySelector("a.card-body");
     const media = card && card.querySelector("a.card-img.card-media");
-    const episodeLink = (body && body.getAttribute("href")) || (media && media.getAttribute("href")) || "";
+    let episodeLink = (body && body.getAttribute("href")) || (media && media.getAttribute("href")) || "";
     if (!episodeLink) return null;
+    if (episodeLink.startsWith("/")) episodeLink = KAN_BASE_URL + episodeLink;
 
     const heading = card.querySelector("h2.card-title, h3.card-title, h2.title, h3.title, div.card-title");
     const image = card.querySelector("img.img-full");
