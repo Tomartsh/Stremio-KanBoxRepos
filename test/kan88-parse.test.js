@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { parse } = require("node-html-parser");
+const { KAN_BASE_URL } = require("../classes/constants");
 const {
     readLastPageNumber,
     pageUrls,
@@ -60,4 +61,44 @@ test("a series page with no Last page control is one page", () => {
 test("missing lobby document does not throw while reading the page count", () => {
     assert.equal(readLastPageNumber(null), 1);
     assert.equal(collectCards(null).length, 0);
+});
+
+test("relative Kan 88 series and episode links become absolute decoded URLs", () => {
+    const html = `
+        <div class="card card-row">
+            <a class="card-body" href="/content/kan/podcasts/kan88/רדיוהד/">
+                <h3 class="card-title">רדיוהד</h3>
+                <div class="description">סדרה</div>
+            </a>
+        </div>
+        <div class="card card-row">
+            <a class="card-img card-media" href="/content/kan/podcasts/kan88/רדיוהד/12/">
+                <img class="img-full" src="/media/a.jpg">
+            </a>
+            <a class="card-body" href="/content/kan/podcasts/kan88/רדיוהד/12/">
+                <h3 class="card-title">פרק 12</h3>
+                <div class="description">פרק</div>
+            </a>
+        </div>
+        <div class="card card-row" href="http://www.kan.org.il/content/kan/podcasts/kan88/madonna/">
+            <h3 class="card-title">מדונה</h3>
+        </div>
+        <div class="card card-row">
+            <a class="card-body" href="https://www.kan.org.il/content/kan/podcasts/kan88/madonna/1/">
+                <h3 class="card-title">פרק 1</h3>
+            </a>
+        </div>`;
+    const cards = collectCards(parse(html));
+    const seriesLink = KAN_BASE_URL + "/content/kan/podcasts/kan88/רדיוהד/";
+    const episodeLink = KAN_BASE_URL + "/content/kan/podcasts/kan88/רדיוהד/12/";
+
+    assert.equal(parseSeriesCard(cards[0]).link, seriesLink);
+    assert.equal(parseSeriesCard(cards[0]).link.includes("%"), false);
+    assert.equal(parseEpisodeCard(cards[1]).episodeLink, episodeLink);
+    assert.equal(parseEpisodeCard(cards[1]).episodeLink.includes("%"), false);
+    assert.equal(parseSeriesCard(cards[2]).link, "http://www.kan.org.il/content/kan/podcasts/kan88/madonna/");
+    assert.equal(
+        parseEpisodeCard(cards[3]).episodeLink,
+        "https://www.kan.org.il/content/kan/podcasts/kan88/madonna/1/"
+    );
 });

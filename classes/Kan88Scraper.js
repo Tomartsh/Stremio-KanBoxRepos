@@ -116,6 +116,7 @@ class Kan88Scraper extends BaseScraper {
             logger.warn("processOnePodcast => Card has no link, skipping");
             return null;
         }
+        if (podcastLink.startsWith("/")) podcastLink = KAN_BASE_URL + podcastLink;
         var genres = ["music","מוסיקה"];
 
         //set ID
@@ -164,6 +165,7 @@ class Kan88Scraper extends BaseScraper {
      * Quick check for incremental mode - fetches only first page to decide if scraping is needed
      */
     async shouldScrapeSeriesQuickCheck(seriesId, title, pageUrl) {
+        if (pageUrl && pageUrl.startsWith("/")) pageUrl = KAN_BASE_URL + pageUrl;
         const state = this.getStateManager()?.getSeriesState(seriesId);
         if (!state) {
             logger.debug(`shouldScrapeSeriesQuickCheck => New series (no state): ${title}`);
@@ -237,11 +239,17 @@ class Kan88Scraper extends BaseScraper {
             var podcastAnchorElem = podcastElement.querySelector("a");
             podcastSeriesLink = podcastAnchorElem.getAttribute("href");
         }
+        if (podcastSeriesLink && podcastSeriesLink.startsWith("/")) {
+            podcastSeriesLink = KAN_BASE_URL + podcastSeriesLink;
+        }
         return podcastSeriesLink;
     }
 
     async getpodcastEpisodeVideos(podcastSeriesLink, id){
         logger.trace("getpodcastEpisodeVideos => Entering");
+        if (podcastSeriesLink && podcastSeriesLink.startsWith("/")) {
+            podcastSeriesLink = KAN_BASE_URL + podcastSeriesLink;
+        }
 
         const firstDoc = await this.fetchKanPage(podcastSeriesLink);
         if (!firstDoc) {
@@ -270,7 +278,10 @@ class Kan88Scraper extends BaseScraper {
             for (const card of collectCards(doc)) {
                 const episode = parseEpisodeCard(card);
                 if (!episode || !episode.episodeLink) continue;
-                const normalized = episode.episodeLink.replace(/\/$/, "");
+                const episodeLink = episode.episodeLink.startsWith("/")
+                    ? KAN_BASE_URL + episode.episodeLink
+                    : episode.episodeLink;
+                const normalized = episodeLink.replace(/\/$/, "");
                 if (normalized === seriesLink || seenLinks.has(normalized)) continue;
                 seenLinks.add(normalized);
                 added++;
@@ -285,7 +296,7 @@ class Kan88Scraper extends BaseScraper {
                     _description: episode.description,
                     _imageUrl: episode.imageSrc ? utils.getImageFromUrl(episode.imageSrc, "p") : "",
                     _released: episode.released,
-                    _episodeLink: episode.episodeLink
+                    _episodeLink: episodeLink
                 });
                 logger.debug("getpodcastEpisodeVideos => Found episode (on-demand): " + episode.title);
             }
@@ -331,6 +342,7 @@ class Kan88Scraper extends BaseScraper {
                     episodeLink = episodes_body.getAttribute("href");
                 }
             }
+            if (episodeLink && episodeLink.startsWith("/")) episodeLink = KAN_BASE_URL + episodeLink;
             if (!episodeLink) {
                 logger.debug("processOneKan88Episode => No episode link found, skipping. Link");
                 return null;
@@ -359,6 +371,7 @@ class Kan88Scraper extends BaseScraper {
                 return null;
             }
         }
+        if (episodeLink && episodeLink.startsWith("/")) episodeLink = KAN_BASE_URL + episodeLink;
 
         var titleElem = episodeElement.querySelector("h2.card-title, h3.card-title, h2.title, h3.title, div.card-title");
         var episodeTitle = titleElem ? titleElem.text.trim() : "Unknown Episode";
