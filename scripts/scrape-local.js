@@ -30,7 +30,8 @@ const scrapers = {
     kanPodcasts: () => new (require("../classes/KanPodcastsScraper.js"))(),
     kan88: () => new (require("../classes/Kan88Scraper.js"))(),
     mako: () => new (require("../classes/MakoScraper.js"))(),
-    reshet: () => new (require("../classes/ReshetScraper.js"))()
+    reshet: () => new (require("../classes/ReshetScraper.js"))(),
+    sport5: () => new (require("../classes/Sport5Scraper.js"))()
 };
 
 async function main() {

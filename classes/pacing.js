@@ -25,7 +25,8 @@ const PACING_SCRAPERS = Object.freeze([
     "kanArchive",
     "kanPodcasts",
     "mako",
-    "reshet"
+    "reshet",
+    "sport5"
 ]);
 
 const NUMERIC_FIELDS = Object.freeze([
@@ -69,7 +70,8 @@ const SCRAPER_KEYS = {
     KanArchive: "kanArchive",
     KanPodcasts: "kanPodcasts",
     Mako: "mako",
-    Reshet: "reshet"
+    Reshet: "reshet",
+    Sport5: "sport5"
 };
 
 const FLAG_MAP = {

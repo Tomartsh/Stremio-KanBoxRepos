@@ -168,6 +168,14 @@ module.exports = {
             delayBetweenBatches: 1000,     // 1s delay between requests
             requestsPerSecond: 3,          // Higher rate limit tolerance
             circuitBreakerThreshold: 5
+        },
+
+        'Sport5Scraper': {
+            parallelFetching: false,       // One JSON feed, no per-series fetches
+            batchSize: 1,
+            delayBetweenBatches: 0,
+            requestsPerSecond: 2,
+            circuitBreakerThreshold: 3
         }
 
         // Other scrapers will use defaults (sequential) unless specified here
@@ -324,6 +332,12 @@ module.exports = {
     
     //Sport5
     URL_SPORT5_VOD: "https://vod.sport5.co.il/HTML/External/VodCentertDS.txt",
+    SPORT5: {
+        URL_VOD: "https://vod.sport5.co.il/HTML/External/VodCentertDS.txt",
+        // vod.sport5.co.il is geo-restricted. The same file is also served here.
+        URL_VOD_FALLBACK: "https://www.sport5.co.il/HTML/External/VodCentertDS.txt",
+        URL_BASE: "https://vod.sport5.co.il"
+    },
 
     //Knesset
     KNESSET_URL_TV: "https://www.knesset.tv",

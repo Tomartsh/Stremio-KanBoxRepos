@@ -17,6 +17,7 @@
  *   - kanpodcasts
  *   - mako
  *   - reshet
+ *   - sport5
  */
 
 const path = require('path');
@@ -143,6 +144,7 @@ async function main() {
         console.log('  - kanpodcasts');
         console.log('  - mako');
         console.log('  - reshet');
+        console.log('  - sport5');
         process.exit(1);
     }
 

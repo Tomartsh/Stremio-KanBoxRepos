@@ -43,7 +43,7 @@ This project is a Stremio addon that scrapes Israeli TV content from multiple pr
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐              │
 │  │ Kan88       │  │ KanArchive  │  │ KanDigital  │              │
 │  │ KanKids     │  │ KanPodcasts │  │ KanTeens    │              │
-│  │ Reshet      │  │ Mako*       │  │             │              │
+│  │ Reshet      │  │ Mako*       │  │ Sport5      │              │
 │  └─────────────┘  └─────────────┘  └─────────────┘              │
 └───────────────────────────────┬─────────────────────────────────┘
                                 │

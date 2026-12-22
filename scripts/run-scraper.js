@@ -32,6 +32,7 @@ const scrapers = {
     kan88: () => new (require("../classes/Kan88Scraper.js"))(),
     mako: () => new (require("../classes/MakoScraper.js"))(),
     reshet: () => new (require("../classes/ReshetScraper.js"))(),
+    sport5: () => new (require("../classes/Sport5Scraper.js"))(),
     livetv: () => new (require("../classes/LiveTV.js"))()
 };
 
