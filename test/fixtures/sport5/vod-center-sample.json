@@ -1,0 +1,223 @@
+{
+  "Category": {
+    "Category": [
+      {
+        "ID": "147",
+        "Name": "חדש על המדף",
+        "Items": {
+          "Item": [
+            {
+              "abstract": "",
+              "doc_id": "574279",
+              "fld_id": "147",
+              "id": "0",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/9/Size272x202/1824779.jpg",
+              "stream_url": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/deni_playes_nets_2212/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=147%26Vi=574279&poster=https://www.sport5.co.il/Sip_Storage/FILES/9/Size304X227/1824779.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/deni_playes_nets_2212/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=147%26Vi=574279&poster=https://www.sport5.co.il/Sip_Storage/FILES/9/Size304X227/1824779.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>NBA</tag_name><tag_link>https://nba.sport5.co.il/NBA.aspx?FolderId=402</tag_link></tag><tag><seq>2</seq><tag_name>דני אבדיה</tag_name><tag_link>https://www.sport5.co.il/Tags/דני_אבדיה</tag_link></tag><tag><seq>3</seq><tag_name>פורטלנד טרייל בלייזרס</tag_name><tag_link>https://www.sport5.co.il/Tags/פורטלנד_טרייל_בלייזרס</tag_link></tag></tags>",
+              "title": "צפו במהלכיו: 12 נק' לאבדיה, פורטלנד הובסה בברוקלין",
+              "url": "https://vod.sport5.co.il/?Vc=147&Vi=574279",
+              "video_date": "23:22 - 21.12.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "574205",
+              "fld_id": "147",
+              "id": "1",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/0/Size272x202/1824650.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/NM_MHAIFA_MTA_211226/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=147%26Vi=574205&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1824650.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>ליגת העל ווינר</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=44</tag_link></tag><tag><seq>2</seq><tag_name>מכבי חיפה</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=163</tag_link></tag><tag><seq>3</seq><tag_name>מכבי תל אביב</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=192</tag_link></tag></tags>",
+              "title": "תרים כוסית: 0:1 למכבי ת\"א על מכבי חיפה",
+              "url": "https://vod.sport5.co.il/?Vc=147&Vi=574205",
+              "video_date": "14:26 - 21.12.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "574277",
+              "fld_id": "147",
+              "id": "2",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/3/Size272x202/1824793.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/_HLSVideo_8121457_recap27_NYKCLE_0411_RAW_179791366613/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=147%26Vi=574277&poster=https://www.sport5.co.il/Sip_Storage/FILES/3/Size304X227/1824793.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>NBA</tag_name><tag_link>https://nba.sport5.co.il/NBA.aspx?FolderId=402</tag_link></tag></tags>",
+              "title": "אוויר לנשימה: קליבלנד ניצחה את הניקס",
+              "url": "https://vod.sport5.co.il/?Vc=147&Vi=574277",
+              "video_date": "23:21 - 21.12.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "574275",
+              "fld_id": "147",
+              "id": "3",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/4/Size272x202/1824794.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/_HLSVideo_8121440_recap27_SACORL_0412_RAW_179791366584/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=147%26Vi=574275&poster=https://www.sport5.co.il/Sip_Storage/FILES/4/Size304X227/1824794.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>NBA</tag_name><tag_link>https://nba.sport5.co.il/NBA.aspx?FolderId=402</tag_link></tag></tags>",
+              "title": "3 נק' לשארפ בהפסד סקרמנטו לאורלנדו",
+              "url": "https://vod.sport5.co.il/?Vc=147&Vi=574275",
+              "video_date": "23:18 - 21.12.26"
+            }
+          ]
+        }
+      },
+      {
+        "ID": "3783",
+        "Name": "ליגת העל",
+        "Category": [
+          {
+            "ID": "12349",
+            "Name": "2026/27",
+            "IsCombo": "true"
+          },
+          {
+            "ID": "12047",
+            "Name": "2025/26",
+            "IsCombo": "true"
+          }
+        ],
+        "Items": {
+          "Item": [
+            {
+              "abstract": "",
+              "doc_id": "574205",
+              "fld_id": "12420",
+              "id": "0",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/0/Size272x202/1824650.jpg",
+              "stream_url": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/NM_MHAIFA_MTA_211226/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12420%26Vi=574205&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1824650.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/NM_MHAIFA_MTA_211226/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12420%26Vi=574205&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1824650.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>ליגת העל ווינר</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=44</tag_link></tag><tag><seq>2</seq><tag_name>מכבי חיפה</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=163</tag_link></tag><tag><seq>3</seq><tag_name>מכבי תל אביב</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=192</tag_link></tag></tags>",
+              "title": "תרים כוסית: 0:1 למכבי ת\"א על מכבי חיפה",
+              "url": "https://vod.sport5.co.il/?Vc=12420&Vi=574205",
+              "video_date": "14:26 - 21.12.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "574045",
+              "fld_id": "12420",
+              "id": "1",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/0/Size272x202/1823930.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/NM_TAK_BASH75_201226/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12420%26Vi=574045&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1823930.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>הפועל באר שבע</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=1639</tag_link></tag><tag><seq>2</seq><tag_name>הפועל רמת גן</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=1634</tag_link></tag><tag><seq>3</seq><tag_name>ליגת העל ווינר</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=44</tag_link></tag></tags>",
+              "title": "הפתעת העונה? הפועל ב''ש ספגה 3:1 ביתי מול הפועל ר''ג",
+              "url": "https://vod.sport5.co.il/?Vc=12420&Vi=574045",
+              "video_date": "12:32 - 20.12.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "573856",
+              "fld_id": "12420",
+              "id": "2",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/2/Size272x202/1823362.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/TAK_NETANYA_191226/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12420%26Vi=573856&poster=https://www.sport5.co.il/Sip_Storage/FILES/2/Size304X227/1823362.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>בית\"ר ירושלים</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=191</tag_link></tag><tag><seq>2</seq><tag_name>ליגת העל ווינר</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=44</tag_link></tag><tag><seq>3</seq><tag_name>מכבי נתניה</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=193</tag_link></tag></tags>",
+              "title": "בית\"ר ירושלים איבדה יתרון והפסידה 3:1 לנתניה",
+              "url": "https://vod.sport5.co.il/?Vc=12420&Vi=573856",
+              "video_date": "14:00 - 19.12.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "573855",
+              "fld_id": "12420",
+              "id": "3",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/0/Size272x202/1823060.png",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/TAK_HTA_191226/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12420%26Vi=573855&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1823060.png&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>הפועל חיפה</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=1632</tag_link></tag><tag><seq>2</seq><tag_name>הפועל תל אביב</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=164</tag_link></tag><tag><seq>3</seq><tag_name>ליגת העל ווינר</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=44</tag_link></tag></tags>",
+              "title": "שוב איבדה נקודות: 1:1 להפועל ת\"א מול הפועל חיפה",
+              "url": "https://vod.sport5.co.il/?Vc=12420&Vi=573855",
+              "video_date": "14:00 - 19.12.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "571972",
+              "fld_id": "12419",
+              "id": "12",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/9/Size272x202/1818869.png",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=&live=False&referrer=https://vod.sport5.co.il/?Vc=12419%26Vi=571972&poster=https://www.sport5.co.il/Sip_Storage/FILES/9/Size304X227/1818869.png&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>הפועל קרית שמונה</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=845</tag_link></tag><tag><seq>2</seq><tag_name>ליגת העל ווינר</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=44</tag_link></tag><tag><seq>3</seq><tag_name>מכבי פתח תקוה</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=199</tag_link></tag></tags>",
+              "title": "שוב ללא שערים: ק\"ש ומכבי פ\"ת נפרדו ב-0:0",
+              "url": "https://vod.sport5.co.il/?Vc=12419&Vi=571972",
+              "video_date": "13:15 - 11.12.26"
+            }
+          ]
+        }
+      },
+      {
+        "ID": "10079",
+        "Name": "בובה של לילה",
+        "Category": [
+          {
+            "ID": "12165",
+            "Name": "עונה חדשה של בובה - 2026",
+            "IsCombo": "true"
+          },
+          {
+            "ID": "11712",
+            "Name": "עונה חדשה 2024",
+            "IsCombo": "true"
+          }
+        ],
+        "Items": {
+          "Item": [
+            {
+              "abstract": "",
+              "doc_id": "546718",
+              "fld_id": "12165",
+              "id": "0",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/4/Size272x202/1728784.jpg",
+              "stream_url": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/BOBA_FULL_040626/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=546718&poster=https://www.sport5.co.il/Sip_Storage/FILES/4/Size304X227/1728784.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/BOBA_FULL_040626/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=546718&poster=https://www.sport5.co.il/Sip_Storage/FILES/4/Size304X227/1728784.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>בובה של לילה</tag_name><tag_link>https://www.sport5.co.il/Tags/בובה_של_לילה</tag_link></tag><tag><seq>2</seq><tag_name>דור תורג'מן</tag_name></tag><tag><seq>3</seq><tag_name>תאי בריבו</tag_name><tag_link>https://www.sport5.co.il/Player/199/20863/תאי-בריבו</tag_link></tag></tags>",
+              "title": "קוז'וך הגיע לטרוף את האולפן! בובה של לילה בפרק חדש",
+              "url": "https://vod.sport5.co.il/?Vc=12165&Vi=546718",
+              "video_date": "09:28 - 05.06.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "544238",
+              "fld_id": "12165",
+              "id": "1",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/0/Size272x202/1715910.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP719995/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=544238&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1715910.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>בובה של לילה</tag_name><tag_link>https://www.sport5.co.il/Tags/בובה_של_לילה</tag_link></tag></tags>",
+              "title": "רוני דיילה הגיע לאולפן: בובה של לילה בפרק חדש!",
+              "url": "https://vod.sport5.co.il/?Vc=12165&Vi=544238",
+              "video_date": "18:16 - 11.05.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "540849",
+              "fld_id": "12165",
+              "id": "2",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/6/Size272x202/1704576.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP719994/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=540849&poster=https://www.sport5.co.il/Sip_Storage/FILES/6/Size304X227/1704576.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>בובה של לילה</tag_name><tag_link>https://www.sport5.co.il/Tags/בובה_של_לילה</tag_link></tag></tags>",
+              "title": "רפאלוב ויענקל'ה הגיעו לאולפן: בובה של לילה בפרק חדש",
+              "url": "https://vod.sport5.co.il/?Vc=12165&Vi=540849",
+              "video_date": "10:15 - 20.04.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "537802",
+              "fld_id": "12165",
+              "id": "3",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/1/Size272x202/1689531.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP719993/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=537802&poster=https://www.sport5.co.il/Sip_Storage/FILES/1/Size304X227/1689531.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>בובה של לילה</tag_name><tag_link>https://www.sport5.co.il/Tags/בובה_של_לילה</tag_link></tag></tags>",
+              "title": "בובה של לילה, הפרק המלא!",
+              "url": "https://vod.sport5.co.il/?Vc=12165&Vi=537802",
+              "video_date": "08:45 - 20.03.26"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

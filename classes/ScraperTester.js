@@ -289,7 +289,8 @@ async function runAllScrapers() {
         ],
         other: [
             { name: 'Reshet', class: require('./ReshetScraper.js') },
-            { name: 'Mako', class: require('./MakoScraper.js') }
+            { name: 'Mako', class: require('./MakoScraper.js') },
+            { name: 'Sport5', class: require('./Sport5Scraper.js') }
         ]
     };
 

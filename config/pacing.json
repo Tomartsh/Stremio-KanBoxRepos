@@ -51,6 +51,13 @@
       "requestDelayMinMs": 0,
       "requestDelayMaxMs": 0,
       "maxPerMinute": 1000
+    },
+    "sport5": {
+      "governHttp": true,
+      "minIntervalMs": 0,
+      "requestDelayMinMs": 0,
+      "requestDelayMaxMs": 0,
+      "maxPerMinute": 1000
     }
   }
 }
