@@ -247,17 +247,24 @@ test("a 504 keeps published episodes, and a live show behind that 504 is read fr
     const scraper = new Harness();
     scraper._buildId = "Lpvndhsl6ktqusvWzLyOy";
     scraper.previousCatalogOverride = { root: { data: { [keeper.id]: keeper } } };
-    scraper.programs["keeper"] = { status: "unknown", program: null };
+    scraper.programs["keeper"] = { status: "unknown", program: null, seasons: [] };
     scraper.programs["yair-lapid"] = {
         status: "ok",
         program: {
             episodes: [episode("51901", "1_yair", "יאיר לפיד פרק")],
             totalCount: 39
-        }
+        },
+        seasons: [{
+            seasonId: "1",
+            position: 1,
+            name: "כל העונות",
+            episodes: [episode("51901", "1_yair", "יאיר לפיד פרק")]
+        }]
     };
     scraper.programs["shelly_koveshet"] = {
         status: "ok",
-        program: { episodes: [], totalCount: 0 }
+        program: { episodes: [], totalCount: 0 },
+        seasons: []
     };
     scraper.getJson = async (link) => {
         if (String(link).includes("all-shows-list")) {
