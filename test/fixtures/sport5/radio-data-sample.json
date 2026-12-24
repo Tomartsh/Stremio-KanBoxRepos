@@ -1,0 +1,302 @@
+{
+  "data": {
+    "root": {
+      "name": "ראשי",
+      "type": "folder",
+      "parent": null,
+      "children": [
+        "3336ecea-4234-4761-8a00-d5f64edffc2c",
+        "a9c24c7b-9fe5-4087-b2cc-098705329ea6"
+      ],
+      "imageUrl": "data/images/1494923310615.jpg",
+      "gid": "root"
+    },
+    "3336ecea-4234-4761-8a00-d5f64edffc2c": {
+      "children": [
+        "0af6d25b-5f9a-42b7-a9d8-2cfda3900c62",
+        "8d8fd1bd-4a08-4a4d-9793-765594518dcd",
+        "27259c01-50a6-4217-8759-c0c766075f30",
+        "a3880a38-d7dd-415d-b716-9c77b45082cf"
+      ],
+      "name": "5 באוויר",
+      "type": "folder",
+      "imageUrl": "data/images/1620717047179.png",
+      "gid": "3336ecea-4234-4761-8a00-d5f64edffc2c",
+      "parent": "root",
+      "view": "folderView",
+      "publishDate": 1558965879910
+    },
+    "a9c24c7b-9fe5-4087-b2cc-098705329ea6": {
+      "children": [
+        "eb0b1609-9bcd-49cc-acac-963dd0a7ba74",
+        "912be8fd-b6d7-4c92-a80c-ece5b5789e69",
+        "7d5e7d3e-0663-4dac-8f75-8d8f761093bd"
+      ],
+      "name": "פודקאסטים",
+      "type": "folder",
+      "imageUrl": "data/images/1620717097400.png",
+      "gid": "a9c24c7b-9fe5-4087-b2cc-098705329ea6",
+      "parent": "root",
+      "view": "folderView",
+      "publishDate": 1620717149966
+    },
+    "27259c01-50a6-4217-8759-c0c766075f30": {
+      "name": "תכניות מלאות",
+      "type": "folder",
+      "gid": "27259c01-50a6-4217-8759-c0c766075f30",
+      "parent": "3336ecea-4234-4761-8a00-d5f64edffc2c",
+      "children": [
+        "061d0b00-d830-4aaa-a7c6-7c6287912916",
+        "231503f6-ac40-4bab-b3c0-e4f59de1928a",
+        "cdaa485a-8a6e-4dff-bd7d-676fece4dbc8"
+      ],
+      "imageUrl": "data/images/1620717814597.jpg",
+      "view": "folderView",
+      "publishDate": 1558007483024
+    },
+    "a3880a38-d7dd-415d-b716-9c77b45082cf": {
+      "name": "קטעים נבחרים",
+      "type": "folder",
+      "gid": "a3880a38-d7dd-415d-b716-9c77b45082cf",
+      "parent": "3336ecea-4234-4761-8a00-d5f64edffc2c",
+      "children": [
+        "dfee9e61-6bce-442a-918b-5413718c25de",
+        "25c820da-55c8-4ec7-8bdd-1308ef93bb4e",
+        "df94939e-08a7-4a6d-a495-7ec452e499f4"
+      ],
+      "imageUrl": "data/images/1620717832746.jpg",
+      "view": "folderView",
+      "publishDate": 1558007502904
+    },
+    "eb0b1609-9bcd-49cc-acac-963dd0a7ba74": {
+      "children": [
+        "66b24141-882b-4884-9b75-516c128ded5d",
+        "1b1b74fa-a35b-4dd0-b463-3a03b9b6fab8"
+      ],
+      "name": "עולים לרגל - פודקאסט כדורגל ישראלי",
+      "type": "folder",
+      "view": "folderView",
+      "imageUrl": "data/images/1637576405169.jpg",
+      "gid": "eb0b1609-9bcd-49cc-acac-963dd0a7ba74",
+      "parent": "a9c24c7b-9fe5-4087-b2cc-098705329ea6",
+      "publishDate": 1637576241783
+    },
+    "912be8fd-b6d7-4c92-a80c-ece5b5789e69": {
+      "children": [
+        "88bab527-1aa4-4921-87bc-0bac595f98fc",
+        "dc8bbaed-7df4-4263-a491-93dce1944fba"
+      ],
+      "name": "הנוסע המתמיד - פודקאסט כדורגל עולמי",
+      "type": "folder",
+      "view": "folderView",
+      "imageUrl": "data/images/1637576460992.jpg",
+      "gid": "912be8fd-b6d7-4c92-a80c-ece5b5789e69",
+      "parent": "a9c24c7b-9fe5-4087-b2cc-098705329ea6",
+      "publishDate": 1637576465877
+    },
+    "7d5e7d3e-0663-4dac-8f75-8d8f761093bd": {
+      "children": [
+        "4b357ea4-476c-4102-9426-3227b468df7d",
+        "89315dbb-7345-4eef-b605-4a4af3526df8",
+        "43220fbe-ef1c-4224-8980-0ddf72e41c2e"
+      ],
+      "name": "ספיק נ' רול - פודקאסט כדורסל ישראלי",
+      "type": "folder",
+      "view": "folderView",
+      "imageUrl": "data/images/1637576491062.jpg",
+      "gid": "7d5e7d3e-0663-4dac-8f75-8d8f761093bd",
+      "parent": "a9c24c7b-9fe5-4087-b2cc-098705329ea6",
+      "publishDate": 1558527008284
+    },
+    "43220fbe-ef1c-4224-8980-0ddf72e41c2e": {
+      "children": [],
+      "name": "תיקיה חדשה",
+      "type": "folder",
+      "view": "folderView",
+      "gid": "43220fbe-ef1c-4224-8980-0ddf72e41c2e",
+      "parent": "7d5e7d3e-0663-4dac-8f75-8d8f761093bd"
+    },
+    "0af6d25b-5f9a-42b7-a9d8-2cfda3900c62": {
+      "name": "22.12 - רז זהבי ונדב צנציפר",
+      "type": "video",
+      "description": "",
+      "time": "2026/12/22 16:01",
+      "displayPublishDate": false,
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP754774/HLS/playlist.m3u8",
+      "imageUrl": "data/images/1641710982783.jpg",
+      "insertionDate": 1798034495784,
+      "gid": "0af6d25b-5f9a-42b7-a9d8-2cfda3900c62",
+      "parent": "3336ecea-4234-4761-8a00-d5f64edffc2c",
+      "publishDate": 1798034495785
+    },
+    "8d8fd1bd-4a08-4a4d-9793-765594518dcd": {
+      "name": "21.12 - נדב צנציפר וצביקה שרף",
+      "type": "video",
+      "description": "",
+      "time": "2026/12/21 14:13",
+      "displayPublishDate": false,
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP754773/HLS/playlist.m3u8",
+      "imageUrl": "data/images/1641710982783.jpg",
+      "insertionDate": 1797941616345,
+      "gid": "8d8fd1bd-4a08-4a4d-9793-765594518dcd",
+      "parent": "3336ecea-4234-4761-8a00-d5f64edffc2c",
+      "publishDate": 1797941616346
+    },
+    "061d0b00-d830-4aaa-a7c6-7c6287912916": {
+      "name": "סאגת האצטדיון של סכנין ולקראת המשחק של חולון",
+      "type": "video",
+      "description": "",
+      "time": "2022/01/19 17:30",
+      "displayPublishDate": true,
+      "url": "https://rgesport5-vh.akamaihd.net/i/bynet/sport5/PRV3/7Au4WlvBto/App/HSP489559_,64,.mp4.csmil/master.m3u8",
+      "imageUrl": "data/images/1623829578167.jpg",
+      "insertionDate": 1642607758782,
+      "gid": "061d0b00-d830-4aaa-a7c6-7c6287912916",
+      "parent": "27259c01-50a6-4217-8759-c0c766075f30",
+      "publishDate": 1642607758783
+    },
+    "dfee9e61-6bce-442a-918b-5413718c25de": {
+      "name": "סוכן השחקנים דודן דהאן בראיון",
+      "type": "video",
+      "description": "",
+      "time": "2021/02/08 18:00",
+      "displayPublishDate": true,
+      "url": "https://rgesport5-vh.akamaihd.net/i/bynet/sport5/sport5/PRV6/JWOXZCRsqy/App/DUDU_DAHAN_RADIO_080221_,400,700,1100,1800,.mp4.csmil/master.m3u8",
+      "imageUrl": "data/images/1620717832746.jpg",
+      "insertionDate": 1612805590598,
+      "gid": "dfee9e61-6bce-442a-918b-5413718c25de",
+      "parent": "a3880a38-d7dd-415d-b716-9c77b45082cf",
+      "publishDate": 1612805590608
+    },
+    "4b357ea4-476c-4102-9426-3227b468df7d": {
+      "name": "אירופה בידינו, הליגה משתגעת",
+      "type": "video",
+      "description": "מכבי ת\"א והמסר לרומן סורקין",
+      "time": "2026/12/24 14:16",
+      "displayPublishDate": false,
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP740551/HLS/playlist.m3u8",
+      "imageUrl": "data/images/1798114682583.jpeg",
+      "insertionDate": 1798114689055,
+      "gid": "4b357ea4-476c-4102-9426-3227b468df7d",
+      "parent": "7d5e7d3e-0663-4dac-8f75-8d8f761093bd",
+      "publishDate": 1798114689056
+    },
+    "89315dbb-7345-4eef-b605-4a4af3526df8": {
+      "name": "סערה שלא נגמרת",
+      "type": "video",
+      "description": "פתיחת העונה ההיסטורית של הפועל ירושלים נמשכת, מכבי והפועל ת\"א מתעסקות בהכל, חוץ מכדורסל.",
+      "time": "2026/12/17 14:36",
+      "displayPublishDate": false,
+      "imageUrl": "data/images/1797510940418.jpeg",
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP700362/HLS/playlist.m3u8",
+      "insertionDate": 1797510979585,
+      "gid": "89315dbb-7345-4eef-b605-4a4af3526df8",
+      "parent": "7d5e7d3e-0663-4dac-8f75-8d8f761093bd",
+      "publishDate": 1797510979585
+    },
+    "231503f6-ac40-4bab-b3c0-e4f59de1928a": {
+      "name": "סיכום משחקי השבת ועדן שמיר בראיון",
+      "type": "video",
+      "description": "",
+      "time": "2019/04/07 21:00",
+      "displayPublishDate": false,
+      "url": "akamaihd.net/i/video/delivery/d9/c1/d9c12a6b-b72e-4c98-b5a4-03ba0650716a/070420191705_hsp393753_,80,160,55,35,110,0k.mp4.csmil/master.m3u8",
+      "imageUrl": "data/images/1540812151840.jpg",
+      "insertionDate": 1554925211635,
+      "gid": "231503f6-ac40-4bab-b3c0-e4f59de1928a",
+      "parent": "27259c01-50a6-4217-8759-c0c766075f30",
+      "publishDate": 1554925211641
+    },
+    "25c820da-55c8-4ec7-8bdd-1308ef93bb4e": {
+      "name": "איתן תבריזי על השיפוט במחזור האחרון",
+      "type": "video",
+      "description": "",
+      "time": "2020/02/18 17:00",
+      "displayPublishDate": true,
+      "url": "‏https://rgesport5-vh.akamaihd.net/i/bynet/sport5/PRV1/jn0SLadQjw/App/eitan_radio_,64,.mp4.csmil/master.m3u8",
+      "imageUrl": "data/images/1582040371176.jpeg",
+      "insertionDate": 1582040078787,
+      "gid": "25c820da-55c8-4ec7-8bdd-1308ef93bb4e",
+      "parent": "a3880a38-d7dd-415d-b716-9c77b45082cf",
+      "publishDate": 1582040078793
+    },
+    "df94939e-08a7-4a6d-a495-7ec452e499f4": {
+      "name": "יעקב בוזגלו בתגובה למהלך של מאור",
+      "type": "video",
+      "description": "",
+      "time": "2020/03/25 20:00",
+      "displayPublishDate": true,
+      "url": "akamaihd.net/i/bynet/sport5/sport5/PRV3/K5rzhz327P/App/NM_VTR_RADIO_BUZAGLO_250320_,400,700,1100,1800,.mp4.csmil/master.m3u8",
+      "insertionDate": 1585211849564,
+      "gid": "df94939e-08a7-4a6d-a495-7ec452e499f4",
+      "parent": "a3880a38-d7dd-415d-b716-9c77b45082cf",
+      "publishDate": 1585211849571,
+      "imageUrl": "data/images/1585211933587.jpeg"
+    },
+    "cdaa485a-8a6e-4dff-bd7d-676fece4dbc8": {
+      "name": "מדר חותם בפרטיזן ולקראת משחקי הישראליות באירופה",
+      "type": "video",
+      "description": "",
+      "time": "2021/08/19 16:38",
+      "displayPublishDate": false,
+      "imageUrl": "data/images/1620718284522.jpg",
+      "insertionDate": 1629639562488,
+      "url": ".https://rgesport5-vh.akamaihd.net/i/bynet/sport5/sport5/PRV4/6W8ngGza52/App/HSP489459_,400,700,1100,1800,.mp4.csmil/master.m3u8",
+      "gid": "cdaa485a-8a6e-4dff-bd7d-676fece4dbc8",
+      "parent": "27259c01-50a6-4217-8759-c0c766075f30",
+      "publishDate": 1629639562496
+    },
+    "66b24141-882b-4884-9b75-516c128ded5d": {
+      "name": "\"אליפות? תיזהרו לא לסיים בפלייאוף התחתון\"",
+      "type": "video",
+      "description": "הסבל של מכבי, אלמוג לא הולך לשום מקום וזו מכבי חיפה?!",
+      "time": "2026/12/22 14:08",
+      "displayPublishDate": false,
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/OLIM_LAREGEL_221226_MP3/HLS/playlist.m3u8",
+      "imageUrl": "data/images/1797941355626.jpeg",
+      "insertionDate": 1797941362660,
+      "gid": "66b24141-882b-4884-9b75-516c128ded5d",
+      "parent": "eb0b1609-9bcd-49cc-acac-963dd0a7ba74",
+      "publishDate": 1797941362661
+    },
+    "1b1b74fa-a35b-4dd0-b463-3a03b9b6fab8": {
+      "name": "גיא לוזון שובר את הכלים",
+      "type": "video",
+      "description": "מאמן הצעירה לשעבר חולם על הבוגרת, לא מבין את בן שמעון וכועס על התבוסה באירלנד",
+      "time": "2026/12/16 14:32",
+      "displayPublishDate": false,
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP667493/HLS/playlist.m3u8",
+      "imageUrl": "data/images/1797510854159.jpeg",
+      "insertionDate": 1797510860286,
+      "gid": "1b1b74fa-a35b-4dd0-b463-3a03b9b6fab8",
+      "parent": "eb0b1609-9bcd-49cc-acac-963dd0a7ba74",
+      "publishDate": 1797510860287
+    },
+    "88bab527-1aa4-4921-87bc-0bac595f98fc": {
+      "name": "\"אוריין גורן, זוהי רק ההתחלה\"",
+      "type": "video",
+      "description": "נדב יעקובי מארח את שי פל ראש חוג אוהדי ברצלונה בישראל",
+      "time": "2026/12/23 13:36",
+      "displayPublishDate": false,
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP639105/HLS/playlist.m3u8",
+      "imageUrl": "data/images/1798025918571.jpeg",
+      "insertionDate": 1798025930618,
+      "gid": "88bab527-1aa4-4921-87bc-0bac595f98fc",
+      "parent": "912be8fd-b6d7-4c92-a80c-ece5b5789e69",
+      "publishDate": 1798025930618
+    },
+    "dc8bbaed-7df4-4263-a491-93dce1944fba": {
+      "name": "סיכום מחזור 6 של ליגת האלופות - פרק 363",
+      "type": "video",
+      "description": "נדב יעקבי ומיכאל וינסנדט מסכמים את מחזור 6 של ליגת האלופות",
+      "time": "2026/12/10 02:00",
+      "displayPublishDate": false,
+      "url": "https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP6391041_179689087888/HLS/playlist.m3u8",
+      "insertionDate": 1796891921647,
+      "gid": "dc8bbaed-7df4-4263-a491-93dce1944fba",
+      "parent": "912be8fd-b6d7-4c92-a80c-ece5b5789e69",
+      "publishDate": 1796891921648,
+      "imageUrl": "data/images/1796892739214.jpeg"
+    }
+  }
+}

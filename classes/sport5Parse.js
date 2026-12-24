@@ -1,15 +1,17 @@
 /**
- * Pure helpers for the Sport 5 VOD JSON feed (VodCentertDS.txt).
+ * Pure helpers for the Sport 5 VOD JSON feed (VodCentertDS.txt) and the
+ * per-subcategory GetAllCategories.aspx payloads.
  *
  * The feed is one object: Category.Category is the list of top-level
  * categories. Each of those carries the recent Items for that series.
- * Nested Category nodes name seasons and rounds; this file does not
- * include their Items.
+ * Nested Category nodes name seasons and rounds; VodCentertDS.txt does
+ * not include their Items. Those items come from
+ * /ajax/GetAllCategories.aspx/GettMessage?catID=<id>.
  *
  * stream_url is usually "about:blank;" and the playable watch URL is in
- * stream_url_bak. The watch URL wraps the HLS playlist in the src query
- * parameter. Items whose src is empty, relative, or otherwise unplayable
- * are skipped.
+ * stream_url_bak. Watch URLs wrap the HLS playlist in src, videoUrl, or
+ * clipId. Items whose inner URL is empty, relative, or otherwise
+ * unplayable are skipped.
  */
 
 const { PREFIX } = require("./constants");
@@ -17,6 +19,7 @@ const { PREFIX } = require("./constants");
 const CATALOG_SUBTYPE = "s";
 const CATALOG_TYPE = "series";
 const SERIES_LINK_BASE = "https://vod.sport5.co.il/?Vc=";
+const CLIP_HLS_BASE = "https://sport5-vh.akamaihd.net/i/";
 
 function asList(value) {
     if (value == null) return [];
@@ -52,6 +55,10 @@ function categoriesFromFeed(feed) {
     return asList(root).filter((category) => category && typeof category === "object");
 }
 
+function childCategories(category) {
+    return asList(category && category.Category).filter((child) => child && typeof child === "object");
+}
+
 function itemsFromCategory(category) {
     const items = category && category.Items && category.Items.Item;
     return asList(items).filter((item) => item && typeof item === "object");
@@ -81,23 +88,72 @@ function isPlayableMediaUrl(url) {
     return /\.m3u8(\?|$)/i.test(text) || /\.mp4(\?|$)/i.test(text);
 }
 
-/**
- * Sport 5 wraps the CDN playlist in watch.sport5.co.il?src=....
- * Stremio needs the inner HLS (or MP4) URL. An empty src is not playable.
- */
-function extractPlayableUrl(watchUrl) {
-    const text = String(watchUrl || "").trim();
+function decodeQueryValue(value) {
+    const text = String(value || "").trim();
     if (!text) return "";
     try {
-        const url = new URL(text);
-        if (url.hostname.replace(/^www\./, "") === "watch.sport5.co.il") {
-            const src = String(url.searchParams.get("src") || "").trim();
-            return isPlayableMediaUrl(src) ? src : "";
-        }
+        return decodeURIComponent(text.replace(/\+/g, " ")).trim();
     } catch (error) {
-        return "";
+        return text;
     }
-    return isPlayableMediaUrl(text) ? text : "";
+}
+
+function queryParam(url, name) {
+    const text = String(url || "").trim();
+    if (!text) return "";
+    try {
+        const parsed = new URL(text);
+        const value = parsed.searchParams.get(name);
+        if (value) return String(value).trim();
+    } catch (error) {
+        // Fall through to a regex for slightly malformed watch URLs.
+    }
+    const pattern = new RegExp("[?&]" + name + "=([^&]*)", "i");
+    const match = text.match(pattern);
+    return match ? decodeQueryValue(match[1]) : "";
+}
+
+/**
+ * Legacy Sport 5 clips expose clipId instead of a playlist URL.
+ * UEFA Champions League 2017 clips live under the UEFA/ path.
+ */
+function clipIdToHlsUrl(clipId, originalUrl) {
+    const id = String(clipId || "").trim();
+    if (!id) return "";
+    const uefa = String(originalUrl || "").includes("/UCL2017") ? "UEFA/" : "";
+    return CLIP_HLS_BASE + uefa + "video" + id + ".csmil/master.m3u8";
+}
+
+/**
+ * Sport 5 wraps the CDN playlist in watch.sport5.co.il?src=...,
+ * videoUrl=..., or clipId=.... Stremio needs the inner HLS (or MP4) URL.
+ * An empty src is not playable.
+ */
+function extractPlayableUrl(watchUrl, depth) {
+    const text = String(watchUrl || "").trim();
+    const nest = depth == null ? 0 : depth;
+    if (!text || nest > 4) return "";
+    if (isPlayableMediaUrl(text)) return text;
+
+    const videoUrl = queryParam(text, "videoUrl");
+    if (videoUrl) {
+        const inner = extractPlayableUrl(videoUrl, nest + 1);
+        if (inner) return inner;
+    }
+
+    const clipId = queryParam(text, "clipId");
+    if (clipId) {
+        const built = clipIdToHlsUrl(clipId, text);
+        if (isPlayableMediaUrl(built)) return built;
+    }
+
+    const src = queryParam(text, "src");
+    if (src) {
+        const inner = extractPlayableUrl(src, nest + 1);
+        if (inner) return inner;
+    }
+
+    return "";
 }
 
 function resolveItemStream(item) {
@@ -146,17 +202,80 @@ function seriesLink(categoryId) {
     return SERIES_LINK_BASE + encodeURIComponent(String(categoryId));
 }
 
-function videoFromItem(item, seriesId, seriesName, episodeNumber) {
+/**
+ * Season folders are named "2026/27" or contain a year such as
+ * "עונה חדשה של בובה - 2026". Top-level recent items stay season 1.
+ */
+function seasonFromPath(pathNames) {
+    for (const name of pathNames || []) {
+        const text = String(name || "");
+        const slash = text.match(/(20\d{2})\s*\/\s*\d{2}/);
+        if (slash) return Number(slash[1]);
+        const year = text.match(/(20\d{2})/);
+        if (year) return Number(year[1]);
+    }
+    return 1;
+}
+
+/**
+ * Nested Category nodes under each top-level series. VodCentertDS.txt
+ * lists them without Items; each id is fetched separately.
+ */
+function nestedCategoryJobs(feed) {
+    const jobs = [];
+    const parsed = feed && feed.Category ? feed : parseSport5Feed(feed);
+    if (!parsed) return jobs;
+
+    function walk(category, topLevelId, pathNames) {
+        for (const child of childCategories(category)) {
+            const id = child.ID;
+            const name = String(child.Name || "").trim();
+            const nextPath = name ? pathNames.concat([name]) : pathNames.slice();
+            if (id != null && id !== "") {
+                jobs.push({
+                    id: String(id),
+                    name,
+                    topLevelId: String(topLevelId),
+                    path: nextPath,
+                    season: seasonFromPath(nextPath)
+                });
+            }
+            walk(child, topLevelId, nextPath);
+        }
+    }
+
+    for (const category of categoriesFromFeed(parsed)) {
+        if (category.ID == null || category.ID === "") continue;
+        walk(category, category.ID, []);
+    }
+    return jobs;
+}
+
+/**
+ * GetAllCategories.aspx returns { Category: { Category: { Items } } }.
+ * Category may be a single object or a one-element list.
+ */
+function itemsFromSubcategoryPayload(raw) {
+    const feed = parseSport5Feed(raw);
+    if (!feed) return [];
+    const root = feed.Category && feed.Category.Category;
+    const node = Array.isArray(root) ? root[0] : root;
+    if (!node || typeof node !== "object") return [];
+    return itemsFromCategory(node);
+}
+
+function videoFromItem(item, seriesId, seriesName, episodeNumber, season, pathLabel) {
     const streamUrl = resolveItemStream(item);
     if (!streamUrl) return null;
     const docId = String(item.doc_id || item.id || episodeNumber);
     const title = String(item.title || "").trim() || seriesName;
+    const abstract = String(item.abstract || "").trim();
     const video = {
         id: seriesId + ":" + docId,
         name: title,
-        season: 1,
+        season: season || 1,
         episode: episodeNumber,
-        description: String(item.abstract || "").trim(),
+        description: abstract || String(pathLabel || "").trim(),
         thumbnail: String(item.img_upload || "").trim(),
         episodeLink: String(item.url || "").trim(),
         streams: [{ url: streamUrl, name: title }]
@@ -166,16 +285,41 @@ function videoFromItem(item, seriesId, seriesName, episodeNumber) {
     return video;
 }
 
+function assignEpisodeNumbers(videos) {
+    const counters = new Map();
+    for (const video of videos) {
+        const season = video.season || 1;
+        const next = (counters.get(season) || 0) + 1;
+        counters.set(season, next);
+        video.episode = next;
+    }
+}
+
+function subcategoryItemsMap(subcategoryItems) {
+    if (!subcategoryItems || typeof subcategoryItems !== "object") return {};
+    return subcategoryItems;
+}
+
 /**
  * Map the feed to Stremio series records. Categories with no playable
  * items are omitted. skipped counts items that had no valid stream.
+ * subcategoryItems is an optional map of nested category id -> items.
+ * Episodes are deduplicated by doc_id within each top-level series.
  */
-function catalogFromFeed(raw) {
+function catalogFromFeed(raw, subcategoryItems) {
     const feed = parseSport5Feed(raw);
     if (!feed) {
         return { series: [], skipped: 0, categories: 0, parsed: false };
     }
     const categories = categoriesFromFeed(feed);
+    const extras = subcategoryItemsMap(subcategoryItems);
+    const jobs = nestedCategoryJobs(feed);
+    const jobsByTop = new Map();
+    for (const job of jobs) {
+        if (!jobsByTop.has(job.topLevelId)) jobsByTop.set(job.topLevelId, []);
+        jobsByTop.get(job.topLevelId).push(job);
+    }
+
     const series = [];
     let skipped = 0;
 
@@ -188,22 +332,39 @@ function catalogFromFeed(raw) {
         const videos = [];
         const genres = [];
         const seenGenres = new Set();
+        const seenDocs = new Set();
 
-        for (const item of itemsFromCategory(category)) {
-            const video = videoFromItem(item, id, name, videos.length + 1);
+        const addItem = (item, season, pathLabel) => {
+            const docId = String(item.doc_id || item.id || "").trim();
+            if (docId && seenDocs.has(docId)) return;
+            const video = videoFromItem(item, id, name, videos.length + 1, season, pathLabel);
             if (!video) {
                 skipped += 1;
-                continue;
+                return;
             }
+            if (docId) seenDocs.add(docId);
             videos.push(video);
             for (const genre of genresFromTags(item.tags)) {
                 if (seenGenres.has(genre)) continue;
                 seenGenres.add(genre);
                 genres.push(genre);
             }
+        };
+
+        for (const item of itemsFromCategory(category)) {
+            addItem(item, 1, "");
+        }
+
+        for (const job of jobsByTop.get(String(categoryId)) || []) {
+            const nestedItems = asList(extras[job.id]).filter((item) => item && typeof item === "object");
+            const pathLabel = job.path.join(" · ");
+            for (const item of nestedItems) {
+                addItem(item, job.season, pathLabel);
+            }
         }
 
         if (videos.length === 0) continue;
+        assignEpisodeNumbers(videos);
 
         series.push({
             id,
@@ -220,6 +381,7 @@ function catalogFromFeed(raw) {
         series,
         skipped,
         categories: categories.length,
+        nestedCategories: jobs.length,
         parsed: true
     };
 }
@@ -230,13 +392,19 @@ module.exports = {
     asList,
     parseSport5Feed,
     categoriesFromFeed,
+    childCategories,
     itemsFromCategory,
     isBlankStream,
     pickWatchUrl,
+    isPlayableMediaUrl,
     extractPlayableUrl,
     resolveItemStream,
     parseSport5Date,
     genresFromTags,
     sport5SeriesId,
+    seasonFromPath,
+    nestedCategoryJobs,
+    itemsFromSubcategoryPayload,
+    clipIdToHlsUrl,
     catalogFromFeed
 };

@@ -1,0 +1,51 @@
+{
+  "Category": {
+    "Category": {
+      "ID": "12363",
+      "Name": "שלב הליגה",
+      "Items": {
+        "Item": [
+          {
+            "abstract": "",
+            "doc_id": "560099",
+            "fld_id": "12363",
+            "id": "2",
+            "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/0/Size272x202/1773320.jpg",
+            "stream_url": "about:blank;",
+            "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/NM_TAK_DORTMUND_080926/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=3779%26Vi=560075&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1773320.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+            "tags": "<tags><tag><seq>1</seq><tag_name>בורוסיה דורטמונד</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11966</tag_link></tag><tag><seq>2</seq><tag_name>ויאריאל</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=4730</tag_link></tag><tag><seq>3</seq><tag_name>ליגת האלופות</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=397</tag_link></tag></tags>",
+            "title": "שלב הליגה: משחק מחזור מהקטגוריה המקוננת",
+            "url": "https://vod.sport5.co.il/?Vc=12363&Vi=560099",
+            "video_date": "21:00 - 17.09.26"
+          },
+          {
+            "abstract": "",
+            "doc_id": "560077",
+            "fld_id": "12363",
+            "id": "0",
+            "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/6/Size272x202/1773316.jpg",
+            "stream_url": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/TAK_MADRID_0809261_178890172332/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=3779%26Vi=560077&poster=https://www.sport5.co.il/Sip_Storage/FILES/6/Size304X227/1773316.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+            "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/TAK_MADRID_0809261_178890172332/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=3779%26Vi=560077&poster=https://www.sport5.co.il/Sip_Storage/FILES/6/Size304X227/1773316.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+            "tags": "<tags><tag><seq>1</seq><tag_name>אינטר</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11960</tag_link></tag><tag><seq>2</seq><tag_name>ליגת האלופות</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=397</tag_link></tag><tag><seq>3</seq><tag_name>ריאל מדריד</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11952</tag_link></tag></tags>",
+            "title": "ברגל ימין: 1:2 לריאל מדריד על אינטר במחזור הפתיחה",
+            "url": "https://vod.sport5.co.il/?Vc=3779&Vi=560077",
+            "video_date": "15:17 - 08.09.26"
+          },
+          {
+            "abstract": "",
+            "doc_id": "560100",
+            "fld_id": "12363",
+            "id": "1",
+            "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/8/Size272x202/1773318.jpg",
+            "stream_url": "about:blank;",
+            "stream_url_bak": "https://watch.sport5.co.il?src=&live=False",
+            "tags": "<tags><tag><seq>1</seq><tag_name>ליגת האלופות</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=397</tag_link></tag><tag><seq>2</seq><tag_name>מנצ'סטר סיטי</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11954</tag_link></tag><tag><seq>3</seq><tag_name>פורטו</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11962</tag_link></tag></tags>",
+            "title": "פריט בלי קישור ניגון",
+            "url": "https://vod.sport5.co.il/?Vc=12363&Vi=560100",
+            "video_date": "15:12 - 08.09.26"
+          }
+        ]
+      }
+    }
+  }
+}

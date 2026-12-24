@@ -171,11 +171,11 @@ module.exports = {
         },
 
         'Sport5Scraper': {
-            parallelFetching: false,       // One JSON feed, no per-series fetches
-            batchSize: 1,
-            delayBetweenBatches: 0,
-            requestsPerSecond: 2,
-            circuitBreakerThreshold: 3
+            parallelFetching: true,        // Nested GetAllCategories fetches, bounded
+            batchSize: 5,
+            delayBetweenBatches: 80,
+            requestsPerSecond: 6,
+            circuitBreakerThreshold: 8
         }
 
         // Other scrapers will use defaults (sequential) unless specified here
@@ -336,7 +336,14 @@ module.exports = {
         URL_VOD: "https://vod.sport5.co.il/HTML/External/VodCentertDS.txt",
         // vod.sport5.co.il is geo-restricted. The same file is also served here.
         URL_VOD_FALLBACK: "https://www.sport5.co.il/HTML/External/VodCentertDS.txt",
-        URL_BASE: "https://vod.sport5.co.il"
+        URL_BASE: "https://vod.sport5.co.il",
+        // Nested seasons/rounds. Geo-restricted like the VOD host; www returns 404.
+        URL_GET_CATEGORIES: "https://vod.sport5.co.il/ajax/GetAllCategories.aspx/GettMessage",
+        URL_RADIO: "https://radio.sport5.co.il/data/data.json",
+        SUBCATEGORY_CONCURRENCY: 5,
+        SUBCATEGORY_DELAY_MS: 80,
+        SUBCATEGORY_TIMEOUT_MS: 15000,
+        SUBCATEGORY_RETRIES: 2
     },
 
     //Knesset

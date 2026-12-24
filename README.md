@@ -118,7 +118,7 @@ Check if the server is running.
 | kan88 | KAN 88 | Podcasts | On-demand stream resolution |
 | mako | Mako (Channel 12) | TV Series | Token-based streams |
 | reshet | Reshet (Channel 13) | TV Series | |
-| sport5 | Sport 5 | Sports VOD | Single JSON feed; HLS streams in `output/stremio-sport5.zip` |
+| sport5 | Sport 5 | Sports VOD | VOD feed plus nested seasons and radio/podcasts; HLS streams in `output/stremio-sport5.zip` |
 | livetv | Various | Live TV | |
 
 `kanPodcasts` also reads the kids podcasts lobby (`/lobby-kids/podcasts-kids/` and its load-more endpoint). A kids show is matched to the Kan podcast of the same title, and that series is published with subtype `h` (הסכתים לילדים) instead of `p`. A kids show with no Kan podcast is scraped from kankids.org.il. If the kids lobby cannot be read, series already published as `h` stay `h`.
