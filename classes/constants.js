@@ -176,6 +176,14 @@ module.exports = {
             delayBetweenBatches: 80,
             requestsPerSecond: 6,
             circuitBreakerThreshold: 8
+        },
+
+        'Ch14Scraper': {
+            parallelFetching: true,
+            batchSize: 4,
+            delayBetweenBatches: 80,
+            requestsPerSecond: 4,
+            circuitBreakerThreshold: 8
         }
 
         // Other scrapers will use defaults (sequential) unless specified here
@@ -344,6 +352,25 @@ module.exports = {
         SUBCATEGORY_DELAY_MS: 80,
         SUBCATEGORY_TIMEOUT_MS: 15000,
         SUBCATEGORY_RETRIES: 2
+    },
+
+    // Channel 14 (עכשיו 14) Univtec Insight API. x-tenant-id selects the tenant.
+    // CMS findOnlyPublish is shared across tenants, so series lists are filtered
+    // by ACCOUNT_ID. pages/* already scopes to channel14.
+    CH14: {
+        API_BASE: "https://insight-api-shared.univtec.com",
+        TENANT_ID: "channel14",
+        ACCOUNT_ID: "6397753fff871971ae6a3c03",
+        PROGRAMS_PAGE_ID: "66d85aaa6e9a9c00237dec06",
+        ORIGIN: "https://vod.c14.co.il",
+        REFERER: "https://vod.c14.co.il/",
+        USER_AGENT: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        SERIES_CONCURRENCY: 4,
+        REQUEST_DELAY_MS: 80,
+        CMS_PAGE_SIZE: 100,
+        TIMEOUT_MS: 30000,
+        RETRIES: 3,
+        RETRY_DELAY_MS: 400
     },
 
     //Knesset

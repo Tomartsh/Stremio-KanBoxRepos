@@ -18,6 +18,7 @@
  *   - mako
  *   - reshet
  *   - sport5
+ *   - ch14
  */
 
 const path = require('path');
@@ -145,6 +146,7 @@ async function main() {
         console.log('  - mako');
         console.log('  - reshet');
         console.log('  - sport5');
+        console.log('  - ch14');
         process.exit(1);
     }
 

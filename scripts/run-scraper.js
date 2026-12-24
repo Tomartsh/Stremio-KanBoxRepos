@@ -33,6 +33,8 @@ const scrapers = {
     mako: () => new (require("../classes/MakoScraper.js"))(),
     reshet: () => new (require("../classes/ReshetScraper.js"))(),
     sport5: () => new (require("../classes/Sport5Scraper.js"))(),
+    ch14: () => new (require("../classes/Ch14Scraper.js"))(),
+    channel14: () => new (require("../classes/Ch14Scraper.js"))(),
     livetv: () => new (require("../classes/LiveTV.js"))()
 };
 

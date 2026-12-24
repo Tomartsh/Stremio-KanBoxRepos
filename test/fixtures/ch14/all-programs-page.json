@@ -1,0 +1,188 @@
+{
+  "_id": "66d85aaa6e9a9c00237dec06",
+  "name": "כל התכניות",
+  "customerCode": "channel14",
+  "regionCode": "all",
+  "type": "HYBRID",
+  "status": "active",
+  "main": false,
+  "renderingOrder": 2,
+  "layout": {
+    "key": "GRID_THUMBNAILS",
+    "label": "Grid Of Thumbnails",
+    "type": "HYBRID",
+    "description": "Grid Of Thumbnails",
+    "hashasDoubleEnrty": false,
+    "platforms": {
+      "mobile": true,
+      "smarttv": true,
+      "web": true
+    },
+    "medias": [
+      {
+        "contentKey": "serie",
+        "entity": "series",
+        "media": "shows",
+        "title": "Series",
+        "defaultFilter": {
+          "filterKey": "seriesType",
+          "filterValue": "series",
+          "filterOperator": "$eq"
+        },
+        "allowedFilters": [
+          {
+            "value": "genre",
+            "text": "Genre"
+          },
+          {
+            "value": "listClassification",
+            "text": "List Classification"
+          },
+          {
+            "value": "mainCategory",
+            "text": "Main Category"
+          },
+          {
+            "value": "secondCategory",
+            "text": "Second Category"
+          },
+          {
+            "value": "featureCategory",
+            "text": "Featured Category"
+          }
+        ]
+      },
+      {
+        "contentKey": "program",
+        "entity": "series",
+        "media": "shows",
+        "title": "Programs",
+        "defaultFilter": {
+          "filterKey": "seriesType",
+          "filterValue": "program",
+          "filterOperator": "$eq"
+        },
+        "allowedFilters": [
+          {
+            "value": "genre",
+            "text": "Genre"
+          },
+          {
+            "value": "listClassification",
+            "text": "List Classification"
+          },
+          {
+            "value": "mainCategory",
+            "text": "Main Category"
+          },
+          {
+            "value": "secondCategory",
+            "text": "Second Category"
+          },
+          {
+            "value": "featureCategory",
+            "text": "Featured Category"
+          }
+        ]
+      }
+    ],
+    "name": "GRID_THUMBNAILS",
+    "config": {
+      "presets": {
+        "Grid": {
+          "presetId": "",
+          "presetName": ""
+        }
+      }
+    }
+  },
+  "sections": [
+    {
+      "title": "כל התכניות",
+      "component": null,
+      "componentMetadata": null,
+      "renderingPosition": null,
+      "sectionId": null,
+      "count": 42,
+      "items": [
+        {
+          "id": "63cd2cf4ca5a380012e20fe0",
+          "title": "הפטריוטים",
+          "seriesType": "program",
+          "image": "https://channel14.vod.immergo.tv/channel14/uploaded/ed86e026-804e-4481-aa6f-80369bd92f1a.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/ed86e026-804e-4481-aa6f-80369bd92f1a.png",
+          "poster": "https://channel14.vod.immergo.tv/channel14/uploaded/b614291a-fbcd-45f0-bd47-aaddc10daee0.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/b614291a-fbcd-45f0-bd47-aaddc10daee0.png",
+          "description": "תוכנית סאטירה יומית בהגשת העיתונאי ינון מגל. הפטריוטים מסכמים לנו את האירועים החמים והחשובים של היום, מביעים את דעתם, מתווכחים - ועל הדרך מעלים לנו חיוך על הפנים",
+          "date": 1705417198641,
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 1165,
+          "amountOfSeasons": null,
+          "guid": "af68883b-94bb-49b7-90b5-f489d2dcdff9"
+        },
+        {
+          "id": "63cd2ce27a76370011b6185e",
+          "title": "החדשות",
+          "seriesType": "program",
+          "image": "https://channel14.vod.immergo.tv/channel14/uploaded/4408b83b-e0bc-4b27-b1e2-400d9b53947a.jpeg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/4408b83b-e0bc-4b27-b1e2-400d9b53947a.jpeg",
+          "poster": "https://channel14.vod.immergo.tv/channel14/uploaded/3f27fa08-ceea-4aed-b86f-d838d795e278.jpeg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/3f27fa08-ceea-4aed-b86f-d838d795e278.jpeg",
+          "description": "החדשות בהגשת מגי טביבי ובהשתתפות כתבי ופרשני עכשיו 14, מדווחת בכל ערב על האירועים החשובים ביותר בארץ ובעולם",
+          "date": 1705330762194,
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 0,
+          "amountOfSeasons": null,
+          "guid": "3adf000f-c95f-4433-9039-c2a6ae6cf25d"
+        },
+        {
+          "id": "63a2e7124343c600125cdbb4",
+          "title": "ריקלין ושות'",
+          "seriesType": "program",
+          "image": "https://channel14.vod.immergo.tv/channel14/uploaded/420c798a-2272-42dc-8dad-a911816b1c5f.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/420c798a-2272-42dc-8dad-a911816b1c5f.png",
+          "poster": "https://channel14.vod.immergo.tv/channel14/uploaded/16b6de9e-b02a-4de0-bd8a-1c37ced2b87c.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/16b6de9e-b02a-4de0-bd8a-1c37ced2b87c.png",
+          "description": "ריקלין ושות' היא תוכנית אקטואליה יומית בהגשתו של שמעון ריקלין. התוכנית המציגה תכנים של מורשת, היסטוריה וארכאולוגיה",
+          "date": 1704553214909,
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 0,
+          "amountOfSeasons": null,
+          "guid": "61024c8d-b517-45f7-830e-8668afc2b860"
+        },
+        {
+          "id": "64ef201a491e2d0012a4ee14",
+          "title": "סופשבוע",
+          "seriesType": "program",
+          "image": "https://channel14.vod.immergo.tv/channel14/uploaded/9da5e997-58fc-484a-ac4b-577cbc72de8e.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/9da5e997-58fc-484a-ac4b-577cbc72de8e.png",
+          "poster": "https://channel14.vod.immergo.tv/channel14/uploaded/2e1b7ecb-f45d-4d04-8d15-508b9fcd32f0.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel14.vod.immergo.tv/channel14/uploaded/2e1b7ecb-f45d-4d04-8d15-508b9fcd32f0.png",
+          "description": "יעקב ברדוגו וחברי הפאנל מתכנסים לדון בכותרות שעשו לנו את השבוע החולף",
+          "date": 1701442711563,
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 83,
+          "amountOfSeasons": null,
+          "guid": "746eadcb-b7bb-4e00-b4ec-35c9a7d77d26"
+        }
+      ]
+    }
+  ],
+  "pageIconUrl": "",
+  "pageInactiveIconUrl": "",
+  "pinnedInBurgerMenuEnabled": false,
+  "onNav": true,
+  "onFooterMenu": false,
+  "onDropdownMenu": false,
+  "adHeaderBanner": false,
+  "adFooterBanner": false,
+  "adLabels": []
+}
