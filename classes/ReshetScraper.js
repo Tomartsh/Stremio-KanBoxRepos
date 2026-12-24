@@ -16,6 +16,13 @@ const {
     pageHasVodPlaylist,
     showSlugFromUrl
 } = require("./reshetDiscovery.js");
+const {
+    assignCurrentSeasonIds,
+    kalturaIdFromPublishedVideo,
+    posterFromCurrentEpisode,
+    currentSeriesJsonPath,
+    currentSeasonJsonPath
+} = require("./reshetCurrentProgram.js");
 const log4js = require("log4js");
 const BaseScraper = require("./BaseScraper.js");
 const TmdbHelper = require("./TmdbHelper.js");
@@ -274,7 +281,18 @@ function kalturaIdsFromDocument(doc) {
  * are gone: נטעלי ואלמוג looks like that and its manifests still play.
  */
 function programJsonFromHtml(body) {
-    if (body && typeof body === "object") return body;
+    if (body && typeof body === "object" && typeof body.querySelector !== "function" && (body.pageProps || body.props)) {
+        return body;
+    }
+    if (body && typeof body.querySelector === "function") {
+        const script = body.querySelector("script#__NEXT_DATA__");
+        if (!script || script.text == null) return null;
+        try {
+            return JSON.parse(script.text);
+        } catch (error) {
+            return null;
+        }
+    }
     const text = String(body || "");
     const match = text.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i);
     if (!match) return null;
@@ -283,6 +301,11 @@ function programJsonFromHtml(body) {
     } catch (error) {
         return null;
     }
+}
+
+function numericSeriesId(value) {
+    const text = String(value == null ? "" : value).trim();
+    return /^\d+$/.test(text) ? text : "";
 }
 
 function findProgramBlock(root) {
@@ -320,7 +343,7 @@ function normalizeAlternateEpisode(raw) {
         link: raw.link || "",
         video: {
             kalturaId: kalturaId,
-            poster: (raw.video && raw.video.poster) || raw.poster || ""
+            poster: posterFromCurrentEpisode(raw)
         }
     };
 }
@@ -602,13 +625,18 @@ class ReshetScraper extends BaseScraper {
         const pageFailed = status === "transient" || status === "removed";
         const emptyWithHistory = status === "empty" && publishedVideoCount(record) > 0;
         if (pageFailed || emptyWithHistory) {
-            const current = pageFailed ? await this.loadCurrentProgram(seriesReshetName) : { status: "ok", program: { episodes: [], totalCount: 0 } };
-            const program = current && current.program;
-            const episodeList = program && Array.isArray(program.episodes)
-                ? program.episodes.map(normalizeAlternateEpisode).filter(Boolean)
-                : [];
-            if (episodeList.length > 0) {
-                const collected = await this.collectSeasonVideos(episodeList, "1", id, pageLink);
+            const current = pageFailed
+                ? await this.loadCurrentProgram(seriesReshetName, seriesReshetId)
+                : { status: "ok", program: { episodes: [], totalCount: 0 }, seasons: [] };
+            const seasons = current && Array.isArray(current.seasons) ? current.seasons : [];
+            const episodeCount = seasons.reduce((sum, season) => {
+                const episodes = season && Array.isArray(season.episodes) ? season.episodes : [];
+                return sum + episodes.length;
+            }, 0);
+            // A complete seasons walk is required. The landing page only holds
+            // one season, so a partial list must not replace the published show.
+            if (current && current.status === "ok" && episodeCount > 0) {
+                const collected = await this.collectCurrentProgramVideos(seasons, id, pageLink);
                 if (!this._seriesGenreChoices) this._seriesGenreChoices = new Map();
                 this._seriesGenreChoices.set(id, {
                     samples: collected.genreSamples,
@@ -621,7 +649,7 @@ class ReshetScraper extends BaseScraper {
                 }
             }
             if (status !== "ok") {
-                const sawEmptyProgram = current && current.status === "ok" && program && Array.isArray(program.episodes) && program.episodes.length === 0;
+                const sawEmptyProgram = current && current.status === "ok" && episodeCount === 0;
                 if ((sawEmptyProgram || emptyWithHistory) && record) {
                     const verdict = await this.verdictForPublished(record, seriesReshetName);
                     if (verdict === "live") {
@@ -744,37 +772,205 @@ class ReshetScraper extends BaseScraper {
     }
 
     /**
-     * Best-effort read of /allshows/series/<id>/ after /all-shows/<slug>/
-     * redirects. A failure here is unknown, not a removal.
+     * Follow /all-shows/<slug>/ to the current show URL. Tests stub this.
+     * A 301 to /allshows/series/<id>/ is how live shows move. The shared
+     * fetch helper is used because a bare axios GET of these pages can 403.
      */
-    async loadCurrentProgram(slug) {
+    async fetchCurrentShowPage(slug) {
         const token = String(slug || "").trim();
-        if (!token) return { status: "unknown", program: null };
+        const loaded = await utils.fetchDataResult(RESHET.URL_BASE + "/all-shows/" + token + "/", false);
+        const status = Number(
+            loaded && loaded.error && (loaded.error.statusCode || (loaded.error.response && loaded.error.response.status))
+        ) || (loaded && loaded.doc ? 200 : 0);
+        return {
+            status: status,
+            finalUrl: "",
+            location: "",
+            data: loaded && loaded.doc,
+            timeout: !!(loaded && loaded.timeout)
+        };
+    }
+
+    /**
+     * Read every season on /allshows/series/<id>/ after the old episode JSON
+     * fails. The landing payload only includes the open season, so each
+     * remaining seasonsList position is fetched. Any failed season fetch
+     * fails the whole fallback: a single-season list is not a successful read.
+     */
+    async loadCurrentProgram(slug, hintedSeriesId) {
+        const token = String(slug || "").trim();
+        const failed = { status: "unknown", program: null, seasons: [] };
+        if (!token) return failed;
         try {
-            const response = await axios.get(RESHET.URL_BASE + "/all-shows/" + token + "/", {
-                timeout: 15000,
-                maxRedirects: 5,
-                validateStatus: () => true,
-                headers: {
-                    "User-Agent": RESHET.HEADERS["User-Agent"],
-                    "Accept": "text/html"
-                }
-            });
-            const finalUrl = (response.request && response.request.res && response.request.res.responseUrl) || "";
-            const seriesId = seriesIdFromLocation(finalUrl) || seriesIdFromLocation(response.headers && response.headers.location);
-            let program = findProgramBlock(programJsonFromHtml(response.data));
-            if (!program && seriesId && this._buildId) {
-                const loaded = await this.fetchSeriesPage(
-                    RESHET.URL_BASE + "/_next/data/" + this._buildId + "/he/allshows/series/" + seriesId + ".json"
-                );
-                if (classifyReshetHttp(loaded).kind === "ok") program = findProgramBlock(loaded.doc);
+            const page = await this.fetchCurrentShowPage(token);
+            const pageStatus = Number(page && page.status) || 0;
+            if (pageStatus === 404 || pageStatus === 410) {
+                logger.warn(`loadCurrentProgram => ${token}: current show page http-${pageStatus}`);
+                return failed;
             }
-            if (!program) return { status: "unknown", program: null };
-            return { status: "ok", program: program };
+            const pageJson = programJsonFromHtml(page && page.data);
+            const pageProgram = findProgramBlock(pageJson);
+            const seriesId = seriesIdFromLocation(page && page.finalUrl)
+                || seriesIdFromLocation(page && page.location)
+                || numericSeriesId(page && page.seriesId)
+                || numericSeriesId(pageProgram && pageProgram.seriesId)
+                || numericSeriesId(hintedSeriesId);
+            if (!seriesId || !this._buildId) {
+                logger.warn(`loadCurrentProgram => ${token}: no /allshows/series/<id>/ on the current show URL`);
+                return failed;
+            }
+            const loaded = await this.fetchSeriesPage(RESHET.URL_BASE + currentSeriesJsonPath(this._buildId, seriesId));
+            const httpStatus = classifyReshetHttp(loaded);
+            if (httpStatus.kind !== "ok") {
+                logger.warn(`loadCurrentProgram => ${token}: series ${seriesId} json ${httpStatus.reason}`);
+                return failed;
+            }
+            const program = findProgramBlock(loaded.doc) || pageProgram;
+            if (!program) {
+                logger.warn(`loadCurrentProgram => ${token}: series ${seriesId} had no program`);
+                return failed;
+            }
+            const seasons = await this.loadCurrentProgramSeasons(seriesId, program);
+            if (!seasons) return failed;
+            return { status: "ok", program: program, seasons: seasons, seriesId: seriesId };
         } catch (error) {
             logger.warn(`loadCurrentProgram => ${token}: ${error && error.message ? error.message : error}`);
-            return { status: "unknown", program: null };
+            return failed;
         }
+    }
+
+    /**
+     * Walk seasonsList and skip the season already present on the landing
+     * program. Returns null when any season page fails.
+     */
+    async loadCurrentProgramSeasons(seriesId, program) {
+        const landingEpisodes = program && Array.isArray(program.episodes) ? program.episodes : [];
+        const landingSeason = program && program.season && typeof program.season === "object" ? program.season : {};
+        const landingPosition = landingSeason.position;
+        const list = program && Array.isArray(program.seasonsList) ? program.seasonsList : [];
+        const source = list.length > 0
+            ? list
+            : [{
+                name: landingSeason.name || "",
+                position: landingPosition == null ? 1 : landingPosition
+            }];
+        const assigned = assignCurrentSeasonIds(source);
+        const seasons = [];
+        for (const row of assigned) {
+            const position = row.position;
+            let episodes;
+            const alreadyLoaded = list.length === 0
+                || (landingPosition != null && position != null && Number(position) === Number(landingPosition));
+            if (alreadyLoaded) {
+                episodes = landingEpisodes;
+            } else {
+                const loaded = await this.fetchSeriesPage(
+                    RESHET.URL_BASE + currentSeasonJsonPath(this._buildId, seriesId, position)
+                );
+                const httpStatus = classifyReshetHttp(loaded);
+                if (httpStatus.kind !== "ok") {
+                    logger.warn(`loadCurrentProgram => series ${seriesId} season ${position} ${httpStatus.reason}`);
+                    return null;
+                }
+                const seasonProgram = findProgramBlock(loaded.doc);
+                if (!seasonProgram || !Array.isArray(seasonProgram.episodes)) {
+                    logger.warn(`loadCurrentProgram => series ${seriesId} season ${position} had no episode list`);
+                    return null;
+                }
+                episodes = seasonProgram.episodes;
+            }
+            seasons.push({
+                seasonId: row.seasonId,
+                position: position,
+                name: row.name || "",
+                episodes: episodes
+            });
+        }
+        return seasons;
+    }
+
+    publishedEpisodesByKalturaId(seriesId, pageLink) {
+        const byKaltura = new Map();
+        const record = this.publishedSeriesRecord(seriesId, pageLink);
+        const videos = record && record.series
+            && ((record.series.meta && record.series.meta.videos) || record.series.videos);
+        if (!Array.isArray(videos)) return byKaltura;
+        for (const video of videos) {
+            const kalturaId = kalturaIdFromPublishedVideo(video);
+            if (!kalturaId || byKaltura.has(kalturaId)) continue;
+            byKaltura.set(kalturaId, video);
+        }
+        return byKaltura;
+    }
+
+    /**
+     * Build catalog videos from a complete current-layout seasons walk.
+     * Matched Kaltura entryIds keep the published episode number, season,
+     * released date, link, and reusable streams. New episodes are numbered
+     * after the published ones in that season, oldest first.
+     */
+    async collectCurrentProgramVideos(seasons, id, pageLink) {
+        const publishedByKaltura = this.publishedEpisodesByKalturaId(id, pageLink);
+        const videos = [];
+        const genreSamples = [];
+        let anyFetched = false;
+        for (const season of seasons || []) {
+            const seasonId = String(season && season.seasonId != null ? season.seasonId : "1");
+            const rawEpisodes = season && Array.isArray(season.episodes) ? season.episodes : [];
+            const normalized = rawEpisodes.map(normalizeAlternateEpisode).filter(Boolean);
+            // 13tv lists the newest episode first. Reverse so new numbers follow air order.
+            const ordered = normalized.slice().reverse();
+            const episodeData = ordered.map((episode, index) => ({
+                episode: episode,
+                index: index,
+                seasonId: seasonId,
+                published: publishedByKaltura.get(String(episode.video.kalturaId)) || null
+            }));
+            const episodeResults = await this.processBatch(
+                episodeData,
+                async (epData) => this.processOneReshetEpisode(epData, id, pageLink),
+                `reshet-episodes (Season ${seasonId})`
+            );
+            const kept = [];
+            const fresh = [];
+            const usedNumbers = new Set();
+            for (let index = 0; index < episodeResults.length; index++) {
+                const result = episodeResults[index];
+                if (!result || !result.video) continue;
+                const published = episodeData[index] && episodeData[index].published;
+                const video = result.video;
+                if (published) {
+                    if (published.reshetEpisodeId != null) video.reshetEpisodeId = published.reshetEpisodeId;
+                    if (published.season != null && published.season !== "") video.season = published.season;
+                    if (published.episode != null && published.episode !== "") video.episode = published.episode;
+                    if (published.id) video.id = published.id;
+                    if (published.episodeLink) video.episodeLink = published.episodeLink;
+                    if (published.released) video.released = published.released;
+                    if (published.thumbnail && !video.thumbnail) video.thumbnail = published.thumbnail;
+                    const keptNumber = Number(published.episode);
+                    if (Number.isFinite(keptNumber)) usedNumbers.add(keptNumber);
+                    kept.push(video);
+                } else {
+                    fresh.push(video);
+                }
+                if (result.streamReused) continue;
+                anyFetched = true;
+                genreSamples.push(Array.isArray(result.genres) ? result.genres : []);
+            }
+            let nextEpisode = 1;
+            for (const video of fresh) {
+                while (usedNumbers.has(nextEpisode)) nextEpisode += 1;
+                video.season = seasonId;
+                video.episode = nextEpisode;
+                video.id = id + ":" + seasonId + ":" + nextEpisode;
+                usedNumbers.add(nextEpisode);
+                nextEpisode += 1;
+            }
+            const seasonVideos = kept.concat(fresh);
+            seasonVideos.sort((a, b) => Number(a.episode) - Number(b.episode));
+            for (const video of seasonVideos) videos.push(video);
+        }
+        return { videos: videos, genreSamples: genreSamples, anyFetched: anyFetched };
     }
 
     async collectSeasonVideos(episodes, seasonId, id, pageLink) {
@@ -960,12 +1156,13 @@ class ReshetScraper extends BaseScraper {
         return genreListFromSeries(record.series);
     }
 
-    publishedEpisodeFor(seriesId, pageLink, reshetEpisodeId, episodeLink) {
+    publishedEpisodeFor(seriesId, pageLink, reshetEpisodeId, episodeLink, kalturaId) {
         const record = this.publishedSeriesRecord(seriesId, pageLink);
         if (!record || !record.series) return null;
         const videos = (record.series.meta && record.series.meta.videos) || [];
         const wantedId = reshetEpisodeId == null || reshetEpisodeId === "" ? "" : String(reshetEpisodeId);
         const wantedLink = normalizeSeriesLink(episodeLink);
+        const wantedKaltura = kalturaId == null || kalturaId === "" ? "" : String(kalturaId);
         if (wantedId) {
             for (const video of videos) {
                 if (video && String(video.reshetEpisodeId) === wantedId) return video;
@@ -974,6 +1171,11 @@ class ReshetScraper extends BaseScraper {
         if (wantedLink) {
             for (const video of videos) {
                 if (video && normalizeSeriesLink(video.episodeLink) === wantedLink) return video;
+            }
+        }
+        if (wantedKaltura) {
+            for (const video of videos) {
+                if (video && kalturaIdFromPublishedVideo(video) === wantedKaltura) return video;
             }
         }
         return null;
@@ -1031,7 +1233,8 @@ class ReshetScraper extends BaseScraper {
 
         var kalturaId = episode["video"] && episode["video"]["kalturaId"];
         const episodeLink = RESHET.URL_BASE + (episode["link"] || "");
-        const published = this.publishedEpisodeFor(id, pageLink, episode["id"], episodeLink);
+        const published = epData.published
+            || this.publishedEpisodeFor(id, pageLink, episode["id"], episodeLink, kalturaId);
         const reusedStreams = this.reusableStreamsFor(published);
         if (!reusedStreams && kalturaId == undefined) {
             logger.warn("processOneReshetEpisode => No kalturaId found");
@@ -1074,7 +1277,7 @@ class ReshetScraper extends BaseScraper {
             season: seasonId,
             episode: "",
             description: episode["secondaryTitle"],
-            thumbnail: episode["video"]["poster"],
+            thumbnail: (episode["video"] && episode["video"]["poster"]) || "",
             episodeLink: RESHET.URL_BASE + episode["link"],
             streams: streams
         }
@@ -1228,3 +1431,5 @@ module.exports.kalturaIdsFromDocument = kalturaIdsFromDocument;
 module.exports.findProgramBlock = findProgramBlock;
 module.exports.manifestVerdict = manifestVerdict;
 module.exports.normalizeAlternateEpisode = normalizeAlternateEpisode;
+module.exports.assignCurrentSeasonIds = assignCurrentSeasonIds;
+module.exports.kalturaIdFromPublishedVideo = kalturaIdFromPublishedVideo;
