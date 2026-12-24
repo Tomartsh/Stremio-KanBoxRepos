@@ -6,6 +6,8 @@
  * season tab order, not the season number: המקור lists עונה 25 at position 1.
  */
 
+const { episodeThumbFromImages, upgradeReshetEpisodeImageUrl } = require("./reshetArtwork.js");
+
 const NUMBERED_SEASON = /^עונה\s+(\d+)$/;
 const ENTRY_ID = /\/entryId\/([^/?#]+)/i;
 
@@ -115,13 +117,9 @@ function kalturaIdFromPublishedVideo(video) {
 
 function posterFromCurrentEpisode(raw) {
     if (!raw || typeof raw !== "object") return "";
-    if (raw.video && raw.video.poster) return String(raw.video.poster);
-    if (raw.poster) return String(raw.poster);
-    if (Array.isArray(raw.images)) {
-        for (const image of raw.images) {
-            if (image && image.url) return String(image.url);
-        }
-    }
+    if (raw.video && raw.video.poster) return upgradeReshetEpisodeImageUrl(String(raw.video.poster));
+    if (raw.poster) return upgradeReshetEpisodeImageUrl(String(raw.poster));
+    if (Array.isArray(raw.images)) return episodeThumbFromImages(raw.images);
     return "";
 }
 

@@ -313,6 +313,7 @@ module.exports = {
     //Channel 13 (Reshet) constants
     RESHET: {
         URL_VOD: "https://13tv.co.il/all-shows/all-shows-list/",
+        URL_HOME: "https://13tv.co.il/allshows/",
         URL_BASE: "https://13tv.co.il",
         HEADERS: {
             "accept": "*/*",

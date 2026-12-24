@@ -14,7 +14,13 @@ const {
     loadReshetExtraShows,
     discoverReshetShows,
     pageHasVodPlaylist,
-    showSlugFromUrl
+    showSlugFromUrl,
+    collectSeriesFromLeafPages,
+    unmatchedLeafSeries,
+    fillEmptyShowPosters,
+    fillMissingShowIds,
+    seriesHpToAllShowsUrl,
+    mergeReshetShows
 } = require("./reshetDiscovery.js");
 const {
     assignCurrentSeasonIds,
@@ -23,6 +29,14 @@ const {
     currentSeriesJsonPath,
     currentSeasonJsonPath
 } = require("./reshetCurrentProgram.js");
+const {
+    upgradeReshetPosterUrl,
+    upgradeReshetEpisodeImageUrl,
+    upgradePublishedArtwork
+} = require("./reshetArtwork.js");
+const {
+    assignReshetEpisodeNumbers
+} = require("./reshetEpisodeNumber.js");
 const log4js = require("log4js");
 const BaseScraper = require("./BaseScraper.js");
 const TmdbHelper = require("./TmdbHelper.js");
@@ -144,7 +158,7 @@ function showFromPublished(record) {
     return {
         url: pathname,
         title: series.name || (series.meta && series.meta.name) || "",
-        poster: (series.meta && series.meta.poster) || series.poster || "",
+        poster: upgradeReshetPosterUrl((series.meta && series.meta.poster) || series.poster || ""),
         id: record && record.id
     };
 }
@@ -410,18 +424,21 @@ class ReshetScraper extends BaseScraper {
         }
         this._buildId = seriesListJson["buildId"];
         // all-shows-list omits some featured shows (for example ווארט).
-        // Merge that list with a small extras seed and with header/mobile
-        // menu links that map to an /all-shows/{slug}/ VodPlaylist page.
+        // Merge that list with a small extras seed, header/mobile menu
+        // links, and series cards from homepage / VOD leafs.
         const discovered = await discoverReshetShows(seriesListJson, {
             extras: loadReshetExtraShows(),
             isVodPlaylist: async (candidate) => this.reshetPageIsVodPlaylist(candidate.slug)
         });
-        const shows = discovered.shows;
+        const leafShows = await this.discoverShowsFromLeafPages(discovered.shows);
+        const shows = mergeReshetShows(discovered.shows, leafShows);
+        fillEmptyShowPosters(shows, this._leafSeries || []);
+        fillMissingShowIds(shows, this._leafSeries || []);
         const previousCount = this._seriesIndex ? this._seriesIndex.byId.size : 0;
 
         // Process series using batch processor. The id comes from the show
         // URL, not from this list position.
-        logger.info(`crawlVOD => Found ${shows.length} Reshet series to process (listed ${discovered.listedCount}, extras ${discovered.fromExtras.length}, menu ${discovered.fromMenu.length})`);
+        logger.info(`crawlVOD => Found ${shows.length} Reshet series to process (listed ${discovered.listedCount}, extras ${discovered.fromExtras.length}, menu ${discovered.fromMenu.length}, leafs ${leafShows.length})`);
         if (previousCount > 0 && !listingLooksComplete(shows.length, previousCount)) {
             logger.warn(
                 `crawlVOD => Listing has ${shows.length} shows against ${previousCount} published series. ` +
@@ -541,6 +558,79 @@ class ReshetScraper extends BaseScraper {
     }
 
     /**
+     * Homepage and all-programs leafs. A failed leaf fetch does not mark the
+     * listing incomplete: all-shows-list remains the primary catalog.
+     */
+    async loadReshetLeafPages() {
+        const pages = [];
+        const homeUrl = RESHET.URL_HOME || (RESHET.URL_BASE + "/allshows/");
+        try {
+            const home = await this.getJson(homeUrl);
+            pages.push(home);
+            const pageProps = home && home.props && home.props.pageProps;
+            const allProgramsId = pageProps && (pageProps.allProgramsID || pageProps.allProgramsId);
+            if (allProgramsId) {
+                try {
+                    pages.push(await this.getJson(
+                        RESHET.URL_BASE + "/allshows/screen/" + allProgramsId + "/"
+                    ));
+                } catch (error) {
+                    logger.warn(`crawlVOD => All-programs leafs unavailable: ${error && error.message ? error.message : error}`);
+                }
+            }
+        } catch (error) {
+            logger.warn(`crawlVOD => Homepage leafs unavailable: ${error && error.message ? error.message : error}`);
+        }
+        return pages;
+    }
+
+    async resolveLeafShow(candidate) {
+        const seriesId = candidate && candidate.seriesId ? String(candidate.seriesId) : "";
+        if (!seriesId || !this._buildId) return null;
+        try {
+            const loaded = await this.fetchSeriesPage(
+                RESHET.URL_BASE + currentSeriesJsonPath(this._buildId, seriesId)
+            );
+            const httpStatus = classifyReshetHttp(loaded);
+            if (httpStatus.kind !== "ok") return null;
+            const program = findProgramBlock(loaded.doc);
+            if (!program) return null;
+            const mapped = seriesHpToAllShowsUrl(program.seriesHp);
+            const url = mapped || ("/allshows/series/" + seriesId + "/");
+            return {
+                url: url,
+                title: candidate.title || program.seriesName || seriesId,
+                poster: candidate.poster || "",
+                id: seriesId
+            };
+        } catch (error) {
+            logger.warn(`resolveLeafShow => series ${seriesId}: ${error && error.message ? error.message : error}`);
+            return null;
+        }
+    }
+
+    /**
+     * Shows present on homepage / VOD leafs but missing from all-shows-list.
+     * Listed SeriesIDs and slugs stay unchanged.
+     */
+    async discoverShowsFromLeafPages(knownShows) {
+        const pages = await this.loadReshetLeafPages();
+        const leafSeries = collectSeriesFromLeafPages(...pages);
+        this._leafSeries = leafSeries;
+        const missing = unmatchedLeafSeries(leafSeries, knownShows);
+        const resolved = [];
+        for (const candidate of missing) {
+            const show = await this.resolveLeafShow(candidate);
+            if (!show) continue;
+            candidate.url = show.url;
+            const already = unmatchedLeafSeries([show], (knownShows || []).concat(resolved));
+            if (already.length === 0) continue;
+            resolved.push(show);
+        }
+        return resolved;
+    }
+
+    /**
      * True when /all-shows/{slug}/ is a VOD show page, not a category grid.
      */
     async reshetPageIsVodPlaylist(slug) {
@@ -567,7 +657,7 @@ class ReshetScraper extends BaseScraper {
             return null;
         }
 
-        var picUrl = series["poster"];
+        var picUrl = upgradeReshetPosterUrl(series["poster"] || "");
         var title = series["title"];
         var seriesReshetId = series["id"];
         logger.debug(`processOneReshetSeries => seriesReshetId: ${seriesReshetId} seriesUrl: ${seriesUrl} `);
@@ -585,7 +675,7 @@ class ReshetScraper extends BaseScraper {
         const seriesData = {
             id: identity.id,
             name: identity.name,
-            poster: picUrl || (record && record.series && record.series.meta && record.series.meta.poster) || "",
+            poster: picUrl || upgradeReshetPosterUrl((record && record.series && record.series.meta && record.series.meta.poster) || ""),
             link: pageLink,
             description: (record && record.series && record.series.meta && record.series.meta.description) || "",
             videoCount: publishedVideoCount(record)
@@ -946,7 +1036,9 @@ class ReshetScraper extends BaseScraper {
                     if (published.id) video.id = published.id;
                     if (published.episodeLink) video.episodeLink = published.episodeLink;
                     if (published.released) video.released = published.released;
-                    if (published.thumbnail && !video.thumbnail) video.thumbnail = published.thumbnail;
+                    if (published.thumbnail && !video.thumbnail) {
+                        video.thumbnail = upgradeReshetEpisodeImageUrl(published.thumbnail);
+                    }
                     const keptNumber = Number(published.episode);
                     if (Number.isFinite(keptNumber)) usedNumbers.add(keptNumber);
                     kept.push(video);
@@ -957,15 +1049,13 @@ class ReshetScraper extends BaseScraper {
                 anyFetched = true;
                 genreSamples.push(Array.isArray(result.genres) ? result.genres : []);
             }
-            let nextEpisode = 1;
-            for (const video of fresh) {
-                while (usedNumbers.has(nextEpisode)) nextEpisode += 1;
-                video.season = seasonId;
-                video.episode = nextEpisode;
-                video.id = id + ":" + seasonId + ":" + nextEpisode;
-                usedNumbers.add(nextEpisode);
-                nextEpisode += 1;
-            }
+            for (const video of fresh) video.season = seasonId;
+            assignReshetEpisodeNumbers(fresh, {
+                seriesId: id,
+                seasonId: seasonId,
+                publishedFor: () => null,
+                usedNumbers: usedNumbers
+            });
             const seasonVideos = kept.concat(fresh);
             seasonVideos.sort((a, b) => Number(a.episode) - Number(b.episode));
             for (const video of seasonVideos) videos.push(video);
@@ -1000,14 +1090,18 @@ class ReshetScraper extends BaseScraper {
             }
         }
         seasonVideos.sort((a, b) => a.reshetEpisodeId - b.reshetEpisodeId);
-        const videos = [];
-        let iter = 1;
-        for (const videoItem of seasonVideos) {
-            videoItem.id = videoItem.id + iter;
-            videoItem.episode = iter;
-            videos.push(videoItem);
-            iter++;
-        }
+        assignReshetEpisodeNumbers(seasonVideos, {
+            seriesId: id,
+            seasonId: seasonId,
+            publishedFor: (video) => this.publishedEpisodeFor(
+                id,
+                pageLink,
+                video.reshetEpisodeId,
+                video.episodeLink,
+                kalturaIdFromPublishedVideo(video)
+            )
+        });
+        const videos = seasonVideos.slice();
         return { videos: videos, genreSamples: genreSamples, anyFetched: anyFetched };
     }
 
@@ -1094,19 +1188,26 @@ class ReshetScraper extends BaseScraper {
                         }
                     }
 
-                    // Sort by reshetEpisodeId (ascending = air order) to get correct episode numbers
+                    // Sort by reshetEpisodeId (ascending = air order). Published
+                    // matches keep their stored numbers; new episodes take פרק N
+                    // from the title when that number is free.
                     logger.debug("getEpisodes() => Sorting episodes by ID, oldest first");
                     seasonVideos.sort((a, b) => a.reshetEpisodeId - b.reshetEpisodeId);
+                    assignReshetEpisodeNumbers(seasonVideos, {
+                        seriesId: id,
+                        seasonId: seasonId,
+                        publishedFor: (video) => this.publishedEpisodeFor(
+                            id,
+                            pageLink,
+                            video.reshetEpisodeId,
+                            video.episodeLink,
+                            kalturaIdFromPublishedVideo(video)
+                        )
+                    });
 
-                    // Set episode numbers based on sorted order (lowest reshetEpisodeId = episode 1)
-                    var iter = 1;
                     for (var videoItem of seasonVideos){
-                        videoItem.id = videoItem.id + iter;
-                        videoItem.episode = iter;
-
                         videos.push(videoItem);
-                        logger.info(`Added: S${videoItem.season} E${iter} - ${videoItem.name}`);
-                        iter ++;
+                        logger.info(`Added: S${videoItem.season} E${videoItem.episode} - ${videoItem.name}`);
                     }
                 }
             }
@@ -1221,6 +1322,7 @@ class ReshetScraper extends BaseScraper {
             copy.meta.logo = fresh.poster;
         }
         this._jsonObj[id] = copy;
+        upgradePublishedArtwork(copy);
         const videos = (copy.meta && copy.meta.videos) || [];
         return { id: id, title: copy.name || "", videoCount: videos.length };
     }
@@ -1277,7 +1379,7 @@ class ReshetScraper extends BaseScraper {
             season: seasonId,
             episode: "",
             description: episode["secondaryTitle"],
-            thumbnail: (episode["video"] && episode["video"]["poster"]) || "",
+            thumbnail: upgradeReshetEpisodeImageUrl((episode["video"] && episode["video"]["poster"]) || ""),
             episodeLink: RESHET.URL_BASE + episode["link"],
             streams: streams
         }
@@ -1433,3 +1535,10 @@ module.exports.manifestVerdict = manifestVerdict;
 module.exports.normalizeAlternateEpisode = normalizeAlternateEpisode;
 module.exports.assignCurrentSeasonIds = assignCurrentSeasonIds;
 module.exports.kalturaIdFromPublishedVideo = kalturaIdFromPublishedVideo;
+module.exports.upgradeKalturaImageUrl = require("./reshetArtwork.js").upgradeKalturaImageUrl;
+module.exports.upgradeReshetPosterUrl = upgradeReshetPosterUrl;
+module.exports.upgradeReshetEpisodeImageUrl = upgradeReshetEpisodeImageUrl;
+module.exports.episodeNumberFromTitle = require("./reshetEpisodeNumber.js").episodeNumberFromTitle;
+module.exports.assignReshetEpisodeNumbers = assignReshetEpisodeNumbers;
+module.exports.collectSeriesFromLeafPages = collectSeriesFromLeafPages;
+module.exports.unmatchedLeafSeries = unmatchedLeafSeries;
