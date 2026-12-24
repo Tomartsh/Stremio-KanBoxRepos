@@ -172,9 +172,9 @@ module.exports = {
 
         'Sport5Scraper': {
             parallelFetching: true,        // Nested GetAllCategories fetches, bounded
-            batchSize: 5,
-            delayBetweenBatches: 80,
-            requestsPerSecond: 6,
+            batchSize: 2,
+            delayBetweenBatches: 250,
+            requestsPerSecond: 2,
             circuitBreakerThreshold: 8
         }
 
@@ -340,10 +340,15 @@ module.exports = {
         // Nested seasons/rounds. Geo-restricted like the VOD host; www returns 404.
         URL_GET_CATEGORIES: "https://vod.sport5.co.il/ajax/GetAllCategories.aspx/GettMessage",
         URL_RADIO: "https://radio.sport5.co.il/data/data.json",
-        SUBCATEGORY_CONCURRENCY: 5,
-        SUBCATEGORY_DELAY_MS: 80,
+        // Nested GetAllCategories is behind F5 BIG-IP ASM. Concurrency 2 and a
+        // 250ms gap stayed at HTTP 200 for a 100-request probe; 5 / 80ms hit 403.
+        SUBCATEGORY_CONCURRENCY: 2,
+        SUBCATEGORY_DELAY_MS: 250,
         SUBCATEGORY_TIMEOUT_MS: 15000,
-        SUBCATEGORY_RETRIES: 2
+        SUBCATEGORY_RETRIES: 3,
+        SUBCATEGORY_GEO_BLOCK_CONSECUTIVE_403: 3,
+        SUBCATEGORY_WAF_ABORT_CONSECUTIVE_403: 5,
+        SUBCATEGORY_WAF_BACKOFF_MS: [15000, 30000, 60000]
     },
 
     //Knesset

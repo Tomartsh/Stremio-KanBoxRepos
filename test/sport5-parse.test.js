@@ -277,6 +277,7 @@ test("a geo-blocked nested category fetch keeps the top-level Sport 5 catalog", 
     scraper.radioLoader = async () => {
         throw new Error("radio unavailable");
     };
+    scraper.sleepFn = async () => {};
     scraper.fetchSubcategoryPayload = async () => {
         const error = new Error("HTTP 403 for GetAllCategories");
         error.statusCode = 403;
