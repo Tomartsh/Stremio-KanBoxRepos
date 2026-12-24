@@ -1,0 +1,104 @@
+{
+  "Category": {
+    "Category": [
+      {
+        "ID": "3779",
+        "Name": "ליגת האלופות",
+        "Category": [
+          {
+            "ID": "12360",
+            "Name": "2026/27",
+            "IsCombo": "true",
+            "Category": [
+              {
+                "ID": "12363",
+                "Name": "שלב הליגה",
+                "IsCombo": "true"
+              },
+              {
+                "ID": "12361",
+                "Name": "פלייאוף ליגת האלופות",
+                "IsCombo": "true"
+              }
+            ]
+          },
+          {
+            "ID": "12081",
+            "Name": "2025/26",
+            "IsCombo": "true",
+            "Category": [
+              {
+                "ID": "12177",
+                "Name": "רבע הגמר",
+                "IsCombo": "true"
+              }
+            ]
+          }
+        ],
+        "Items": {
+          "Item": [
+            {
+              "abstract": "",
+              "doc_id": "560077",
+              "fld_id": "3779",
+              "id": "0",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/6/Size272x202/1773316.jpg",
+              "stream_url": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/TAK_MADRID_0809261_178890172332/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=3779%26Vi=560077&poster=https://www.sport5.co.il/Sip_Storage/FILES/6/Size304X227/1773316.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/TAK_MADRID_0809261_178890172332/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=3779%26Vi=560077&poster=https://www.sport5.co.il/Sip_Storage/FILES/6/Size304X227/1773316.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>אינטר</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11960</tag_link></tag><tag><seq>2</seq><tag_name>ליגת האלופות</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=397</tag_link></tag><tag><seq>3</seq><tag_name>ריאל מדריד</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11952</tag_link></tag></tags>",
+              "title": "ברגל ימין: 1:2 לריאל מדריד על אינטר במחזור הפתיחה",
+              "url": "https://vod.sport5.co.il/?Vc=3779&Vi=560077",
+              "video_date": "15:17 - 08.09.26"
+            },
+            {
+              "abstract": "",
+              "doc_id": "560076",
+              "fld_id": "3779",
+              "id": "1",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/8/Size272x202/1773318.jpg",
+              "stream_url": "about:blank;",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/NM_MCITY_PORTO_080926/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=3779%26Vi=560076&poster=https://www.sport5.co.il/Sip_Storage/FILES/8/Size304X227/1773318.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>ליגת האלופות</tag_name><tag_link>https://www.sport5.co.il/liga.aspx?FolderID=397</tag_link></tag><tag><seq>2</seq><tag_name>מנצ'סטר סיטי</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11954</tag_link></tag><tag><seq>3</seq><tag_name>פורטו</tag_name><tag_link>https://www.sport5.co.il/team.aspx?FolderID=11962</tag_link></tag></tags>",
+              "title": "צמד של הלאנד העניק לסיטי 0:2 על פורטו בחוץ",
+              "url": "https://vod.sport5.co.il/?Vc=3779&Vi=560076",
+              "video_date": "15:12 - 08.09.26"
+            }
+          ]
+        }
+      },
+      {
+        "ID": "10079",
+        "Name": "בובה של לילה",
+        "Category": [
+          {
+            "ID": "12165",
+            "Name": "עונה חדשה של בובה - 2026",
+            "IsCombo": "true"
+          },
+          {
+            "ID": "11712",
+            "Name": "עונה חדשה 2024",
+            "IsCombo": "true"
+          }
+        ],
+        "Items": {
+          "Item": [
+            {
+              "abstract": "",
+              "doc_id": "546718",
+              "fld_id": "12165",
+              "id": "0",
+              "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/4/Size272x202/1728784.jpg",
+              "stream_url": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/BOBA_FULL_040626/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=546718&poster=https://www.sport5.co.il/Sip_Storage/FILES/4/Size304X227/1728784.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/BOBA_FULL_040626/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=546718&poster=https://www.sport5.co.il/Sip_Storage/FILES/4/Size304X227/1728784.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+              "tags": "<tags><tag><seq>1</seq><tag_name>בובה של לילה</tag_name><tag_link>https://www.sport5.co.il/Tags/בובה_של_לילה</tag_link></tag><tag><seq>2</seq><tag_name>דור תורג'מן</tag_name></tag><tag><seq>3</seq><tag_name>תאי בריבו</tag_name><tag_link>https://www.sport5.co.il/Player/199/20863/תאי-בריבו</tag_link></tag></tags>",
+              "title": "קוז'וך הגיע לטרוף את האולפן! בובה של לילה בפרק חדש",
+              "url": "https://vod.sport5.co.il/?Vc=12165&Vi=546718",
+              "video_date": "09:28 - 05.06.26"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

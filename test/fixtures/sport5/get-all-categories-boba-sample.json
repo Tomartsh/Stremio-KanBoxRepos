@@ -1,0 +1,25 @@
+{
+  "Category": {
+    "Category": {
+      "ID": "11712",
+      "Name": "עונה חדשה 2024",
+      "Items": {
+        "Item": [
+          {
+            "abstract": "",
+            "doc_id": "530001",
+            "fld_id": "11712",
+            "id": "1",
+            "img_upload": "https://www.sport5.co.il/Sip_Storage/FILES/0/Size272x202/1715910.jpg",
+            "stream_url": "about:blank;",
+            "stream_url_bak": "https://watch.sport5.co.il?src=https://sport5api.akamaized.net/Redirector/sport5/manifest/HSP719995/HLS/playlist.m3u8&live=False&referrer=https://vod.sport5.co.il/?Vc=12165%26Vi=544238&poster=https://www.sport5.co.il/Sip_Storage/FILES/0/Size304X227/1715910.jpg&disableAds=False&platform=web&autoplay=true&pageCategory=VOD&pageSubCategory=ראשי&pageContentType=עמוד קטגוריה&useAkamai=true",
+            "tags": "<tags><tag><seq>1</seq><tag_name>בובה של לילה</tag_name><tag_link>https://www.sport5.co.il/Tags/בובה_של_לילה</tag_link></tag></tags>",
+            "title": "בובה של לילה, פרק מעונה קודמת",
+            "url": "https://vod.sport5.co.il/?Vc=11712&Vi=530001",
+            "video_date": "21:10 - 12.03.24"
+          }
+        ]
+      }
+    }
+  }
+}
