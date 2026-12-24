@@ -1,6 +1,6 @@
 # Stremio-KanBoxRepos
 
-Scraper project for Israeli TV content. Scrapes data from KAN, Mako, Reshet, Sport 5, and other sources, then updates a shared Supabase database.
+Scraper project for Israeli TV content. Scrapes data from KAN, Mako, Reshet, Sport 5, Channel 14, and other sources, then updates a shared Supabase database.
 
 ## Scraper Server
 
@@ -25,7 +25,7 @@ Trigger a scraper to run in the background.
 
 | Parameter | Required | Options |
 |-----------|----------|---------|
-| scraper | Yes | `kanDigital`, `kanArchive`, `kanKids`, `kanTeens`, `kanPodcasts`, `kan88`, `mako`, `reshet`, `sport5`, `livetv` |
+| scraper | Yes | `kanDigital`, `kanArchive`, `kanKids`, `kanTeens`, `kanPodcasts`, `kan88`, `mako`, `reshet`, `sport5`, `ch14`, `livetv` |
 | mode | No | `auto` (default), `full`, `incremental`, `skip` |
 
 **Examples:**
@@ -119,6 +119,7 @@ Check if the server is running.
 | mako | Mako (Channel 12) | TV Series | Token-based streams |
 | reshet | Reshet (Channel 13) | TV Series | |
 | sport5 | Sport 5 | Sports VOD | VOD feed plus nested seasons and radio/podcasts; HLS streams in `output/stremio-sport5.zip` |
+| ch14 | Channel 14 (עכשיו 14) | TV Series | Univtec JSON API (`x-tenant-id: channel14`); HLS/MP4 streams in `output/stremio-ch14.zip`. `channel14` is accepted as an alias. |
 | livetv | Various | Live TV | |
 
 `kanPodcasts` also reads the kids podcasts lobby (`/lobby-kids/podcasts-kids/` and its load-more endpoint). A kids show is matched to the Kan podcast of the same title, and that series is published with subtype `h` (הסכתים לילדים) instead of `p`. A kids show with no Kan podcast is scraped from kankids.org.il. If the kids lobby cannot be read, series already published as `h` stay `h`.

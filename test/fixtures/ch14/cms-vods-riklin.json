@@ -1,0 +1,158 @@
+[
+  {
+    "_id": "63e28988f9766b00129158d1",
+    "guid": "d1102cba-4907-49a7-a106-15410d6dded8",
+    "title": "סגן השר אבי מעוז בריאיון לשמעון ריקלין",
+    "description": "סגן השר אבי מעוז בריאיון לשמעון ריקלין",
+    "publishDate": 1675790728147,
+    "mainProgram": [
+      "63a2e7124343c600125cdbb4"
+    ],
+    "accountId": "6397753fff871971ae6a3c03",
+    "__total": 9,
+    "content": [
+      {
+        "type": null,
+        "typeName": "uploadedMp4",
+        "format": null,
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/b72ae108-b166-4aa4-bc93-513c6e2a21dd.mp4",
+        "resolution": null,
+        "default": null
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "format": "jpg",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/d1102cba-4907-49a7-a106-15410d6dded8/poster.jpg",
+        "resolution": null,
+        "default": true
+      },
+      {
+        "type": null,
+        "typeName": "Mezzanine Video",
+        "format": "mp4",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/d1102cba-4907-49a7-a106-15410d6dded8/1280x720_d1102cba-4907-49a7-a106-15410d6dded8.mp4",
+        "resolution": "1280x720",
+        "default": null
+      },
+      {
+        "type": null,
+        "typeName": "HLS Stream",
+        "format": "m3u8",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/d1102cba-4907-49a7-a106-15410d6dded8/hls/master.m3u8",
+        "resolution": "hls",
+        "default": null
+      }
+    ]
+  },
+  {
+    "_id": "63ff7a190960750011d9163c",
+    "guid": "02e01b5d-9f00-4ba2-885a-923c36cada55",
+    "title": "שמעון ריקלין עם פרסום ראשון: מסתמנת הסכמה על הרכב הוועדה לבחירת שופטים",
+    "description": "שמעון ריקלין עם פרסום ראשון: מסתמנת הסכמה על הרכב הוועדה לבחירת שופטים",
+    "publishDate": 1677687321409,
+    "mainProgram": [
+      "63a2e7124343c600125cdbb4"
+    ],
+    "accountId": "6397753fff871971ae6a3c03",
+    "__total": null,
+    "content": [
+      {
+        "type": null,
+        "typeName": "uploadedMp4",
+        "format": null,
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/b569467f-fa3e-4cda-b199-9c7b41e3e89d.mp4",
+        "resolution": null,
+        "default": null
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "format": "jpg",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/02e01b5d-9f00-4ba2-885a-923c36cada55/poster.jpg",
+        "resolution": null,
+        "default": true
+      },
+      {
+        "type": null,
+        "typeName": "Mezzanine Video",
+        "format": "mp4",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/02e01b5d-9f00-4ba2-885a-923c36cada55/1280x720_02e01b5d-9f00-4ba2-885a-923c36cada55.mp4",
+        "resolution": "1280x720",
+        "default": null
+      },
+      {
+        "type": null,
+        "typeName": "HLS Stream",
+        "format": "m3u8",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/02e01b5d-9f00-4ba2-885a-923c36cada55/hls/master.m3u8",
+        "resolution": "hls",
+        "default": null
+      }
+    ]
+  },
+  {
+    "_id": "65c2612f10695c0015942980",
+    "guid": "14c9e385-1495-462f-9590-5635862053be",
+    "title": "שמעון ריקלין במונולוג",
+    "description": "אלוקים בפרטים הקטנים: הוויכוח על קיומו של אלוקים שמעצב את חיי היום יום שלנו ",
+    "publishDate": 1707237679823,
+    "mainProgram": [
+      "63a2e7124343c600125cdbb4"
+    ],
+    "accountId": "6397753fff871971ae6a3c03",
+    "__total": null,
+    "content": [
+      {
+        "type": null,
+        "typeName": "uploadedMp4",
+        "format": null,
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/8895b84c-ac39-49b3-89a3-f6cbf2aa39c3.mp4",
+        "resolution": null,
+        "default": null
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "format": "jpg",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/14c9e385-1495-462f-9590-5635862053be/poster.jpg",
+        "resolution": null,
+        "default": true
+      },
+      {
+        "type": null,
+        "typeName": "Mezzanine Video",
+        "format": "mp4",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/14c9e385-1495-462f-9590-5635862053be/1280x720_14c9e385-1495-462f-9590-5635862053be.mp4",
+        "resolution": "1280x720",
+        "default": null
+      },
+      {
+        "type": null,
+        "typeName": "HLS Stream",
+        "format": "m3u8",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/transcoded/14c9e385-1495-462f-9590-5635862053be/hls/master.m3u8",
+        "resolution": "hls",
+        "default": null
+      }
+    ]
+  },
+  {
+    "_id": "vod-no-stream",
+    "guid": "none",
+    "title": "ללא וידאו",
+    "description": "",
+    "publishDate": 1700000000000,
+    "mainProgram": [
+      "63a2e7124343c600125cdbb4"
+    ],
+    "accountId": "6397753fff871971ae6a3c03",
+    "__total": 9,
+    "content": [
+      {
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/poster.jpg"
+      }
+    ]
+  }
+]

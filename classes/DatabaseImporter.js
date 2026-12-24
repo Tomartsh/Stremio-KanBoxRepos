@@ -261,6 +261,7 @@ class DatabaseImporter {
         if (fileName.includes('mako')) return 'mako';
         if (fileName.includes('reshet')) return 'reshet';
         if (fileName.includes('sport5')) return 'sport5';
+        if (fileName.includes('ch14') || fileName.includes('channel14')) return 'ch14';
         return 'unknown';
     }
 

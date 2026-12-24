@@ -1,0 +1,160 @@
+[
+  {
+    "_id": "63a2e7124343c600125cdbb4",
+    "guid": "61024c8d-b517-45f7-830e-8668afc2b860",
+    "title": "ריקלין ושות'",
+    "description": "ריקלין ושות' היא תוכנית אקטואליה יומית בהגשתו של שמעון ריקלין. התוכנית המציגה תכנים של מורשת, היסטוריה וארכאולוגיה",
+    "seriesType": "program",
+    "accountId": "6397753fff871971ae6a3c03",
+    "episodeCount": 0,
+    "paginationType": "monthlyPages",
+    "paginate": true,
+    "publishDate": 1704553214909,
+    "mainCategory": [
+      "63c55f72b5d4d20012746f1b"
+    ],
+    "featureCategory": [
+      "63cd2b6160143000113b3d83"
+    ],
+    "content": [
+      {
+        "typeName": "Poster H",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/420c798a-2272-42dc-8dad-a911816b1c5f.png",
+        "default": null
+      },
+      {
+        "typeName": "Poster V",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/16b6de9e-b02a-4de0-bd8a-1c37ced2b87c.png",
+        "default": null
+      },
+      {
+        "typeName": "Poster Background",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/d1e2d362-23d2-4dfe-9cb2-a7d789383d96.png",
+        "default": null
+      }
+    ]
+  },
+  {
+    "_id": "63cd2c217a76370011b61859",
+    "guid": "cc261dc2-445e-485b-a09a-3547a3b04246",
+    "title": "ישראל הבוקר",
+    "description": "מהדורת החדשות המרכזית של הבוקר עם טל מאיר – האנשים, הפרשנויות והכותרות שיעשו את היום ויקבעו את סדר העניינים",
+    "seriesType": "program",
+    "accountId": "6397753fff871971ae6a3c03",
+    "episodeCount": 1125,
+    "paginationType": "monthlyPages",
+    "paginate": true,
+    "publishDate": 1704639701112,
+    "mainCategory": [
+      "63c55f72b5d4d20012746f1b"
+    ],
+    "featureCategory": [
+      "63cd2b687a76370011b61858"
+    ],
+    "content": [
+      {
+        "typeName": "Poster Background",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/ce1e5146-d562-48ef-8742-43da5bdaefc3.png",
+        "default": true
+      },
+      {
+        "typeName": "Poster V",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/01a44785-eeca-4aa1-be90-e89bc7008022.png",
+        "default": true
+      },
+      {
+        "typeName": "Poster H",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/306814d8-c3b5-48c9-8589-b5acc731cf50.png",
+        "default": true
+      },
+      {
+        "typeName": "Poster V",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/68bd100d-5cc5-4511-85e0-804155798242.png",
+        "default": null
+      }
+    ]
+  },
+  {
+    "_id": "63cd2c44ca5a380012e20fde",
+    "guid": "35f0f017-90f6-4804-8128-5955ea95aa61",
+    "title": "עדן ועודד",
+    "description": "עדן הראל ועודד מנשה מנעימים לכם את הבוקר עם תוכנית אקטואליה מגוונת, בשילוב כל הסיפורים המרגשים ועדכונים מעולם התרבות והפנאי. התוכנית מכילה תכנים שיווקיים",
+    "seriesType": "program",
+    "accountId": "6397753fff871971ae6a3c03",
+    "episodeCount": 411,
+    "paginationType": "monthlyPages",
+    "paginate": true,
+    "publishDate": 1704125590111,
+    "mainCategory": [
+      "63c55f72b5d4d20012746f1b"
+    ],
+    "featureCategory": [
+      "63cd2b687a76370011b61858"
+    ],
+    "content": [
+      {
+        "typeName": "Poster Background",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/3e41a47f-9d95-4276-aa01-6c6da3b92f68.png",
+        "default": true
+      },
+      {
+        "typeName": "Poster V",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/7f7e62fe-9ca9-473e-9ad0-1f5700ea981c.png",
+        "default": true
+      },
+      {
+        "typeName": "Poster H",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/b7b3c797-386a-49a7-a0a9-e4ff1417f2fe.png",
+        "default": true
+      },
+      {
+        "typeName": "Poster H",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/ed516051-6e2d-4790-b978-5c881ec73bb4.png",
+        "default": null
+      }
+    ]
+  },
+  {
+    "_id": "63cd2c5f7a76370011b6185c",
+    "guid": "c31ff8a7-3dac-4199-a107-ed8a72809002",
+    "title": "חשבון פתוח",
+    "description": "אנחנו פותחים חשבון בשבילכם! שני בן יעיש שמוראק מביאה את כל החדשות בתחום הכלכלה, הצרכנות, הבריאות וכל מה שצריך לדעת כדי שתוכלו להיות פעילים יותר ומודעים למתרחש סביבכם. בתכנית אף עולים נושאים חשובים ועוולות המתממשות מתחת לאף שלנו",
+    "seriesType": "program",
+    "accountId": "6397753fff871971ae6a3c03",
+    "episodeCount": 147,
+    "paginationType": "monthlyPages",
+    "paginate": true,
+    "publishDate": 1703876781527,
+    "mainCategory": [
+      "63b3fb284343c600125ce25c"
+    ],
+    "featureCategory": [
+      "63cd2b687a76370011b61858"
+    ],
+    "content": [
+      {
+        "typeName": "Poster V",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/d7d0d19b-2cae-46c3-971e-670793fc3f0a.png",
+        "default": null
+      },
+      {
+        "typeName": "Poster H",
+        "type": "image",
+        "downloadUrl": "https://channel14.vod.immergo.tv/channel14/uploaded/29cb27be-0b50-45d5-8964-62a13366308d.png",
+        "default": null
+      }
+    ]
+  }
+]

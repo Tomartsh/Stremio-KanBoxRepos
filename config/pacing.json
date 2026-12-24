@@ -58,6 +58,13 @@
       "requestDelayMinMs": 0,
       "requestDelayMaxMs": 0,
       "maxPerMinute": 1000
+    },
+    "ch14": {
+      "governHttp": true,
+      "minIntervalMs": 50,
+      "requestDelayMinMs": 20,
+      "requestDelayMaxMs": 80,
+      "maxPerMinute": 120
     }
   }
 }
