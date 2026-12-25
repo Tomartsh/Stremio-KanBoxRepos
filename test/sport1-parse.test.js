@@ -164,7 +164,7 @@ test("the scraper publishes mocked Sport 1 leagues and keeps going after one fai
     scraper.leagueContentLoader = async (leagueId, page) => {
         if (String(leagueId) === "1194") throw new Error("timeout");
         if (page > 1) return emptyPage;
-        if (String(leagueId) === "1155" || String(leagueId) === "1197" || String(leagueId) === "1160") return leaguePage;
+        if (String(leagueId) === "1197" || String(leagueId) === "1160") return leaguePage;
         return emptyPage;
     };
     scraper.videoTemplateLoader = async (videoId) => {
@@ -175,8 +175,9 @@ test("the scraper publishes mocked Sport 1 leagues and keeps going after one fai
 
     await scraper.crawlContent();
     const json = scraper.getJsonObject();
-    assert.equal(json.il_sport1_1155.subtype, "1");
-    assert.equal(json.il_sport1_1155.meta.videos.length, 2);
+    assert.equal(json.il_sport1_1155, undefined);
+    assert.equal(json.il_sport1_1197.subtype, "1");
+    assert.equal(json.il_sport1_1197.meta.videos.length, 2);
     assert.equal(json.il_sport1_1160.meta.videos.length, 2);
     assert.equal(json.il_sport1_1194, undefined);
     assert.ok(scraper._failedSeries.some((row) => row.id === "il_sport1_1194"));

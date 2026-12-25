@@ -127,6 +127,7 @@ function walkNavigation(categories, parentTitle, out, seen) {
         if (!category || typeof category !== "object") continue;
         const id = text(category.id);
         const title = cleanTitle(category.title);
+        const children = asList(category.children).filter((child) => child && typeof child === "object");
         if (id && title && !seen.has(id)) {
             seen.add(id);
             out.push({
@@ -135,10 +136,11 @@ function walkNavigation(categories, parentTitle, out, seen) {
                 parentTitle: parentTitle || "",
                 slug: "",
                 link: VOD_LINK,
-                poster: ""
+                poster: "",
+                isParent: children.length > 0
             });
         }
-        if (category.children) walkNavigation(category.children, title || parentTitle, out, seen);
+        if (children.length) walkNavigation(children, title || parentTitle, out, seen);
     }
 }
 

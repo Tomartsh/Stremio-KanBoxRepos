@@ -112,7 +112,8 @@ class Sport1Scraper extends BaseScraper {
         const status = error && (error.statusCode || (error.response && error.response.status));
         if (status === 429 || status === 403) return true;
         if (status >= 500) return true;
-        if (!status && error && error.code && /ECONN|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|ECONNRESET/i.test(error.code)) return true;
+        if (error && /timeout/i.test(error.message || "")) return true;
+        if (!status && error && error.code && /ECONNABORTED|ECONNRESET|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|ECONNREFUSED/i.test(error.code)) return true;
         return false;
     }
 
@@ -235,7 +236,7 @@ class Sport1Scraper extends BaseScraper {
                 logger.warn("crawlVOD => League page failed for " + league.slug + ": " + error.message);
             }
         }
-        return mergeLeagues(merged, []).filter((league) => league.id && league.title);
+        return mergeLeagues(merged, []).filter((league) => league.id && league.title && !league.isParent);
     }
 
     async loadLeagueVideos(league) {
@@ -250,6 +251,7 @@ class Sport1Scraper extends BaseScraper {
                 seriesLink = seriesLinkFromLeagueHtml(payload, seriesLink);
             }
             const batch = videosFromLeagueHtml(payload);
+            logger.info("crawlVOD => " + league.title + " page " + page + " listed " + batch.length + " videos");
             if (batch.length === 0) break;
             let added = 0;
             for (const video of batch) {
@@ -321,13 +323,19 @@ class Sport1Scraper extends BaseScraper {
                 const league = leagues[index];
                 try {
                     const videos = await this.loadLeagueVideos(league);
+                    logger.info("crawlVOD => Resolving " + videos.length + " streams for " + league.title);
                     const streamByVideoId = {};
+                    let resolved = 0;
                     for (const video of videos) {
                         try {
                             streamByVideoId[video.id] = await this.resolveStream(video, league.id);
                         } catch (error) {
                             logger.warn("crawlVOD => Stream failed for " + video.id + ": " + error.message);
                             streamByVideoId[video.id] = "";
+                        }
+                        resolved += 1;
+                        if (resolved % 25 === 0 || resolved === videos.length) {
+                            logger.info("crawlVOD => " + league.title + " streams " + resolved + "/" + videos.length);
                         }
                     }
                     const result = seriesFromLeague(league, videos, streamByVideoId);
