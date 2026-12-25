@@ -8,15 +8,12 @@ const {
 } = require("./constants.js");
 const BaseScraper = require("./BaseScraper.js");
 const { rethrowIfKanBlocked } = require("./kanSession.js");
+const { programIdFromUrl } = require("./kanMobileApi.js");
+const { programForSeries, podcastVideosFromProgram } = require("./kanMobileCatalog.js");
 const {
-    KIDS_SUBTYPE,
     ADULT_SUBTYPE,
     normalizePodcastTitle,
-    parseKidsShowCards,
-    mergeKidsShows,
-    matchKidsShows,
-    subtypeForAdultSeries,
-    extractDatePublished
+    parseKidsShowCards
 } = require("./kanKidsPodcasts.js");
 
 const log4js = require("log4js");
@@ -34,8 +31,7 @@ class KanPodcastsScraper extends BaseScraper {
         // Initialize KanPodcasts-specific properties
         this._kanPodcastsJSONObj = {};
 
-        // Normalized titles of the kids shows found this run (Set), or null
-        // when the kids lobby could not be read.
+        // Kids podcast titles discovered this run, so they stay out of this catalog.
         this._kidsTitles = null;
     }
 
@@ -129,24 +125,45 @@ class KanPodcastsScraper extends BaseScraper {
      * Main scraping logic - required by BaseScraper
      */
     async crawlContent() {
-        // 1. The kids shows, from the kids podcasts lobby. null: not readable.
-        const kidsShows = await this.discoverKidsShows();
-        this._kidsTitles = kidsShows
-            ? new Set(kidsShows.map((show) => normalizePodcastTitle(show.title)).filter(Boolean))
-            : null;
+        // Kids podcasts are a separate scraper. Discover their titles so
+        // this catalog does not publish the same shows a second time.
+        this._kidsTitles = await this.discoverKidsTitles();
+        await this.crawlPodcasts(PODCASTS.KAN_CATEGORIES, ADULT_SUBTYPE, "Podcasts");
+    }
 
-        // 2. The Kan podcasts. A series whose title is a kids show is
-        //    published as "h" (הסכתים לילדים) and not "p".
-        const adultSeries = await this.crawlPodcasts(PODCASTS.KAN_CATEGORIES, ADULT_SUBTYPE, "Podcasts");
-
-        // 3. A kids show with no Kan podcast of the same title is scraped
-        //    from the kids site. Only when the Kan list was read in full,
-        //    or every show would look unmatched.
-        if (kidsShows && adultSeries && !this._listingIncomplete) {
-            await this.crawlUnmatchedKidsShows(kidsShows, adultSeries);
-        } else if (kidsShows && !adultSeries) {
-            logger.warn("crawlContent => Kan podcast list unavailable, skipping kids-only shows");
+    async discoverKidsTitles() {
+        try {
+            const loaded = await this.fetchCatalogDocument(PODCASTS.KIDS_GET_RECOMMENDED_URL, false, {
+                nodeId: PODCASTS.KIDS_LOBBY_NODE_ID,
+                currentPageNumber: 0,
+                itemsPerPage: 10000,
+                componentItemsToSkip: 0,
+                componentItemsToTake: 2147483647
+            });
+            if (!loaded.timeout && loaded.doc) {
+                const shows = parseKidsShowCards(loaded.doc, { base: PODCASTS.KIDS_BASE_URL });
+                if (shows.length > 0) {
+                    logger.info(`discoverKidsTitles => ${shows.length} kids podcast titles will be left to kankidspodcasts`);
+                    return new Set(shows.map((show) => normalizePodcastTitle(show.title)).filter(Boolean));
+                }
+            }
+        } catch (error) {
+            rethrowIfKanBlocked(error);
+            logger.warn(`discoverKidsTitles => ${error.message}`);
         }
+        const previous = [];
+        if (this._seriesIndex && this._seriesIndex.byId) {
+            for (const record of this._seriesIndex.byId.values()) {
+                if (record && record.series && record.series.subtype === "h") {
+                    previous.push(normalizePodcastTitle(record.series.name));
+                }
+            }
+        }
+        if (previous.length > 0) {
+            logger.warn("discoverKidsTitles => Kids list unavailable; keeping previously tagged kids titles out of this catalog");
+            return new Set(previous.filter(Boolean));
+        }
+        return null;
     }
 
     /**
@@ -329,28 +346,20 @@ class KanPodcastsScraper extends BaseScraper {
         const stremioId = this.seriesIdFor(pageUrl, PODCASTS.SUBPREFIX, title);
         const podcastImageUrl = series.media_group?.[0]?.media_item?.[0]?.src || "";
 
-        // A kids show is published as "h", every other Kan podcast as "p".
-        const published = this.publishedSubtype(stremioId);
-        const effectiveSubType = subType === ADULT_SUBTYPE
-            ? subtypeForAdultSeries(title, this._kidsTitles, published)
-            : subType;
-        // The episodes did not change, but the subtype did (a show moved
-        // to or from the kids list). Publish it again even if the quick
-        // check below would skip it.
-        const subtypeChanged = published !== null && published !== effectiveSubType;
+        if (this._kidsTitles && this._kidsTitles.has(normalizePodcastTitle(title))) {
+            logger.info(`processOneSeries => Skipping kids podcast ${title}; it belongs to kankidspodcasts`);
+            return null;
+        }
 
-        logger.debug(`processOneSeries => Processing: ${title} (OriginalID: ${programId}, StremioID: ${stremioId}, subtype: ${effectiveSubType})`);
+        logger.debug(`processOneSeries => Processing: ${title} (OriginalID: ${programId}, StremioID: ${stremioId}, subtype: ${subType})`);
 
         // In incremental mode, do a quick check first
-        if (this.isIncrementalMode() && !subtypeChanged) {
+        if (this.isIncrementalMode()) {
             const shouldScrape = await this.shouldScrapeSeriesQuickCheck(stremioId, title, pageUrl);
             if (!shouldScrape) {
                 logger.debug(`processOneSeries => Skipping unchanged series: ${title}`);
                 return null;
             }
-        }
-        if (subtypeChanged) {
-            logger.info(`processOneSeries => ${title}: subtype ${published} -> ${effectiveSubType}, scraping again`);
         }
 
         return this.scrapeAndStoreSeries({
@@ -360,7 +369,7 @@ class KanPodcastsScraper extends BaseScraper {
             pageUrl,
             programId,
             posterUrl: podcastImageUrl,
-            subType: effectiveSubType,
+            subType,
             type
         });
     }
@@ -373,6 +382,26 @@ class KanPodcastsScraper extends BaseScraper {
     async scrapeAndStoreSeries(info) {
         const { stremioId, title, description, pageUrl, programId, posterUrl, subType, type } = info;
         try {
+            const previousVideos = (this._seriesIndex && this._seriesIndex.byId && this._seriesIndex.byId.get(String(stremioId))
+                && this._seriesIndex.byId.get(String(stremioId)).series
+                && this._seriesIndex.byId.get(String(stremioId)).series.meta
+                && this._seriesIndex.byId.get(String(stremioId)).series.meta.videos) || [];
+            const program = await programForSeries(pageUrl, programId || programIdFromUrl(pageUrl), previousVideos, logger);
+            if (program) {
+                const videosList = podcastVideosFromProgram(program, stremioId, previousVideos);
+                if (videosList.length > 0) {
+                    this.addToJsonObject(stremioId, title, pageUrl, posterUrl || videosList[0].thumbnail || "", description, [], videosList, subType, type);
+                    await this.updateSeriesState(stremioId, {
+                        name: title,
+                        description,
+                        poster: posterUrl,
+                        videoCount: videosList.length,
+                        latestEpisodeDate: videosList[0] && videosList[0].released,
+                        lastEpisodeId: videosList[0] && videosList[0].episodeLink
+                    }, "SCRAPE");
+                    return { stremioId, title, episodeCount: videosList.length };
+                }
+            }
             const episodeResult = await this.getEpisodes(programId, pageUrl);
             if (episodeResult && episodeResult.failed) {
                 this.noteFailedSeries({ id: stremioId, link: pageUrl, name: title });

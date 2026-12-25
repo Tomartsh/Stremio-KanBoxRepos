@@ -254,6 +254,7 @@ class DatabaseImporter {
     extractScraperType(fileName) {
         if (fileName.includes('kandigital')) return 'kandigital';
         if (fileName.includes('kanarchive')) return 'kanarchive';
+        if (fileName.includes('kankidspodcasts')) return 'kankidspodcasts';
         if (fileName.includes('kankids')) return 'kankids';
         if (fileName.includes('kanteens')) return 'kanteens';
         if (fileName.includes('kan88')) return 'kan88';

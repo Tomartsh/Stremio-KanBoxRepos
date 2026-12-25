@@ -1053,6 +1053,8 @@ function getImageFromUrl(url, subType){
             retVal = "https://www.kan.org.il" + retVal;
         } else if (subType == "p"){
             retVal = "https://www.kan.org.il" + retVal;
+        } else if (subType == "h"){
+            retVal = "https://www.kankids.org.il" + retVal;
         } 
     }
     return retVal;

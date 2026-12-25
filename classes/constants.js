@@ -34,6 +34,11 @@ module.exports = {
             maxPerMinute: 25,        // Max 25 requests per minute (extremely conservative)
             jitter: [1000, 4000]     // Random 1-4 second jitter to appear human
         },
+        'mobapi.kan.org.il': {
+            minInterval: 350,
+            maxPerMinute: 60,
+            jitter: [50, 200]
+        },
         '13tv.co.il': {
             minInterval: 0,
             maxPerMinute: 1000,
@@ -128,6 +133,15 @@ module.exports = {
             requestsPerSecond: 0.3,        // 1 request every 3+ seconds
             circuitBreakerThreshold: 2,    // Very quick pause on failures
             circuitBreakerTimeout: 300000  // 5 minute pause after failures
+        },
+
+        'KanKidsPodcastsScraper': {
+            parallelFetching: false,
+            batchSize: 1,
+            delayBetweenBatches: 800,
+            requestsPerSecond: 1,
+            circuitBreakerThreshold: 3,
+            circuitBreakerTimeout: 120000
         },
 
         'Kan88Scraper': {
@@ -315,6 +329,7 @@ module.exports = {
         KIDS_BASE_URL: "https://www.kankids.org.il",
         KIDS_LOBBY_URL: "https://www.kankids.org.il/lobby-kids/podcasts-kids/",
         KIDS_GET_RECOMMENDED_URL: "https://www.kankids.org.il/umbraco/surface/RecommendedPodcast/GetRecommended",
+        KIDS_GET_RECOMMENDED_ALL_ITEMS: 10000,
         KIDS_LOBBY_NODE_ID: "419086",
         KIDS_ITEMS_PER_PAGE: 8,
         KIDS_MAX_RECOMMENDED_PAGES: 20,

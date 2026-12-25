@@ -25,7 +25,7 @@ Trigger a scraper to run in the background.
 
 | Parameter | Required | Options |
 |-----------|----------|---------|
-| scraper | Yes | `kanDigital`, `kanArchive`, `kanKids`, `kanTeens`, `kanPodcasts`, `kan88`, `mako`, `reshet`, `sport5`, `ch14`, `i24news`, `ch9`, `livetv` |
+| scraper | Yes | `kanDigital`, `kanArchive`, `kanKids`, `kanTeens`, `kanPodcasts`, `kanKidsPodcasts`, `kan88`, `mako`, `reshet`, `sport5`, `ch14`, `i24news`, `ch9`, `livetv` |
 | mode | No | `auto` (default), `full`, `incremental`, `skip` |
 
 **Examples:**
@@ -114,7 +114,8 @@ Check if the server is running.
 | kanArchive | KAN Archive | TV Series | Historical content |
 | kanKids | KAN Kids | Kids Series | |
 | kanTeens | KAN Teens | Teen Series | |
-| kanPodcasts | KAN Podcasts | Podcasts | On-demand stream resolution |
+| kanPodcasts | KAN Podcasts | Podcasts | Mobile JSON list and program feed, HTML fallback. Kids shows are left to `kanKidsPodcasts`. |
+| kanKidsPodcasts | KAN Kids Podcasts | Kids podcasts | Standalone catalog. Umbraco show list plus the mobile program feed. Subtype `h`. `kankidspodcasts` is accepted as an alias. |
 | kan88 | KAN 88 | Podcasts | On-demand stream resolution |
 | mako | Mako (Channel 12) | TV Series | Token-based streams |
 | reshet | Reshet (Channel 13) | TV Series | |
@@ -124,7 +125,7 @@ Check if the server is running.
 | ch9 | Channel 9 (9 канал) | TV Series | Univtec JSON API (`x-tenant-id: channel9`); HLS/MP4 streams in `output/stremio-ch9.zip`. Series ids are `il_ch9_<id>`. `channel9` is accepted as an alias. |
 | livetv | Various | Live TV | |
 
-`kanPodcasts` also reads the kids podcasts lobby (`/lobby-kids/podcasts-kids/` and its load-more endpoint). A kids show is matched to the Kan podcast of the same title, and that series is published with subtype `h` (הסכתים לילדים) instead of `p`. A kids show with no Kan podcast is scraped from kankids.org.il. If the kids lobby cannot be read, series already published as `h` stay `h`.
+`kanKidsPodcasts` is the kids podcasts catalog (`output/stremio-kankidspodcasts.zip`, Supabase key `kankidspodcasts`, subtype `h`). `kanPodcasts` no longer publishes those shows.
 
 ## Environment Variables
 
