@@ -1,0 +1,36 @@
+{
+  "result": "success",
+  "data": {
+    "id": "4128603",
+    "upload_date": "2026-12-23 19:46:25",
+    "update_date": "2026-12-23 19:47:40",
+    "title": "כריסטיאנו רונאלדו במדי אל נאסר",
+    "media_provider_id": {
+      "id": 2,
+      "name": "רויטרס",
+      "display_name": "רויטרס",
+      "tv_auth": 1,
+      "tp_auth": 0,
+      "geo_auth": 1,
+      "web_auth": 1
+    },
+    "video_credit": "X",
+    "video_desc": "השער ה-992 בקריירה של כריסטיאנו רונאלדו",
+    "image": {
+      "media_type_id": 46,
+      "file_name": "4128603-46.jpg",
+      "width": 2817,
+      "height": 4000,
+      "size": 2452,
+      "is_animated": 0
+    },
+    "video": {
+      "media_type_id": 73,
+      "file_name": "4128603-73.mp4",
+      "url": "https://armageddon-media-proxy.walla.cloud/walla/destination/4128603/hls/1280x720/index.m3u8",
+      "aws_asset_id": "none",
+      "preview_url": null,
+      "duration": "29"
+    }
+  }
+}

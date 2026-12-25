@@ -36,7 +36,8 @@ const JSON_FILES = [
     'stremio-sport5.json',
     'stremio-ch14.json',
     'stremio-i24news.json',
-    'stremio-ch9.json'
+    'stremio-ch9.json',
+    'stremio-sport1.json'
 ];
 
 const OUTPUT_DIR = path.join(__dirname, '..', 'output');
@@ -273,7 +274,8 @@ async function main() {
             'stremio-sport5.json': 'sport5',
             'stremio-ch14.json': 'ch14',
             'stremio-i24news.json': 'i24news',
-            'stremio-ch9.json': 'ch9'
+            'stremio-ch9.json': 'ch9',
+            'stremio-sport1.json': 'sport1'
         };
 
         for (const filename of JSON_FILES) {

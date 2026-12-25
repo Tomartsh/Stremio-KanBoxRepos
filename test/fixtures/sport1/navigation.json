@@ -1,0 +1,196 @@
+{
+  "categories": [
+    {
+      "title": "כדורגל ישראלי",
+      "id": "1153",
+      "is_parent_category": true,
+      "children": [
+        {
+          "title": "ליגת העל",
+          "id": "1190",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה לאומית",
+          "id": "1191",
+          "is_parent_category": false
+        },
+        {
+          "title": "גביע המדינה",
+          "id": "1194",
+          "is_parent_category": false
+        },
+        {
+          "title": "גביע הטוטו",
+          "id": "1193",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגיונרים",
+          "id": "1192",
+          "is_parent_category": false
+        },
+        {
+          "title": "נבחרות ישראל",
+          "id": "1195",
+          "is_parent_category": false
+        }
+      ]
+    },
+    {
+      "title": "כדורגל עולמי",
+      "id": "1155",
+      "is_parent_category": true,
+      "children": [
+        {
+          "title": "ליגה גרמנית",
+          "id": "1198",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה אנגלית",
+          "id": "1196",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה איטלקית",
+          "id": "1199",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה ספרדית",
+          "id": "1197",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה צרפתית",
+          "id": "1224",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה סינית",
+          "id": "1226",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה אמריקאית (MLS)",
+          "id": "1175",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה פורטוגלית",
+          "id": "1171",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגת האלופות",
+          "id": "1200",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגה אירופית",
+          "id": "1201",
+          "is_parent_category": false
+        },
+        {
+          "title": "ליגות נוספות",
+          "id": "1216",
+          "is_parent_category": false
+        }
+      ]
+    },
+    {
+      "title": "טניס",
+      "id": "1209",
+      "is_parent_category": false,
+      "children": []
+    },
+    {
+      "title": "ענפים נוספים",
+      "id": "1157",
+      "is_parent_category": true,
+      "children": [
+        {
+          "title": "UFC",
+          "id": "50157",
+          "is_parent_category": true
+        },
+        {
+          "title": "אגרוף",
+          "id": "1217",
+          "is_parent_category": true
+        },
+        {
+          "title": "ג'ודו",
+          "id": "1212",
+          "is_parent_category": true
+        },
+        {
+          "title": "אופניים",
+          "id": "1221",
+          "is_parent_category": true
+        },
+        {
+          "title": "שחייה",
+          "id": "1213",
+          "is_parent_category": true
+        },
+        {
+          "title": "כדוריד",
+          "id": "1210",
+          "is_parent_category": true
+        },
+        {
+          "title": "כדורמים",
+          "id": "1187",
+          "is_parent_category": true
+        },
+        {
+          "title": "כדורעף",
+          "id": "1211",
+          "is_parent_category": true
+        },
+        {
+          "title": "ספורט אולימפי",
+          "id": "1214",
+          "is_parent_category": true
+        },
+        {
+          "title": "בייסבול MLB",
+          "id": "1188",
+          "is_parent_category": true
+        },
+        {
+          "title": "פוטבול אמריקאי NFL",
+          "id": "1223",
+          "is_parent_category": true
+        },
+        {
+          "title": "היאבקות WWE",
+          "id": "1219",
+          "is_parent_category": true
+        },
+        {
+          "title": "ספורט אתגרי ואקסטרים",
+          "id": "1220",
+          "is_parent_category": true
+        },
+        {
+          "title": "ספורט מוטורי",
+          "id": "1222",
+          "is_parent_category": true
+        },
+        {
+          "title": "אומנויות לחימה",
+          "id": "1218",
+          "is_parent_category": true
+        },
+        {
+          "title": "בריאות וכושר",
+          "id": "1163",
+          "is_parent_category": true
+        }
+      ]
+    }
+  ]
+}

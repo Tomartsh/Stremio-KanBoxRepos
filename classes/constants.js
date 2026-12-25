@@ -214,6 +214,14 @@ module.exports = {
             delayBetweenBatches: 280,
             requestsPerSecond: 2,
             circuitBreakerThreshold: 8
+        },
+
+        'Sport1Scraper': {
+            parallelFetching: true,
+            batchSize: 2,
+            delayBetweenBatches: 300,
+            requestsPerSecond: 2,
+            circuitBreakerThreshold: 8
         }
 
         // Other scrapers will use defaults (sequential) unless specified here
@@ -446,6 +454,26 @@ module.exports = {
         REQUEST_DELAY_MS: 280,
         SECTION_PAGE_SIZE: 100,
         CMS_PAGE_SIZE: 100,
+        TIMEOUT_MS: 30000,
+        RETRIES: 3,
+        RETRY_DELAY_MS: 500
+    },
+
+    // Sport 1 VOD (sport1.maariv.co.il). League lists come from the
+    // WordPress JSON API. Playable streams are resolved on Walla.
+    // Keep concurrency and request delay low so Sport 1, Walla, and the
+    // scraper box are not taxed.
+    SPORT1: {
+        SITE_BASE: "https://sport1.maariv.co.il",
+        WALLA_BASE: "https://dal.walla.co.il",
+        ORIGIN: "https://sport1.maariv.co.il",
+        REFERER: "https://sport1.maariv.co.il/vod/",
+        USER_AGENT: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        SERIES_CONCURRENCY: 2,
+        REQUEST_DELAY_MS: 300,
+        ROWS_PER_REQUEST: 800,
+        MAX_VIDEOS_PER_LEAGUE: 800,
+        MAX_PAGES_PER_LEAGUE: 120,
         TIMEOUT_MS: 30000,
         RETRIES: 3,
         RETRY_DELAY_MS: 500

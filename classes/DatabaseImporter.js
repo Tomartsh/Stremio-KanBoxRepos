@@ -265,6 +265,7 @@ class DatabaseImporter {
         if (fileName.includes('ch14') || fileName.includes('channel14')) return 'ch14';
         if (fileName.includes('i24news') || fileName.includes('i24')) return 'i24news';
         if (fileName.includes('ch9') || fileName.includes('channel9')) return 'ch9';
+        if (fileName.includes('sport1')) return 'sport1';
         return 'unknown';
     }
 

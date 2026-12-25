@@ -12,7 +12,7 @@
  *
  *   Parameters:
  *     scraper (required): kanDigital, kanArchive, kanKids, kanTeens, kanPodcasts,
- *                         kanKidsPodcasts, kan88, mako, reshet, sport5, ch14, i24news, ch9, livetv
+ *                         kanKidsPodcasts, kan88, mako, reshet, sport5, ch14, i24news, ch9, sport1, livetv
  *     mode (optional):    auto (default), full, incremental, skip
  *
  *   Modes:
@@ -58,7 +58,7 @@
  *
  *   Parameters:
  *     scraper (required): kanDigital, kanArchive, kanKids, kanTeens, kanPodcasts,
- *                         kanKidsPodcasts, kan88, mako, reshet, sport5, ch14, i24news, ch9, livetv
+ *                         kanKidsPodcasts, kan88, mako, reshet, sport5, ch14, i24news, ch9, sport1, livetv
  *
  *   Examples:
  *     /admin/wipe/kanPodcasts
@@ -120,6 +120,7 @@ const Sport5scraper = require("./classes/Sport5Scraper.js");
 const Ch14scraper = require("./classes/Ch14Scraper.js");
 const I24Newsscraper = require("./classes/I24NewsScraper.js");
 const Ch9scraper = require("./classes/Ch9Scraper.js");
+const Sport1scraper = require("./classes/Sport1Scraper.js");
 const LiveTV = require("./classes/LiveTV.js");
 
 log4js.configure({
@@ -147,7 +148,7 @@ app.get('/run', async (req, res) => {
     }
 
     // List of valid scrapers to prevent the "Double Send" on the default case
-    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
+    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "sport1", "livetv"];
 
     if (!validScrapers.includes(scraper)) {
         return res.status(404).send(`Unknown scraper: ${scraper}`);
@@ -185,6 +186,7 @@ app.get('/run', async (req, res) => {
                 case "i24":        instance = new I24Newsscraper();    break;
                 case "ch9":
                 case "channel9":   instance = new Ch9scraper();        break;
+                case "sport1":     instance = new Sport1scraper();     break;
                 case "livetv":     instance = new LiveTV();            break;
             }
             instance.pacingOverrides = overrides;
@@ -299,7 +301,7 @@ app.get('/admin/wipe/:scraper', async (req, res) => {
     const scraper = req.params.scraper;
 
     // Validate scraper name
-    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
+    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "sport1", "livetv"];
     const scraperMap = {
         "kanDigital": "kandigital",
         "kanArchive": "kanarchive",
@@ -318,6 +320,7 @@ app.get('/admin/wipe/:scraper', async (req, res) => {
         "i24": "i24news",
         "ch9": "ch9",
         "channel9": "ch9",
+        "sport1": "sport1",
         "livetv": "livetv"
     };
 
@@ -396,7 +399,7 @@ app.get('/admin/diagnose/:scraper', async (req, res) => {
     const scraper = req.params.scraper;
 
     // Validate scraper name
-    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
+    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "sport1", "livetv"];
     const scraperMap = {
         "kanDigital": "kandigital",
         "kanArchive": "kanarchive",
@@ -415,6 +418,7 @@ app.get('/admin/diagnose/:scraper', async (req, res) => {
         "i24": "i24news",
         "ch9": "ch9",
         "channel9": "ch9",
+        "sport1": "sport1",
         "livetv": "livetv"
     };
 
