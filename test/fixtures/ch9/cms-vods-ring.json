@@ -1,0 +1,209 @@
+[
+  {
+    "_id": "6a78e8575fdfff24c18eff2c",
+    "title": "Обручальное кольцо — серия 11",
+    "description": "Серия 11",
+    "longDescription": "<p>Сериал «Обручальное кольцо». Серия 11.</p>",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "4905656f-4b87-4bb3-930f-2d0aabd72ebe",
+    "content": [
+      {
+        "typeName": "uploadedMp4",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/ad9a1ca9-bc43-4cf1-923b-50febf7e7e0c.mp4"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/4905656f-4b87-4bb3-930f-2d0aabd72ebe/poster.jpg",
+        "format": "jpg"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/4905656f-4b87-4bb3-930f-2d0aabd72ebe/640x360_4905656f-4b87-4bb3-930f-2d0aabd72ebe.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/4905656f-4b87-4bb3-930f-2d0aabd72ebe/1280x720_4905656f-4b87-4bb3-930f-2d0aabd72ebe.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/4905656f-4b87-4bb3-930f-2d0aabd72ebe/1920x1080_4905656f-4b87-4bb3-930f-2d0aabd72ebe.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "HLS Stream",
+        "assetTypes": [
+          "hls"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/4905656f-4b87-4bb3-930f-2d0aabd72ebe/hls/master.m3u8",
+        "format": "m3u8"
+      },
+      {
+        "assetTypes": [
+          "clipInfo"
+        ],
+        "m3u8": "https://channel9.vod.immergo.tv/channel9/uploaded/ad9a1ca9-bc43-4cf1-923b-50febf7e7e0c.mp4"
+      }
+    ]
+  },
+  {
+    "_id": "6a78e857dbe689ac18e371ca",
+    "title": "Обручальное кольцо — серия 12",
+    "description": "Серия 12",
+    "longDescription": "<p>Сериал «Обручальное кольцо». Серия 12.</p>",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "ccf5bbb6-7024-4023-b016-6ae4bdb26f28",
+    "content": [
+      {
+        "typeName": "uploadedMp4",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/2297acc2-5f35-461c-b260-55ed33aafbed.mp4"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/ccf5bbb6-7024-4023-b016-6ae4bdb26f28/poster.jpg",
+        "format": "jpg"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/ccf5bbb6-7024-4023-b016-6ae4bdb26f28/640x360_ccf5bbb6-7024-4023-b016-6ae4bdb26f28.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/ccf5bbb6-7024-4023-b016-6ae4bdb26f28/1280x720_ccf5bbb6-7024-4023-b016-6ae4bdb26f28.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/ccf5bbb6-7024-4023-b016-6ae4bdb26f28/1920x1080_ccf5bbb6-7024-4023-b016-6ae4bdb26f28.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "HLS Stream",
+        "assetTypes": [
+          "hls"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/ccf5bbb6-7024-4023-b016-6ae4bdb26f28/hls/master.m3u8",
+        "format": "m3u8"
+      },
+      {
+        "assetTypes": [
+          "clipInfo"
+        ],
+        "m3u8": "https://channel9.vod.immergo.tv/channel9/uploaded/2297acc2-5f35-461c-b260-55ed33aafbed.mp4"
+      }
+    ]
+  },
+  {
+    "_id": "6a78e8575fdfff24c18eff2e",
+    "title": "Обручальное кольцо — серия 13",
+    "description": "Серия 13",
+    "longDescription": "<p>Сериал «Обручальное кольцо». Серия 13.</p>",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "6ebf1432-8562-45ad-8a75-df5f9829818c",
+    "content": [
+      {
+        "typeName": "uploadedMp4",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/0e1771af-2db3-45ee-9faa-1e402dc39105.mp4"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/6ebf1432-8562-45ad-8a75-df5f9829818c/poster.jpg",
+        "format": "jpg"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/6ebf1432-8562-45ad-8a75-df5f9829818c/640x360_6ebf1432-8562-45ad-8a75-df5f9829818c.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/6ebf1432-8562-45ad-8a75-df5f9829818c/1280x720_6ebf1432-8562-45ad-8a75-df5f9829818c.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/6ebf1432-8562-45ad-8a75-df5f9829818c/1920x1080_6ebf1432-8562-45ad-8a75-df5f9829818c.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "HLS Stream",
+        "assetTypes": [
+          "hls"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/6ebf1432-8562-45ad-8a75-df5f9829818c/hls/master.m3u8",
+        "format": "m3u8"
+      },
+      {
+        "assetTypes": [
+          "clipInfo"
+        ],
+        "m3u8": "https://channel9.vod.immergo.tv/channel9/uploaded/0e1771af-2db3-45ee-9faa-1e402dc39105.mp4"
+      }
+    ]
+  },
+  {
+    "_id": "ring-no-stream",
+    "title": "No stream ring",
+    "description": "Серия 11",
+    "longDescription": "<p>Сериал «Обручальное кольцо». Серия 11.</p>",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "4905656f-4b87-4bb3-930f-2d0aabd72ebe",
+    "content": [
+      {
+        "typeName": "Poster H",
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/poster.jpg"
+      }
+    ],
+    "id": "ring-no-stream"
+  }
+]

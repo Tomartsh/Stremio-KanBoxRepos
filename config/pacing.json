@@ -72,6 +72,13 @@
       "requestDelayMinMs": 20,
       "requestDelayMaxMs": 80,
       "maxPerMinute": 120
+    },
+    "ch9": {
+      "governHttp": true,
+      "minIntervalMs": 250,
+      "requestDelayMinMs": 250,
+      "requestDelayMaxMs": 300,
+      "maxPerMinute": 80
     }
   }
 }

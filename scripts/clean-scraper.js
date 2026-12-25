@@ -20,6 +20,7 @@
  *   - sport5
  *   - ch14
  *   - i24news
+ *   - ch9
  */
 
 const path = require('path');
@@ -149,6 +150,7 @@ async function main() {
         console.log('  - sport5');
         console.log('  - ch14');
         console.log('  - i24news');
+        console.log('  - ch9');
         process.exit(1);
     }
 

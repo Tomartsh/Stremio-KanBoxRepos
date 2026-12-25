@@ -28,7 +28,8 @@ const PACING_SCRAPERS = Object.freeze([
     "reshet",
     "sport5",
     "ch14",
-    "i24news"
+    "i24news",
+    "ch9"
 ]);
 
 const NUMERIC_FIELDS = Object.freeze([
@@ -75,7 +76,8 @@ const SCRAPER_KEYS = {
     Reshet: "reshet",
     Sport5: "sport5",
     Ch14: "ch14",
-    I24News: "i24news"
+    I24News: "i24news",
+    Ch9: "ch9"
 };
 
 const FLAG_MAP = {
