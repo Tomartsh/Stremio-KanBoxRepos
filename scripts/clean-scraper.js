@@ -15,6 +15,7 @@
  *   - kanteens
  *   - kan88
  *   - kanpodcasts
+ *   - kankidspodcasts
  *   - mako
  *   - reshet
  *   - sport5
@@ -145,6 +146,7 @@ async function main() {
         console.log('  - kanteens');
         console.log('  - kan88');
         console.log('  - kanpodcasts');
+        console.log('  - kankidspodcasts');
         console.log('  - mako');
         console.log('  - reshet');
         console.log('  - sport5');

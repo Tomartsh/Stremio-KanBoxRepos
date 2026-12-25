@@ -12,6 +12,11 @@ const {
 const { safeExecute } = require("./ScraperHelpers.js");
 const { rethrowIfKanBlocked } = require("./kanSession.js");
 const { loadPreviousCatalog } = require("./catalogGate.js");
+const { listCategory, CATEGORY } = require("./kanMobileApi.js");
+const {
+    programForSeries,
+    digitalVideosFromProgram
+} = require("./kanMobileCatalog.js");
 const {
     parseKanBoxLobby,
     selectLobbySeries,
@@ -239,20 +244,56 @@ class KanDigitalScraper extends BaseScraper {
     async crawlVod(){
         logger.trace("crawlVod => Entered");
 
+        // Prefer the mobile JSON lists (Kan 11 + Digital). The HTML lobby
+        // still runs so a series the feed omitted is not dropped.
+        let items = [];
+        try {
+            const kan11 = await listCategory(CATEGORY.KAN11);
+            const digital = await listCategory(CATEGORY.DIGITAL);
+            const seen = new Set();
+            for (const series of kan11.concat(digital)) {
+                const url = String(series.url || "").split("?")[0];
+                if (!url || seen.has(url)) continue;
+                seen.add(url);
+                items.push({
+                    Url: url,
+                    Image: series.poster || "",
+                    ImageAlt: series.title || "",
+                    TitleHint: series.title || "",
+                    Description: series.description || "",
+                    programId: series.programId
+                });
+            }
+            logger.info(`crawlVod => Mobile API listed ${items.length} Kan 11 / Digital series`);
+        } catch (error) {
+            logger.warn(`crawlVod => Mobile API series list failed (${error.message}). Using the HTML lobby.`);
+        }
+
         // get the JSON from the site contaitning all the series.
         var seriesJson;
         var doc = await fetchData(KAN_URL_ADDRESS);
 
-        if (!doc) {
+        if (!doc && items.length === 0) {
             logger.error("crawlVod => Could not retrieve data from Kan. Skipping this crawl.");
             return; // Nothing to see here, go back to the beggining
+        }
+        if (!doc) {
+            logger.warn("crawlVod => HTML lobby unavailable; continuing with the mobile API list.");
+            logger.info(`crawlVod => Found ${items.length} digital series to process`);
+            await this.processBatch(
+                items,
+                async (item, index) => {
+                    return await this.processOneDigitalSeries(item, 'kan11_lobby');
+                },
+                "digital-series"
+            );
+            return;
         }
 
         // get all script elements
         var scriptElems = doc.querySelectorAll('script');
 
-        //Initialize items as an empty array at the function level scope
-        let items = [];
+        // HTML lobby items are merged onto the mobile list below.
 
         // find the script element with the json of the series
         const targetScript = scriptElems.find(script => script.rawText.includes('digitalSeries:'));
@@ -307,9 +348,16 @@ class KanDigitalScraper extends BaseScraper {
                             let rawJsonString = afterKey.substring(0, endIdx);
 
                             // Parse it
-                            items = JSON.parse(rawJsonString);
+                            const htmlItems = JSON.parse(rawJsonString);
+                            const seen = new Set(items.map((item) => String(item.Url || "").split("?")[0]));
+                            for (const htmlItem of htmlItems) {
+                                const url = String(htmlItem.Url || "").split("?")[0];
+                                if (!url || seen.has(url)) continue;
+                                seen.add(url);
+                                items.push(htmlItem);
+                            }
 
-                            logger.info(`Success! Found ${items.length} Digital Series items (via bracket counting).`);
+                            logger.info(`Success! Found ${htmlItems.length} Digital Series items (via bracket counting). Combined list: ${items.length}.`);
 
                             // Warn if pagination detected
                             if (items.length === 100 || items.length === 50 || items.length === 20) {
@@ -466,6 +514,22 @@ class KanDigitalScraper extends BaseScraper {
             logger.info(`processOneDigitalSeries => Keeping ${cachedCount} cached episodes for ${cachedName || id}`);
             this.deltaTracker.skipSeries();
             return { id, title: cachedName, source, cached: true };
+        }
+
+        const mobilePreviousVideos = this.previousVideosFor(id);
+        const program = await programForSeries(pageUrl, item.programId, mobilePreviousVideos, logger);
+        if (program) {
+            const videoObj = digitalVideosFromProgram(program, id, mobilePreviousVideos);
+            if (videoObj.length > 0) {
+                const seriesTitle = item.TitleHint || item.ImageAlt || program.title || title;
+                const poster = item.Image && /^https?:/i.test(item.Image) ? item.Image.split("?")[0] : (imgUrl || "");
+                this.recordSeriesDelta(id, seriesTitle, videoObj.length);
+                this.addToJsonObject(id, seriesTitle, pageUrl, poster, description || "", [], videoObj, SUBTYPE, "series");
+                this._sourceCounts[source] = (this._sourceCounts[source] || 0) + 1;
+                this._sourceCounts['total_unique'] += 1;
+                logger.info(`processOneDigitalSeries => [SOURCE: ${source}/mobile] Added series: ${seriesTitle} (URL: ${pageUrl})`);
+                return { id, title: seriesTitle, source };
+            }
         }
 
         //get the doc of the series

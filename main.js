@@ -12,7 +12,7 @@
  *
  *   Parameters:
  *     scraper (required): kanDigital, kanArchive, kanKids, kanTeens, kanPodcasts,
- *                         kan88, mako, reshet, sport5, ch14, i24news, ch9, livetv
+ *                         kanKidsPodcasts, kan88, mako, reshet, sport5, ch14, i24news, ch9, livetv
  *     mode (optional):    auto (default), full, incremental, skip
  *
  *   Modes:
@@ -58,7 +58,7 @@
  *
  *   Parameters:
  *     scraper (required): kanDigital, kanArchive, kanKids, kanTeens, kanPodcasts,
- *                         kan88, mako, reshet, sport5, ch14, i24news, ch9, livetv
+ *                         kanKidsPodcasts, kan88, mako, reshet, sport5, ch14, i24news, ch9, livetv
  *
  *   Examples:
  *     /admin/wipe/kanPodcasts
@@ -112,6 +112,7 @@ const KanArchivescraper = require("./classes/KanArchiveScraper.js");
 const KanKidscraper = require("./classes/KanKidsScraper.js");
 const KanTeensscraper = require("./classes/KanTeensScraper.js");
 const KanPodcastsscraper = require("./classes/KanPodcastsScraper.js");
+const KanKidsPodcastsscraper = require("./classes/KanKidsPodcastsScraper.js");
 const Kan88scraper = require("./classes/Kan88Scraper.js");
 const Makoscraper = require("./classes/MakoScraper.js");
 const Reshetscraper = require("./classes/ReshetScraper.js");
@@ -146,7 +147,7 @@ app.get('/run', async (req, res) => {
     }
 
     // List of valid scrapers to prevent the "Double Send" on the default case
-    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
+    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
 
     if (!validScrapers.includes(scraper)) {
         return res.status(404).send(`Unknown scraper: ${scraper}`);
@@ -172,6 +173,8 @@ app.get('/run', async (req, res) => {
                 case "kanKids":    instance = new KanKidscraper();    break;
                 case "kanTeens":   instance = new KanTeensscraper();   break;
                 case "kanPodcasts": instance = new KanPodcastsscraper(); break;
+                case "kanKidsPodcasts":
+                case "kankidspodcasts": instance = new KanKidsPodcastsscraper(); break;
                 case "kan88":      instance = new Kan88scraper();      break;
                 case "mako":       instance = new Makoscraper();       break;
                 case "reshet":     instance = new Reshetscraper();     break;
@@ -296,13 +299,15 @@ app.get('/admin/wipe/:scraper', async (req, res) => {
     const scraper = req.params.scraper;
 
     // Validate scraper name
-    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
+    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
     const scraperMap = {
         "kanDigital": "kandigital",
         "kanArchive": "kanarchive",
         "kanKids": "kankids",
         "kanTeens": "kanteens",
         "kanPodcasts": "kanpodcasts",
+        "kanKidsPodcasts": "kankidspodcasts",
+        "kankidspodcasts": "kankidspodcasts",
         "kan88": "kan88",
         "mako": "mako",
         "reshet": "reshet",
@@ -391,13 +396,15 @@ app.get('/admin/diagnose/:scraper', async (req, res) => {
     const scraper = req.params.scraper;
 
     // Validate scraper name
-    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
+    const validScrapers = ["kanDigital", "kanArchive", "kanKids", "kanTeens", "kanPodcasts", "kanKidsPodcasts", "kankidspodcasts", "kan88", "mako", "reshet", "sport5", "ch14", "channel14", "i24news", "i24", "ch9", "channel9", "livetv"];
     const scraperMap = {
         "kanDigital": "kandigital",
         "kanArchive": "kanarchive",
         "kanKids": "kankids",
         "kanTeens": "kanteens",
         "kanPodcasts": "kanpodcasts",
+        "kanKidsPodcasts": "kankidspodcasts",
+        "kankidspodcasts": "kankidspodcasts",
         "kan88": "kan88",
         "mako": "mako",
         "reshet": "reshet",

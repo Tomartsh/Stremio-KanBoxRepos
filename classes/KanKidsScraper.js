@@ -8,6 +8,8 @@ const {
 const { extractEducationalStream, extractLobbySeries, collectEducationalEpisodes, applySeriesPoster } = require("./ScraperHelpers.js");
 const { supplementEducationalEpisodes, loadKidsSitemap, lastmodForEpisodeUrl } = require("./KanSitemap.js");
 const { finalizeEducationalEpisode, educationalRunStamp } = require("./educationalRelease.js");
+const { listCategory, CATEGORY, preservePublishedVideoIds } = require("./kanMobileApi.js");
+const { programForSeries, educationalEpisodesFromProgram } = require("./kanMobileCatalog.js");
 const BaseScraper = require("./BaseScraper.js");
 
 const log4js = require("log4js");
@@ -22,6 +24,52 @@ function kidsContentUrl(url) {
 function lobbySeriesName(series) {
     if (!series) return "";
     return series.Name || series.Title || series.ImageAlt || series.title || "";
+}
+
+function previousFromPublished(scraper, seriesId) {
+    const index = scraper._publishedStreams;
+    const catalogVideos = [];
+    if (scraper._seriesIndex && scraper._seriesIndex.byId) {
+        const record = scraper._seriesIndex.byId.get(String(seriesId));
+        if (record && record.series && record.series.meta && Array.isArray(record.series.meta.videos)) {
+            return record.series.meta.videos;
+        }
+    }
+    return catalogVideos;
+}
+
+function preserveEducationalVideoIds(videos, previousVideos, seriesId) {
+    return preservePublishedVideoIds(videos, previousVideos, seriesId);
+}
+
+async function mergeMobileEducationalSeries(htmlSeries, categoryId, log) {
+    const merged = Array.isArray(htmlSeries) ? htmlSeries.slice() : [];
+    const seen = new Set(merged.map((series) => kidsContentUrl(series.Url).split("?")[0].replace(/\/+$/, "")));
+    try {
+        const mobile = await listCategory(categoryId);
+        for (const series of mobile) {
+            const url = String(series.url || "").split("?")[0];
+            const key = url.replace(/\/+$/, "");
+            if (!url || seen.has(key)) {
+                const existing = merged.find((item) => kidsContentUrl(item.Url).split("?")[0].replace(/\/+$/, "") === key);
+                if (existing && !existing.programId) existing.programId = series.programId;
+                continue;
+            }
+            seen.add(key);
+            merged.push({
+                Url: url,
+                Name: series.title,
+                Title: series.title,
+                Image: series.poster,
+                Description: series.description,
+                programId: series.programId
+            });
+        }
+        log.info(`mergeMobileEducationalSeries => ${categoryId}: ${merged.length} series after mobile merge`);
+    } catch (error) {
+        log.warn(`mergeMobileEducationalSeries => ${error.message}. Keeping the HTML/sitemap list.`);
+    }
+    return merged;
 }
 
 class KanKidsScraper extends BaseScraper {
@@ -58,14 +106,18 @@ class KanKidsScraper extends BaseScraper {
 
         var subType = "k";
         var loaded = await this.fetchCatalogDocument(HINUKHIT.URL_TINY);
+        var kidsJsonArr = [];
         if (loaded.timeout) {
             this.noteListingIncomplete(HINUKHIT.URL_TINY);
-            return;
+        } else if (!loaded.doc) {
+            logger.warn("crawlKids => Lobby page did not load; trying the mobile API list");
+        } else {
+            kidsJsonArr = await extractLobbySeries(loaded.doc, { sectionPrefix: HINUKHIT.SECTION_KIDS });
         }
-        if (!loaded.doc) {
+        kidsJsonArr = await mergeMobileEducationalSeries(kidsJsonArr, CATEGORY.KIDS, logger);
+        if (kidsJsonArr.length === 0) {
             throw new Error("Lobby page did not load");
         }
-        var kidsJsonArr = await extractLobbySeries(loaded.doc, { sectionPrefix: HINUKHIT.SECTION_KIDS });
 
         // Process kids series using batch processor
         logger.info(`crawlKids => Found ${kidsJsonArr.length} kids series to process`);
@@ -87,6 +139,23 @@ class KanKidsScraper extends BaseScraper {
         var genres = utils.setGenreFromString(series.Genres);
         var seriesName = lobbySeriesName(series);
         var id = this.seriesIdFor(seriesPage, HINUKHIT.SUBPREFIX_KIDS, seriesName);
+        const previousVideos = previousFromPublished(this, id);
+        const program = await programForSeries(seriesPage, series.programId, previousVideos, logger);
+        if (program) {
+            const mobileEpisodes = educationalEpisodesFromProgram(program);
+            if (mobileEpisodes.length > 0) {
+                const videosCollected = [];
+                await this.getKidsVideos(mobileEpisodes, id, subType, videosCollected);
+                const kept = preserveEducationalVideoIds(videosCollected, previousVideos, id);
+                if (kept.length > 0) {
+                    const seriesTitle = seriesName || program.title;
+                    const imgUrl = series.Image || series.poster || "";
+                    this.addToJsonObject(id, seriesTitle, seriesPage, imgUrl, series.Description || series.description || "", utils.setGenreFromString(series.Genres), kept, subType, "series");
+                    logger.info(`processOneKidsSeries => Mobile API added ${seriesTitle} with ${kept.length} episodes`);
+                    return { id, seriesTitle };
+                }
+            }
+        }
         var loaded = await this.fetchCatalogDocument(seriesPage + "?currentPage=2&itemsToShow=100");
         if (!loaded.doc || typeof loaded.doc.querySelector !== "function") {
             if (loaded.timeout) {
@@ -296,3 +365,5 @@ class KanKidsScraper extends BaseScraper {
  * Module Exports
  **********************************************************/
 module.exports = KanKidsScraper;
+module.exports.mergeMobileEducationalSeries = mergeMobileEducationalSeries;
+module.exports.previousFromPublished = previousFromPublished;

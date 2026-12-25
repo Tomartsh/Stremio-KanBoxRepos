@@ -39,6 +39,13 @@
     "kan88": {},
     "kanArchive": {},
     "kanPodcasts": {},
+    "kanKidsPodcasts": {
+      "governHttp": true,
+      "minIntervalMs": 400,
+      "requestDelayMinMs": 200,
+      "requestDelayMaxMs": 500,
+      "maxPerMinute": 40
+    },
     "mako": {
       "governHttp": true,
       "minIntervalMs": 50,

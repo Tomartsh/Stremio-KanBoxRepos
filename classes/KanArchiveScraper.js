@@ -19,6 +19,8 @@ const {
     normalizeCatalogUrl
 } = require("./kanDigitalParse.js");
 const { loadPreviousCatalog } = require("./catalogGate.js");
+const { programIdFromUrl, episodeContentId } = require("./kanMobileApi.js");
+const { programForSeries, digitalVideosFromProgram } = require("./kanMobileCatalog.js");
 const BaseScraper = require("./BaseScraper.js");
 
 const log4js = require("log4js");
@@ -138,6 +140,62 @@ class KanArchiveScraper extends BaseScraper {
         if (!series) return null;
         const id = series.id;
         const pageUrl = series.link;
+        const previousVideos = (this._previousById && this._previousById.get(id) && this._previousById.get(id).meta && this._previousById.get(id).meta.videos) || [];
+        const program = await programForSeries(pageUrl, programIdFromUrl(pageUrl), previousVideos, logger);
+        if (program) {
+            const numbered = digitalVideosFromProgram(program, id, previousVideos);
+            const usedStreamUrls = new Set();
+            let added = 0;
+            for (const video of numbered) {
+                const mobile = (program.episodes || []).find((episode) => episode.url === video.episodeLink || episode.id === episodeContentId(video.episodeLink));
+                let streamUrl = mobile && mobile.stream && mobile.stream.kind !== "youtube" ? mobile.stream.url : "";
+                let streamMeta = null;
+                if (!streamUrl) {
+                    try {
+                        streamMeta = await this.getStreams(video.episodeLink);
+                    } catch (error) {
+                        rethrowIfKanBlocked(error);
+                        logger.warn(`processOneSeries => stream fetch failed for ${video.episodeLink}: ${error.message}`);
+                        continue;
+                    }
+                    streamUrl = streamMeta && streamMeta.url;
+                }
+                if (!streamUrl) {
+                    logger.warn(`processOneSeries => No stream for "${video.name}" (${video.episodeLink})`);
+                    continue;
+                }
+                if (usedStreamUrls.has(streamUrl)) {
+                    logger.warn(`processOneSeries => Duplicate stream URL for "${video.name}" (${video.episodeLink})`);
+                }
+                usedStreamUrls.add(streamUrl);
+                this.addVideoToMeta(
+                    id,
+                    video.id,
+                    video.name,
+                    Number(video.season),
+                    Number(video.episode),
+                    video.description || "",
+                    video.thumbnail || (series.meta && series.meta.poster) || "",
+                    video.episodeLink,
+                    video.released || (streamMeta && streamMeta.released) || "",
+                    [{
+                        url: streamUrl,
+                        type: (streamMeta && streamMeta.type) || "series",
+                        name: video.name,
+                        description: video.description || ""
+                    }]
+                );
+                added += 1;
+            }
+            if (added > 0) {
+                if (program.title) {
+                    series.name = program.title;
+                    series.meta.name = program.title;
+                }
+                logger.info(`processOneSeries => Mobile API added ${added} video(s) for "${series.name}" (${id})`);
+                return { id, title: series.name };
+            }
+        }
         const joiner = String(pageUrl).includes("?") ? "&" : "?";
         const retrieveLink = pageUrl + joiner + "page=1&itemsToShow=1000";
 

@@ -66,7 +66,7 @@ class DatabaseSanityChecker {
 
         this.validScrapers = [
             'kandigital', 'kanarchive', 'kankids', 'kanteens',
-            'kanpodcasts', 'kan88', 'mako', 'reshet', 'sport5', 'ch14', 'i24news', 'ch9'
+            'kanpodcasts', 'kankidspodcasts', 'kan88', 'mako', 'reshet', 'sport5', 'ch14', 'i24news', 'ch9'
         ];
 
         this.results = {
