@@ -1,0 +1,162 @@
+[
+  {
+    "_id": "69e015a811e23ef4a8e46c50",
+    "guid": "8ea4dec7-5d1d-49f9-9a61-d38bcb6b65d2",
+    "title": "משדר מיוחד עם טל שנהב - 28.02.26",
+    "description": null,
+    "publishDate": 1772370070746,
+    "airDate": null,
+    "mainProgram": [
+      "69dd53d808729d93535c6f57"
+    ],
+    "content": [
+      {
+        "typeName": "Poster H",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/8ea4dec7-5d1d-49f9-9a61-d38bcb6b65d2/poster.jpg",
+        "type": "image",
+        "format": "jpg"
+      },
+      {
+        "typeName": "Poster H",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/8ea4dec7-5d1d-49f9-9a61-d38bcb6b65d2/poster-1.jpg",
+        "type": "image",
+        "format": "jpg"
+      },
+      {
+        "typeName": "HLS Stream",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/8ea4dec7-5d1d-49f9-9a61-d38bcb6b65d2/hls/master.m3u8",
+        "type": null,
+        "format": "m3u8"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/8ea4dec7-5d1d-49f9-9a61-d38bcb6b65d2/1280x720_8ea4dec7-5d1d-49f9-9a61-d38bcb6b65d2.mp4",
+        "type": null,
+        "format": "mp4"
+      },
+      {
+        "typeName": null,
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/8ea4dec7-5d1d-49f9-9a61-d38bcb6b65d2/he.vtt",
+        "type": "Subtitles",
+        "format": "file"
+      },
+      {
+        "typeName": null,
+        "downloadUrl": null,
+        "type": null,
+        "format": null
+      }
+    ],
+    "__total": 373
+  },
+  {
+    "_id": "69e0fbd936f0007cb7a5f6f5",
+    "guid": "ea11eb99-21c2-4645-a24f-88faa5b7b115",
+    "title": "המהדורה המרכזית, 26.02.26",
+    "description": null,
+    "publishDate": 1772448582117,
+    "airDate": null,
+    "mainProgram": [
+      "69dd53d808729d93535c6f57"
+    ],
+    "content": [
+      {
+        "typeName": "Poster H",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ea11eb99-21c2-4645-a24f-88faa5b7b115/poster.jpg",
+        "type": "image",
+        "format": "jpg"
+      },
+      {
+        "typeName": "Poster H",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ea11eb99-21c2-4645-a24f-88faa5b7b115/poster-1.jpg",
+        "type": "image",
+        "format": "jpg"
+      },
+      {
+        "typeName": "HLS Stream",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ea11eb99-21c2-4645-a24f-88faa5b7b115/hls/master.m3u8",
+        "type": null,
+        "format": "m3u8"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ea11eb99-21c2-4645-a24f-88faa5b7b115/1280x720_ea11eb99-21c2-4645-a24f-88faa5b7b115.mp4",
+        "type": null,
+        "format": "mp4"
+      },
+      {
+        "typeName": null,
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ea11eb99-21c2-4645-a24f-88faa5b7b115/he.vtt",
+        "type": "Subtitles",
+        "format": "file"
+      },
+      {
+        "typeName": null,
+        "downloadUrl": null,
+        "type": null,
+        "format": null
+      }
+    ],
+    "__total": null
+  },
+  {
+    "_id": "69e1379036f0007cb7a5f733",
+    "guid": "4012c5e7-aa83-4184-a7bb-c8ca63594554",
+    "title": "משדר מיוחד עם דניאל רוט אבנרי - 28.02.26",
+    "description": null,
+    "publishDate": 1772373081122,
+    "airDate": null,
+    "mainProgram": [
+      "69dd53d808729d93535c6f57"
+    ],
+    "content": [
+      {
+        "typeName": "Poster H",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/4012c5e7-aa83-4184-a7bb-c8ca63594554/poster.jpg",
+        "type": "image",
+        "format": "jpg"
+      },
+      {
+        "typeName": "Poster H",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/4012c5e7-aa83-4184-a7bb-c8ca63594554/poster-1.jpg",
+        "type": "image",
+        "format": "jpg"
+      },
+      {
+        "typeName": "HLS Stream",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/4012c5e7-aa83-4184-a7bb-c8ca63594554/hls/master.m3u8",
+        "type": null,
+        "format": "m3u8"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/4012c5e7-aa83-4184-a7bb-c8ca63594554/1280x720_4012c5e7-aa83-4184-a7bb-c8ca63594554.mp4",
+        "type": null,
+        "format": "mp4"
+      },
+      {
+        "typeName": null,
+        "downloadUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/4012c5e7-aa83-4184-a7bb-c8ca63594554/he.vtt",
+        "type": "Subtitles",
+        "format": "file"
+      },
+      {
+        "typeName": null,
+        "downloadUrl": null,
+        "type": null,
+        "format": null
+      }
+    ],
+    "__total": null
+  },
+  {
+    "_id": "vod-no-stream",
+    "title": "Broken",
+    "content": [
+      {
+        "downloadUrl": "https://cdn.example.test/poster.jpg",
+        "type": "image"
+      }
+    ]
+  }
+]

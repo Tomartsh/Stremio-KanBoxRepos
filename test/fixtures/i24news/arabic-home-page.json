@@ -1,0 +1,210 @@
+{
+  "_id": "69f250d1aa852e43acd716bf",
+  "name": "Home",
+  "regionCode": "arabic",
+  "customerCode": "i24israel",
+  "sections": [
+    {
+      "sectionId": "69fb17e08e30f6eed6855ec4",
+      "title": "Live",
+      "count": 1,
+      "items": [
+        {
+          "id": "687cb6a0e0ed1401d770b0e1",
+          "title": "I24NEWS Arabic",
+          "description": "قنوات",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/0caba14a-6f49-4db6-abf9-854b60c3ec91.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/0caba14a-6f49-4db6-abf9-854b60c3ec91.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/0caba14a-6f49-4db6-abf9-854b60c3ec91.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/0caba14a-6f49-4db6-abf9-854b60c3ec91.png",
+          "videoUrl": "https://i24newsarabic-cdn.encoders.immergo.tv/master.m3u8",
+          "date": null,
+          "guid": "b460be6b-88a7-43d0-b134-bba52429fd6f",
+          "genre": null,
+          "type": "channel",
+          "entity": "channels"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a312a49c653a7d9ffce06d6",
+      "title": "هذا المساء",
+      "count": 125,
+      "items": [
+        {
+          "id": "6ae8e2bdddfda2edafc52549",
+          "title": "هل اقتربت الضربة النووية؟ خبير روسي يكشف سر الاتصالات السرية بين نتنياهو وترامب",
+          "description": "هذا المساء \nتقديم : لورين وهبي",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575265982.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575265982.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575265982.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575265982.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/abdbbaa9-a48c-43ad-a7e5-33e706235b7e/hls/master.m3u8",
+          "date": 1793647293453,
+          "airDate": null,
+          "guid": "abdbbaa9-a48c-43ad-a7e5-33e706235b7e",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "هذا المساء",
+          "mainProgramId": "69dd53d508729d93535c6f42",
+          "duration": "00:02:08"
+        },
+        {
+          "id": "6ae8e191f50f53c7b19b0cf4",
+          "title": "\"انقلاب في المزاج الإسرائيلي! لماذا أصبح التحالف مع العرب أسهل للمعارضة من إرضاء المتدينين؟\"",
+          "description": "هذا المساء \nتقديم : لورين وهبي",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575156146.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575156146.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575156146.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70575156146.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/07424f6b-01b4-4be3-8ace-88183340e4d2/hls/master.m3u8",
+          "date": 1793646993475,
+          "airDate": null,
+          "guid": "07424f6b-01b4-4be3-8ace-88183340e4d2",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "هذا المساء",
+          "mainProgramId": "69dd53d508729d93535c6f42",
+          "duration": "00:01:19"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a31283bc653a7d9ffce0566",
+      "title": "المناظرة اليومية",
+      "count": 36,
+      "items": [
+        {
+          "id": "6ad469ff7e931007e4c85c93",
+          "title": "حديث الرياضة 15.10.2026",
+          "description": "",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70029143044.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70029143044.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70029143044.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_70029143044.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/24b4a568-498a-4e79-90af-8a40a722bc4c/hls/master.m3u8",
+          "date": 1792305663928,
+          "airDate": null,
+          "guid": "24b4a568-498a-4e79-90af-8a40a722bc4c",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "المناظرة اليومية",
+          "mainProgramId": "69dd53d508729d93535c6f43",
+          "duration": "00:54:59"
+        },
+        {
+          "id": "6ac5356084b81ef2e89e318f",
+          "title": "المناظرة | محاضر اسرائيلي يريد قتل العرب والفلسطينيين بالـ\"بلطات\"",
+          "description": "\n\nالمناظرة | محاضر اسرائيلي يريد قتل العرب والفلسطينيين بالـ\"بلطات\"\nالضيوف: محمود دياب اعلامي فلسطيني من الخليل ود.مئير مصري استاذ العلوم السياسية في الجامعة العبرية \n: لمتابعة موقع i24news بالعربيةد\nhttps://www.i24news.tv/ ar\n: لمتابعة صفحتنا على فيسبوك\n  / i24newsar\n: لمتابعة صفحتنا على تويتر\n  / i24news_ar10",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_69625163657.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_69625163657.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_69625163657.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_69625163657.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/f9eada43-a370-4ed7-8db1-cbd7cfed0c8c/hls/master.m3u8",
+          "date": 1791309152891,
+          "airDate": null,
+          "guid": "f9eada43-a370-4ed7-8db1-cbd7cfed0c8c",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "المناظرة اليومية",
+          "mainProgramId": "69dd53d508729d93535c6f43",
+          "duration": "00:16:58"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a7dbb9860089ecb3eaee26e",
+      "title": "النشرة المركزية",
+      "count": 87,
+      "items": [
+        {
+          "id": "6b2d23fd1d4d5b4e22b4a1ee",
+          "title": "النشرة المركزية 23.12.2026",
+          "description": "",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376568412.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376568412.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376568412.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376568412.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/76c1242a-efd5-4870-adfe-81b18d1cb6c0/hls/master.m3u8",
+          "date": 1798120445025,
+          "airDate": null,
+          "guid": "76c1242a-efd5-4870-adfe-81b18d1cb6c0",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "النشرة المركزية",
+          "mainProgramId": "6a3123cba179c800d419d233",
+          "duration": "00:56:00"
+        },
+        {
+          "id": "6b2bde8ec79990eefcda65bf",
+          "title": "النشرة المركزية 22.12.2026",
+          "description": "",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342274670.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342274670.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342274670.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342274670.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/07756911-b1b1-41b6-a69c-15f9af4992c7/hls/master.m3u8",
+          "date": 1798037134213,
+          "airDate": null,
+          "guid": "07756911-b1b1-41b6-a69c-15f9af4992c7",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "النشرة المركزية",
+          "mainProgramId": "6a3123cba179c800d419d233",
+          "duration": "00:55:03"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a7dbdde60089ecb3eaee3ed",
+      "title": "غرفة الأخبار",
+      "count": 154,
+      "items": [
+        {
+          "id": "6b2d232923963c3c03a0f8a6",
+          "title": "غرفة أخبار الرابعة 23.12.2026",
+          "description": "",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376501824.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376501824.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376501824.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72376501824.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/4bbfac5a-ed29-4280-8730-562a8a004821/hls/master.m3u8",
+          "date": 1798120233819,
+          "airDate": null,
+          "guid": "4bbfac5a-ed29-4280-8730-562a8a004821",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "غرفة الاخبار",
+          "mainProgramId": "6a312425c653a7d9ffce0336",
+          "duration": "00:25:46"
+        },
+        {
+          "id": "6b2bdee8bf4cc62b52747010",
+          "title": "غرفة أخبار التاسعة 22.12.2026",
+          "description": "",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342323698.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342323698.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342323698.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72342323698.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/0163405a-2d71-4a4c-8f7e-dd2c0d6095da/hls/master.m3u8",
+          "date": 1798037224091,
+          "airDate": null,
+          "guid": "0163405a-2d71-4a4c-8f7e-dd2c0d6095da",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "غرفة الاخبار",
+          "mainProgramId": "6a312425c653a7d9ffce0336",
+          "duration": "00:27:00"
+        }
+      ]
+    }
+  ]
+}

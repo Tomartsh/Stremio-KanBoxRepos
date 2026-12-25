@@ -1,0 +1,441 @@
+{
+  "_id": "69f250caaa852e43acd716bc",
+  "name": "Home",
+  "regionCode": "french",
+  "customerCode": "i24israel",
+  "sections": [
+    {
+      "sectionId": "69fb0aa38e30f6eed6855919",
+      "title": "Live",
+      "count": 1,
+      "items": [
+        {
+          "id": "687cb60702849489dbfed071",
+          "title": "I24NEWS Francais",
+          "description": "Francais",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/c294f039-d2a5-4be8-a1f4-2318d1eec6ef.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/c294f039-d2a5-4be8-a1f4-2318d1eec6ef.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/c294f039-d2a5-4be8-a1f4-2318d1eec6ef.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/c294f039-d2a5-4be8-a1f4-2318d1eec6ef.png",
+          "videoUrl": "https://i24newsfrench-cdn.encoders.immergo.tv/master.m3u8",
+          "date": null,
+          "guid": "2889f17c-d5c3-494d-af7b-e1235d06bd11",
+          "genre": null,
+          "type": "channel",
+          "entity": "channels"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a18043df7f5ecdfd1a5ec6e",
+      "title": "Programmes",
+      "count": 9,
+      "items": [
+        {
+          "id": "69dd53cf08729d93535c6f17",
+          "title": "DÉFENSE",
+          "description": "Défense est l’émission d’i24NEWS consacrée à l’actualité militaire, sécuritaire et stratégique en Israël, au Moyen-Orient et dans le monde. Chaque semaine, experts, analystes et correspondants décryptent les enjeux de défense, les innovations technologiques et les grandes manœuvres géopolitiques, offrant un regard clair et précis sur les questions de sécurité et de stratégie.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/141f64ca-ff9c-4265-80cd-b674e0c8ab2b.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/141f64ca-ff9c-4265-80cd-b674e0c8ab2b.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/141f64ca-ff9c-4265-80cd-b674e0c8ab2b.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/141f64ca-ff9c-4265-80cd-b674e0c8ab2b.png",
+          "videoUrl": null,
+          "date": 1776112531211,
+          "airDate": null,
+          "guid": "55fb3af7-6271-4d66-94de-98acc45f0ce2",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 101,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53df08729d93535c6f83",
+          "title": "Ca se débat ! ",
+          "description": "Ça se débat du lundi au jeudi à 21:00 (IL) sur i24NEWS ! Quatre débatteurs s’opposent pendant une heure sur les sujets les plus chauds de l’actualité.\\\n",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/c9be2681-dd86-4d49-894a-1c43efc2b75c.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/c9be2681-dd86-4d49-894a-1c43efc2b75c.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/c9be2681-dd86-4d49-894a-1c43efc2b75c.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/c9be2681-dd86-4d49-894a-1c43efc2b75c.png",
+          "videoUrl": null,
+          "date": 1776112547646,
+          "airDate": null,
+          "guid": "c180971e-2075-48e9-bfe3-37168547c20e",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 186,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53df08729d93535c6f82",
+          "title": "La Grande Édition",
+          "description": "La Grande Édition est un journal quotidien d’une heure, au plus près de l’actualité brûlante du Moyen-Orient. Informations, reportages de terrain et analyses se mêlent pour décrypter les enjeux stratégiques, politiques et humains de la région. Avec rigueur et vivacité, l’émission donne du sens au tumulte de l’actualité et éclaire les grands défis d’aujourd’hui et de demain.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/35201aec-02d8-4ce4-930e-8998e898e964.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/35201aec-02d8-4ce4-930e-8998e898e964.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/35201aec-02d8-4ce4-930e-8998e898e964.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/35201aec-02d8-4ce4-930e-8998e898e964.png",
+          "videoUrl": null,
+          "date": 1776112547492,
+          "airDate": null,
+          "guid": "b59142e6-3ffa-4ac6-9de4-13392d6921d2",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 232,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53df08729d93535c6f84",
+          "title": "Le Magazine de la rédaction",
+          "description": "i24NEWS Magazine est une émission « best of » qui réunit les meilleurs reportages des quatre chaînes d’i24NEWS — française, anglaise, arabe et israélienne. Chaque édition offre un regard unique et multilingue sur l’actualité mondiale, la culture et l’innovation, en présentant le meilleur de nos reportages dans une émission captivante.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/8c9b73ca-045a-45f2-bed9-41e951af34b0.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/8c9b73ca-045a-45f2-bed9-41e951af34b0.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/8c9b73ca-045a-45f2-bed9-41e951af34b0.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/8c9b73ca-045a-45f2-bed9-41e951af34b0.png",
+          "videoUrl": null,
+          "date": 1776112547796,
+          "airDate": null,
+          "guid": "ee837c09-8963-4342-b57c-d20af8c5e4f4",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 33,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53df08729d93535c6f81",
+          "title": "Le grand oral Avec Michael Darmon",
+          "description": "Le Grand Oral est l’émission d’i24NEWS qui donne la parole aux grands acteurs de l’actualité politique, économique et sociale. Chaque semaine, des personnalités – experts en géopolitique, auteurs, écrivains, responsables politiques – sont invitées à répondre sans détour aux questions de notre journaliste et à livrer leur vision des enjeux du moment. Un rendez-vous incontournable pour comprendre les coulisses du pouvoir et les débats qui façonnent notre société.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/080a4f98-77ea-440e-9dfb-c74fe66ca7d2.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/080a4f98-77ea-440e-9dfb-c74fe66ca7d2.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/080a4f98-77ea-440e-9dfb-c74fe66ca7d2.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/080a4f98-77ea-440e-9dfb-c74fe66ca7d2.png",
+          "videoUrl": null,
+          "date": 1776112547338,
+          "airDate": null,
+          "guid": "85d78af0-7770-4eba-98bf-dafd6f2c459f",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 51,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53df08729d93535c6f80",
+          "title": "Confidences Avec Nathalie Nagar",
+          "description": "Et si on osait tout dire ? Confidences , c’est un moment hors du temps. Des figures publiques et plus discrètes ouvrent leurs blessures, leurs rêves, leurs vérités. Une émission pour écouter… vraiment.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/0e8f0a1b-b8cc-41d7-9242-dd4097c267dd.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/0e8f0a1b-b8cc-41d7-9242-dd4097c267dd.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/0e8f0a1b-b8cc-41d7-9242-dd4097c267dd.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/0e8f0a1b-b8cc-41d7-9242-dd4097c267dd.png",
+          "videoUrl": null,
+          "date": 1776112547186,
+          "airDate": null,
+          "guid": "37f37aa5-961d-4901-85fd-030a05e684ca",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 11,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53d308729d93535c6f32",
+          "title": "Innov'nation",
+          "description": "Innov’Nation fait son retour sur i24NEWS! Chaque semaine, partez à la rencontre de celles et ceux qui inventent le monde de demain, au cœur de la Start-Up Nation.Santé, culture, mobilité, agriculture… ici, l’innovation est un mode de vie. Des idées audacieuses, des technologies qui changent tout, et surtout des histoires humaines passionnantes — Innov’Nation, le rendez-vous de l’innovation made in Israël.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/ea4ea220-351f-4b77-83da-e6824e6844f0.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/ea4ea220-351f-4b77-83da-e6824e6844f0.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/ea4ea220-351f-4b77-83da-e6824e6844f0.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/ea4ea220-351f-4b77-83da-e6824e6844f0.png",
+          "videoUrl": null,
+          "date": 1776112535320,
+          "airDate": null,
+          "guid": "a041c39a-9c31-4910-b15c-45d80ff82555",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 50,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53df08729d93535c6f7f",
+          "title": "Regards Croisés",
+          "description": "Regards Croisés explore l’actualité en confrontant les points de vue pour en révéler les enjeux. Chaque semaine, analystes, experts et témoins décryptent les grands sujets géopolitiques et de société, en Israël, au Moyen-Orient et dans le monde. Un rendez-vous pour celles et ceux qui veulent comprendre, au-delà des apparences.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/84035e85-a986-4a75-a53a-6efb5998b353.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/84035e85-a986-4a75-a53a-6efb5998b353.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/84035e85-a986-4a75-a53a-6efb5998b353.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/84035e85-a986-4a75-a53a-6efb5998b353.png",
+          "videoUrl": null,
+          "date": 1776112547034,
+          "airDate": null,
+          "guid": "872ab05b-67a3-44d6-ba38-d8ea9a65d701",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 48,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "6a27b62ae6d6a82bed4ff792",
+          "title": "Les Décrypteurs",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/729cb6bd-dd8a-4e74-9a4c-2562d5f7511c.jpeg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/729cb6bd-dd8a-4e74-9a4c-2562d5f7511c.jpeg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/729cb6bd-dd8a-4e74-9a4c-2562d5f7511c.jpeg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/729cb6bd-dd8a-4e74-9a4c-2562d5f7511c.jpeg",
+          "videoUrl": null,
+          "date": null,
+          "airDate": null,
+          "guid": "0b2c30f0-8a76-44ff-915e-9e40719d159a",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 202,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a180389f7f5ecdfd1a5ec0d",
+      "title": "DÉFENSE",
+      "count": 39,
+      "items": [
+        {
+          "id": "6b2c395f28b6a4f250c40508",
+          "title": "Défense | Avec Matthias Inbar | 23/12/2026",
+          "description": "Le Proche-Orient vit ces derniers mois au rythme des menaces, des confrontations, des guerres des mots. \"Défense\" : analyses, experts sur le terrain, et reportages qui font et défont l'actualité militaire et stratégique de la région.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72352140689.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72352140689.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72352140689.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72352140689.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/94d3dc1e-0281-4cda-8298-b606f41f860d/hls/master.m3u8",
+          "date": 1798060383760,
+          "airDate": null,
+          "guid": "94d3dc1e-0281-4cda-8298-b606f41f860d",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "DÉFENSE",
+          "mainProgramId": "69dd53cf08729d93535c6f17",
+          "duration": "00:25:53"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb0a7a8e30f6eed6855916",
+      "title": "Ca Se Débat!",
+      "count": 150,
+      "items": [
+        {
+          "id": "6b2d7ba429b9dd2b5de234e9",
+          "title": "Ça se Débat | Avec Hanna Papiachvili | 24/12/2026",
+          "description": "Si on était tous d'accord, Ca Se Débat n'existerait pas ! C'est votre émission de débat sur les actualités du moment, présentée par Hanna Papiachvili du lundi au jeudi sur i24NEWS.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72386003280.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72386003280.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72386003280.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72386003280.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/c20e7aef-5922-48d6-9a24-f590b05196a4/hls/master.m3u8",
+          "date": 1798142884373,
+          "airDate": null,
+          "guid": "c20e7aef-5922-48d6-9a24-f590b05196a4",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Ca se débat ! ",
+          "mainProgramId": "69dd53df08729d93535c6f83",
+          "duration": "00:51:57"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb0cc08e30f6eed6855a3a",
+      "title": "La Grande Edition",
+      "count": 188,
+      "items": [
+        {
+          "id": "6b2d6c2ce042d22edebf9e22",
+          "title": "La Grande Édition | Avec David Neeman | 24/12/2026",
+          "description": "Au sommaire de ce jeudi 24 décembre 2026 : « On vous a menti », la contre-offensive de Benjamin Netanyahou. Juste avant la reprise des manifestations ce soir à travers le pays, l'ancien Premier ministre israélien qualifie le cabinet Eisenkot de gouvernement de la tromperie. Il appelle à descendre en masse dans les rues samedi soir. Un mot d'ordre répété : non à la violence, non aux slogans racistes ! Au programme également, le blocus naval américain pousse le régime iranien dans ses retranchements. Et enfin, de retour de son déplacement au Liban, Emmanuel Macron réaffirme son engagement auprès de Mahmoud Abbas.\n\nL'émission qui prend le temps de mieux comprendre et de passer au crible l'actualité du Moyen-Orient.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384432371.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384432371.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384432371.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384432371.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ad28a143-9246-4628-a07d-9722d6b07174/hls/master.m3u8",
+          "date": 1798138924520,
+          "airDate": null,
+          "guid": "ad28a143-9246-4628-a07d-9722d6b07174",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "La Grande Édition",
+          "mainProgramId": "69dd53df08729d93535c6f82",
+          "duration": "00:55:52"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb0d218e30f6eed6855a41",
+      "title": "Le Magazinede Rédaction",
+      "count": 25,
+      "items": [
+        {
+          "id": "6aac554be720855e1800a186",
+          "title": "Le Magazine de la Rédaction | Avec Shani Guidalia | 17/09/2026",
+          "description": "Le Magazine de la rédaction, c'est le meilleur d'i24NEWS sélectionné pour vous. Un regard original au croisement des langues et des cultures, le meilleur des quatre chaînes réunies dans une seule et unique émission, tous les jeudis sur i24NEWS.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_68976631701.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_68976631701.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_68976631701.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_68976631701.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/3a17823b-9cbe-4021-b5a3-74169cf882ff/hls/master.m3u8",
+          "date": 1789678923035,
+          "airDate": null,
+          "guid": "3a17823b-9cbe-4021-b5a3-74169cf882ff",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Le Magazine de la rédaction",
+          "mainProgramId": "69dd53df08729d93535c6f84",
+          "duration": "00:51:57"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a043f68d71c72a015bfeaf7",
+      "title": "Le Grand Oral",
+      "count": 41,
+      "items": [
+        {
+          "id": "6b2061bc8993f6ac44fdab23",
+          "title": "Le Grand Oral | Avec Michaël Darmon | 14/12/2026",
+          "description": "Aymar du Chatenet, auteur et éditeur, et Jean-Christophe Cambadélis, ancien 1er secrétaire du PS et essayiste, étaient les invités du Grand Oral, présenté par Michaël Darmon tous les lundis sur i24NEWS.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72038971707.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72038971707.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72038971707.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72038971707.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/0286a873-1527-44b9-8d5a-e5f2831a1059/hls/master.m3u8",
+          "date": 1797284284067,
+          "airDate": null,
+          "guid": "0286a873-1527-44b9-8d5a-e5f2831a1059",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Le grand oral Avec Michael Darmon",
+          "mainProgramId": "69dd53df08729d93535c6f81",
+          "duration": "00:51:47"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a1803ce6dfc414912f85635",
+      "title": "Confidences",
+      "count": 7,
+      "items": [
+        {
+          "id": "69fc23aa06123d0c015d97ea",
+          "title": "Confidences | Avec Nathalie Nagar | 15/02/2026",
+          "description": "Et si on osait tout dire ? Confidences est un moment hors du temps où des figures inspirantes, publiques ou plus discrètes nous racontent leur rêves, leur blessures. Une émission avec Nathalie Nagar, tous les dimanches soirs sur i24NEWS",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/transcoded/9110d354-7c70-4ac0-a2f5-ebb5997035e5/poster.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/transcoded/9110d354-7c70-4ac0-a2f5-ebb5997035e5/poster.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/transcoded/9110d354-7c70-4ac0-a2f5-ebb5997035e5/poster.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/transcoded/9110d354-7c70-4ac0-a2f5-ebb5997035e5/poster.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/9110d354-7c70-4ac0-a2f5-ebb5997035e5/hls/master.m3u8",
+          "date": 1771190315807,
+          "airDate": null,
+          "guid": "9110d354-7c70-4ac0-a2f5-ebb5997035e5",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Confidences Avec Nathalie Nagar",
+          "mainProgramId": "69dd53df08729d93535c6f80",
+          "duration": "00:25:59"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a044020d5247adebb0f1b8e",
+      "title": "Innov'nation",
+      "count": 41,
+      "items": [
+        {
+          "id": "6b2ae587facee37defe5de40",
+          "title": "Innov'Nation | Avec Chrystopher Barolin | 22/12/2026",
+          "description": "Innov'Nation vous amène chaque semaine à la découverte de celles et ceux qui font demain, ici, au cœur de la start-up nation, des idées qui osent et qui fonctionnent, de la coulisse de l'innovation Made in Israël. Que ce soit dans le secteur de la santé, de la mobilité, de la culture, de l'agriculture, ici, l'innovation n'est pas un mot clé, c'est un mode de vie. Un magazine présenté par Chrystopher Barolin tous les mardis.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72316407162.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72316407162.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72316407162.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72316407162.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/42783fb3-de7b-466c-b7d2-ca7e528a903e/hls/master.m3u8",
+          "date": 1797973383523,
+          "airDate": null,
+          "guid": "42783fb3-de7b-466c-b7d2-ca7e528a903e",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Innov'nation",
+          "mainProgramId": "69dd53d308729d93535c6f32",
+          "duration": "00:25:36"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a04405ed71c72a015bfec1d",
+      "title": "Regards Croisés",
+      "count": 39,
+      "items": [
+        {
+          "id": "6b2838eb36c13557f666f6f2",
+          "title": "Regards Croisés | Avec Miri Maman | 20/12/2026",
+          "description": "Regards Croisés est le rendez-vous hebdomadaire incontournable où les grands dossiers du moment, les tenants et aboutissants de ce qui se passe en Israël et au Proche-Orient, l'actualité internationale de la semaine écoulée sont analysés.\nUn magazine présenté par Miri Maman, tous les dimanches soir sur i24NEWS.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72245086956.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72245086956.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72245086956.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72245086956.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/5b52ea80-8ea0-4d10-8a08-fa91381afcd6/hls/master.m3u8",
+          "date": 1797798123772,
+          "airDate": null,
+          "guid": "5b52ea80-8ea0-4d10-8a08-fa91381afcd6",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Regards Croisés",
+          "mainProgramId": "69dd53df08729d93535c6f7f",
+          "duration": "00:51:52"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a2fbe98c653a7d9ffcd6c60",
+      "title": "Les Décrypteurs",
+      "count": 202,
+      "items": [
+        {
+          "id": "6b2d4fb1935d24ea6f594374",
+          "title": "Les Décrypteurs | Avec Miri Maman | 24/12/2026",
+          "description": "\"Les Décrypteurs\", nous analyserons, commenterons et décrypterons ensemble pendant une heure l'actualité. Nous aurons aussi l'occasion de partager nos pensées, nos émotions, nos avis, du dimanche au jeudi.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72381049736.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72381049736.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72381049736.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72381049736.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/5d4199dd-6332-4141-8e7e-450d0693e30f/hls/master.m3u8",
+          "date": 1798131633647,
+          "airDate": null,
+          "guid": "5d4199dd-6332-4141-8e7e-450d0693e30f",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Les Décrypteurs",
+          "mainProgramId": "6a27b62ae6d6a82bed4ff792",
+          "duration": "00:55:54"
+        }
+      ]
+    }
+  ]
+}
