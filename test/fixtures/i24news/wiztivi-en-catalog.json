@@ -1,0 +1,22 @@
+{
+  "categories": [
+    {
+      "id": "show-en-1",
+      "name": "The Rundown",
+      "description": "Daily news rundown",
+      "contentsLocation": "https://api.i24news.wiztivi.io/contents?type=DYNAMIC&value=The%20Rundown&provider=brightcove&key=search_en&value2=-published_at",
+      "images": [
+        {
+          "url": "https://cdn.example.test/rundown.jpg"
+        }
+      ]
+    },
+    {
+      "id": "show-en-empty",
+      "name": "Empty Show",
+      "description": "",
+      "contentsLocation": "",
+      "images": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "vid-100",
+    "name": "Episode 100",
+    "description": "News episode",
+    "duration": 1200,
+    "published_at": "2026-12-24T18:00:00Z",
+    "images": [
+      {
+        "url": "https://cdn.example.test/ep100.jpg"
+      }
+    ]
+  },
+  {
+    "id": "vid-101",
+    "name": "Episode 101",
+    "description": "No stream later",
+    "images": [
+      {
+        "url": "https://cdn.example.test/ep101.jpg"
+      }
+    ]
+  },
+  {
+    "id": "",
+    "name": "Missing id"
+  }
+]

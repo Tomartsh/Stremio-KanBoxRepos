@@ -19,6 +19,7 @@
  *   - reshet
  *   - sport5
  *   - ch14
+ *   - i24news
  */
 
 const path = require('path');
@@ -147,6 +148,7 @@ async function main() {
         console.log('  - reshet');
         console.log('  - sport5');
         console.log('  - ch14');
+        console.log('  - i24news');
         process.exit(1);
     }
 

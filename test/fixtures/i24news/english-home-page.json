@@ -1,0 +1,352 @@
+{
+  "_id": "69f250bfaa852e43acd716b9",
+  "name": "Home",
+  "regionCode": "all",
+  "customerCode": "i24israel",
+  "sections": [
+    {
+      "sectionId": "69fa360c8e30f6eed68503fb",
+      "title": "Live",
+      "count": 1,
+      "items": [
+        {
+          "id": "687cb5e702849489dbfed06f",
+          "title": "I24NEWS English",
+          "description": "English channel",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/cfa5d3e0-08e3-4d34-826d-3b058755a5d8.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/cfa5d3e0-08e3-4d34-826d-3b058755a5d8.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/cfa5d3e0-08e3-4d34-826d-3b058755a5d8.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/cfa5d3e0-08e3-4d34-826d-3b058755a5d8.png",
+          "videoUrl": "https://i24newsenglish-cdn.encoders.immergo.tv/master.m3u8",
+          "date": null,
+          "guid": "e50d5314-5275-4e17-aa88-db9a5c23615e",
+          "genre": null,
+          "type": "channel",
+          "entity": "channels"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a15800ed7dd65c210d2d0c1",
+      "title": "Shows",
+      "count": 7,
+      "items": [
+        {
+          "id": "69dd53ce08729d93535c6f12",
+          "title": "THE RUNDOWN",
+          "description": "The Rundown brings you the need-to know news from Israel, the region and around the world, with major headlines and deep analysis\\\n",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/b43eb13b-0549-408b-b6c9-91e9b22c5317.jpeg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/b43eb13b-0549-408b-b6c9-91e9b22c5317.jpeg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/b43eb13b-0549-408b-b6c9-91e9b22c5317.jpeg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/b43eb13b-0549-408b-b6c9-91e9b22c5317.jpeg",
+          "videoUrl": null,
+          "date": 1776112530439,
+          "airDate": null,
+          "guid": "e786e90f-3757-4bb8-8e95-e29633568b3f",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 711,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53d108729d93535c6f24",
+          "title": "Global Eye",
+          "description": "Global Eye is a weekly one-hour show exploring international developments from a range of different perspectives. Every week, Ellie Hochenberg will meet with experts, analysts and influencers from around the world, to discuss geopolitics, conflicts, diplomacy, cultural and social phenomena, revealing the complexities and the stories behind them.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/93a41b9a-ad00-422f-8036-ea473f04869a.jpeg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/93a41b9a-ad00-422f-8036-ea473f04869a.jpeg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/93a41b9a-ad00-422f-8036-ea473f04869a.jpeg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/93a41b9a-ad00-422f-8036-ea473f04869a.jpeg",
+          "videoUrl": null,
+          "date": 1776112533191,
+          "airDate": null,
+          "guid": "c77eb626-102a-404a-b712-c78820a8efa4",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 88,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53d308729d93535c6f34",
+          "title": "Middle East Now",
+          "description": "The top news coming out of the Middle East, the burning issues and the strategic, groundbreaking regional cooperation\\\n",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/d082673b-a1ca-4255-bfbd-7497803a71f0.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/d082673b-a1ca-4255-bfbd-7497803a71f0.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/d082673b-a1ca-4255-bfbd-7497803a71f0.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/d082673b-a1ca-4255-bfbd-7497803a71f0.png",
+          "videoUrl": null,
+          "date": 1776112535627,
+          "airDate": null,
+          "guid": "1a8d6866-10f8-497c-90c9-f6c0aeb8c717",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 719,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53d708729d93535c6f4b",
+          "title": "Jewish World Weekly",
+          "description": "Jewish World Weekly is i24NEWS’ flagship program covering the latest news, trends, and stories from Jewish communities around the globe. Each edition offers in-depth reports, insightful interviews, and expert analysis, providing a unique window into Jewish life, culture, and current affairs worldwide.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/69989bac-ee32-4db8-be5f-1faa4a45617e.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/69989bac-ee32-4db8-be5f-1faa4a45617e.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/69989bac-ee32-4db8-be5f-1faa4a45617e.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/69989bac-ee32-4db8-be5f-1faa4a45617e.png",
+          "videoUrl": null,
+          "date": 1776112539126,
+          "airDate": null,
+          "guid": "7f41df11-d65a-4fea-b67a-dd57cdfff578",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 114,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53df08729d93535c6f85",
+          "title": "Innov'nation en",
+          "description": "INNOV'NATION is a weekly program that brings you the most inspiring stories from the fields of innovation and creation in Israel and in the region. The show hosted by Lynn Plagmeijer spotlights unique technological developments and startups, speaking to those behind ideas that influence and change the world.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/beb77e25-9517-4fef-8137-969398c16ef5.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/beb77e25-9517-4fef-8137-969398c16ef5.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/beb77e25-9517-4fef-8137-969398c16ef5.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/beb77e25-9517-4fef-8137-969398c16ef5.png",
+          "videoUrl": null,
+          "date": 1776112547950,
+          "airDate": null,
+          "guid": "c165aecb-9db1-4e61-985c-2d4f7a21ce5d",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 91,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53e008729d93535c6f86",
+          "title": "On The Record",
+          "description": "On The Record is a weekly program, hosted by Ariel Oseran, the Senior Middle East correspondent of the channel, with each episode including a half-hour in-depth interview with key figures and leading experts on various topics related to current events in the region. The program provides a broad look at Israel and its surroundings in a rapidly changing Middle East.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/55b24a0d-cfbf-4f68-b257-3f49c0668601.png",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/55b24a0d-cfbf-4f68-b257-3f49c0668601.png",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/55b24a0d-cfbf-4f68-b257-3f49c0668601.png",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/55b24a0d-cfbf-4f68-b257-3f49c0668601.png",
+          "videoUrl": null,
+          "date": 1776112548103,
+          "airDate": null,
+          "guid": "4680bd62-ceaf-4db4-928e-2bb487ecf3d7",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 90,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        },
+        {
+          "id": "69dd53e008729d93535c6f87",
+          "title": "i24NEWS Magazine",
+          "description": "i24NEWS Magazine is a “best-of” program bringing you the highlights and the finest original reports from i24NEWS’ four channels — French, English, Arabic, and Hebrew. Each edition offers a unique, multilingual perspective on global events, culture, and innovation, showcasing the very best of our reporting in one engaging show.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/uploaded/7419228c-6709-429c-a686-531866ca46e5.jpeg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/7419228c-6709-429c-a686-531866ca46e5.jpeg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/uploaded/7419228c-6709-429c-a686-531866ca46e5.jpeg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/uploaded/7419228c-6709-429c-a686-531866ca46e5.jpeg",
+          "videoUrl": null,
+          "date": 1776112548255,
+          "airDate": null,
+          "guid": "2b70a100-7772-48c6-ba1b-d9d576dc1b52",
+          "genre": null,
+          "type": "shows",
+          "entity": "series",
+          "amountOfEpisodes": 49,
+          "seriesType": "program",
+          "duration": "00:00:00"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb07922af0171ced6f156e",
+      "title": "Middle East Now",
+      "count": 511,
+      "items": [
+        {
+          "id": "6b2d5fc03ff7b81cc22c90b1",
+          "title": "MIDDLE EAST NOW | Thursday, December 24th 2026",
+          "description": "On this edition:\n\n- Netanyau calls for mass protest: Opposition leader urges supporters to demostrate peacefully\n- Eisenkot: victory still ahead - PM calls for clear strategy during first visit to Mossad HQ\n- Iran exploiting Israeli protests: Shin Bet warns of Tehran's efforts to incite violence\n- Israel's Druze sound the alarm: Community urges Eisenkot to maintain protection of Syrian Druze\n- Turkey moves closer to F-35 deal: Ankara begins disposing of Russians S-400 systems",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72382982727.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72382982727.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72382982727.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72382982727.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/a23a342b-e390-4a16-9dca-8d7e83fe9d70/hls/master.m3u8",
+          "date": 1798135744106,
+          "airDate": null,
+          "guid": "a23a342b-e390-4a16-9dca-8d7e83fe9d70",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Middle East Now",
+          "mainProgramId": "69dd53d308729d93535c6f34",
+          "duration": "00:55:58"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fa35c88e30f6eed6850361",
+      "title": "The Rundown",
+      "count": 448,
+      "items": [
+        {
+          "id": "6b2d6e8323963c3c03a18e33",
+          "title": "THE RUNDOWN | Thursday, December 24th 2026",
+          "description": "On this edition:\n\nPart 1\n\n- Netanyahu calls for mass protest: Netanyahu calls on supporters to protest Eisenkot government peacefully\n- Eisenkot to debrief Netanyahu: Israeli PM to meet with Netanyahu on Trump visit, plans for military aid\n- Anti-government protests: Right-wing protest outside Arab lawmaker Ahmad Tibi's home\n- United Nations picks interim chief: UN appoints caretaker secretary-general amid Security Council deadlock\n\nPart 2\n\n- High Court settler violence hearing: IDF commander tells High Court he is ashamed by failure to curb settler violence\n- Israel-Italy defense cooperation: Liberman holds talks with Italian defense minister on Iran, Gaza, & Lebanon\n- Cryptocurrency terror financing: Israel targets $6M in digital assets linked to IRGC, Hamas & Hezbollah\n- Merry Christmas! Israeli President Herzog sends Christmas message from the Holy Land",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384654966.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384654966.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384654966.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72384654966.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ad34797d-2d41-42ad-b711-a555aa303769/hls/master.m3u8",
+          "date": 1798139523795,
+          "airDate": null,
+          "guid": "ad34797d-2d41-42ad-b711-a555aa303769",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "THE RUNDOWN",
+          "mainProgramId": "69dd53ce08729d93535c6f12",
+          "duration": "00:51:53"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb07d68e30f6eed68558de",
+      "title": "Jewish World Weekly",
+      "count": 78,
+      "items": [
+        {
+          "id": "6b2d2528935d24ea6f58ee9d",
+          "title": "A kosher Christmas: Kosher New Jersey factory makes Christmas treats",
+          "description": "Articles: https://www.i24news.tv/en\nFacebook: https://www.facebook.com/i24newsEN/\nTwitter: https://twitter.com/i24NEWS_EN\nInstagram: https://www.instagram.com/i24news/\n#i24NEWS #JewishWorldweekly\ni24NEWS breaks down the need-to-know news from around the world in a fast-paced and engaging format.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72375158924.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72375158924.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72375158924.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72375158924.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/82cda5f7-7264-4b0e-8ec4-5e7df7e3796e/hls/master.m3u8",
+          "date": 1798120744329,
+          "airDate": null,
+          "guid": "82cda5f7-7264-4b0e-8ec4-5e7df7e3796e",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Jewish World Weekly",
+          "mainProgramId": "69dd53d708729d93535c6f4b",
+          "duration": "00:03:01"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb08018e30f6eed68558e1",
+      "title": "Global Eye",
+      "count": 79,
+      "items": [
+        {
+          "id": "6b2914c6b42903bbbe9e16ac",
+          "title": "Debate: When do protests cross the line from free speech to violent disruption?",
+          "description": "From the United States to Europe and Israel, disruptive demonstrations are putting the relationship between protesters and police to the test. I our debate, we look for the line between protecting the democratic right to protest and maintaining public order.\n\n\nArticles: https://www.i24news.tv/en\nFacebook: https://www.facebook.com/i24newsEN/\nTwitter: https://twitter.com/i24NEWS_EN\nInstagram: https://www.instagram.com/i24news/\n#i24NEWS #Globaleye\ni24NEWS breaks down the need-to-know news from around the world in a fast-paced and engaging format.",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72267731612.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72267731612.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72267731612.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72267731612.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/3afecc78-8e2c-4f06-98ff-fd16153d5470/hls/master.m3u8",
+          "date": 1797854406134,
+          "airDate": null,
+          "guid": "3afecc78-8e2c-4f06-98ff-fd16153d5470",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Global Eye",
+          "mainProgramId": "69dd53d108729d93535c6f24",
+          "duration": "00:21:22"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb08538e30f6eed68558ea",
+      "title": "Innov'nation",
+      "count": 82,
+      "items": [
+        {
+          "id": "6b2cc2f61d4d5b4e22b401df",
+          "title": "Israel and Germany sign 10-year space pact and new $5b missile deal",
+          "description": "‘There are many examples of successful collaborations between Germany and Israel regarding space, and I’m sure there will be much more to come’\n\n\nEconomic Attaché to Germany Asaf Argov joins i24NEWS Host Lynn Plagmeijer on #InnovNation\n\n\n👇 Watch full episode:\nhttps://www.youtube.com/watch?v=TPZpcoA1p60",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72333155654.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72333155654.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72333155654.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72333155654.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/888c3462-7d8c-4e99-aa17-6011fd622d7b/hls/master.m3u8",
+          "date": 1798095606161,
+          "airDate": null,
+          "guid": "888c3462-7d8c-4e99-aa17-6011fd622d7b",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "Innov'nation en",
+          "mainProgramId": "69dd53df08729d93535c6f85",
+          "duration": "00:02:20"
+        }
+      ]
+    },
+    {
+      "sectionId": "69fb08848e30f6eed68558f0",
+      "title": "On the Record",
+      "count": 80,
+      "items": [
+        {
+          "id": "6b2a5a6d928fa479d0f3afd3",
+          "title": "Eisenkot heads to Mar-a-Lago: What would a successful first meeting with Trump look like?",
+          "description": "‘It’s not like Trump has had a recent string of victories. It’s in his interest to show we have a new Israeli prime minister and they have a good relationship’\n\n\nFmr. US Middle East envoy Dennis Ross joins Ariel Oseran on #OntheRecord\n\n\n👇Watch full episode:\nhttps://www.youtube.com/watch?v=7v5j5i18OzQ",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72301370398.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72301370398.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72301370398.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72301370398.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/ee4855b7-a0e0-4483-9d1d-a69c7ac24473/hls/master.m3u8",
+          "date": 1797937773413,
+          "airDate": null,
+          "guid": "ee4855b7-a0e0-4483-9d1d-a69c7ac24473",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "On The Record",
+          "mainProgramId": "69dd53e008729d93535c6f86",
+          "duration": "00:02:44"
+        }
+      ]
+    },
+    {
+      "sectionId": "6a16aff4a9d2d1a775c12b07",
+      "title": "i24NEWS Magazine",
+      "count": 41,
+      "items": [
+        {
+          "id": "6b2d798723963c3c03a1a61f",
+          "title": "i24NEWS MAGAZINE | Thursday, December 24th 2026",
+          "description": "On this edition:\n\nHaftar's son named East Libya army chief: Tripoli rejects appointment of Saddam Haftar",
+          "image": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72385841335.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72385841335.jpg",
+          "poster": "https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72385841335.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://i24israel.vod.immergo.tv/i24israel/api-uploaded/WILDMOKA_72385841335.jpg",
+          "videoUrl": "https://i24israel.vod.immergo.tv/i24israel/transcoded/77e70184-7295-4985-9533-9210c7aaca70/hls/master.m3u8",
+          "date": 1798142343881,
+          "airDate": null,
+          "guid": "77e70184-7295-4985-9533-9210c7aaca70",
+          "genre": null,
+          "type": "clips",
+          "entity": "vods",
+          "mainProgram": "i24NEWS Magazine",
+          "mainProgramId": "69dd53e008729d93535c6f87",
+          "duration": "00:24:32"
+        }
+      ]
+    }
+  ]
+}

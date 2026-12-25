@@ -184,6 +184,14 @@ module.exports = {
             delayBetweenBatches: 80,
             requestsPerSecond: 4,
             circuitBreakerThreshold: 8
+        },
+
+        'I24NewsScraper': {
+            parallelFetching: true,
+            batchSize: 4,
+            delayBetweenBatches: 80,
+            requestsPerSecond: 4,
+            circuitBreakerThreshold: 8
         }
 
         // Other scrapers will use defaults (sequential) unless specified here
@@ -374,6 +382,25 @@ module.exports = {
         SERIES_CONCURRENCY: 4,
         REQUEST_DELAY_MS: 80,
         CMS_PAGE_SIZE: 100,
+        TIMEOUT_MS: 30000,
+        RETRIES: 3,
+        RETRY_DELAY_MS: 400
+    },
+
+    // i24NEWS VOD. Univtec tenant i24israel serves Hebrew, English (region
+    // "all"), French, and Arabic. Wiztivi is the older fallback catalog.
+    I24NEWS: {
+        API_BASE: "https://insight-api-shared.univtec.com",
+        TENANT_ID: "i24israel",
+        ORIGIN: "https://video.i24news.tv",
+        REFERER: "https://video.i24news.tv/",
+        USER_AGENT: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        WIZTIVI_BASE: "https://api.i24news.wiztivi.io",
+        SERIES_CONCURRENCY: 4,
+        REQUEST_DELAY_MS: 80,
+        SECTION_PAGE_SIZE: 100,
+        CMS_PAGE_SIZE: 100,
+        WIZTIVI_PAGE_SIZE: 50,
         TIMEOUT_MS: 30000,
         RETRIES: 3,
         RETRY_DELAY_MS: 400

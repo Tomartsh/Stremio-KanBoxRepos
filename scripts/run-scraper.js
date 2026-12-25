@@ -35,6 +35,8 @@ const scrapers = {
     sport5: () => new (require("../classes/Sport5Scraper.js"))(),
     ch14: () => new (require("../classes/Ch14Scraper.js"))(),
     channel14: () => new (require("../classes/Ch14Scraper.js"))(),
+    i24news: () => new (require("../classes/I24NewsScraper.js"))(),
+    i24: () => new (require("../classes/I24NewsScraper.js"))(),
     livetv: () => new (require("../classes/LiveTV.js"))()
 };
 
