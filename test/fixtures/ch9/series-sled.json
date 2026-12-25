@@ -1,0 +1,79 @@
+{
+  "id": "6a763cf82760d1118e6172a7",
+  "title": "След",
+  "description": "Криминальный процедурал о команде Федеральной экспертной службы.",
+  "longDescription": "<p>Сотрудники вымышленной ФЭС объединяют криминалистику, оперативную работу и современные технологии, чтобы находить улики, проверять версии и раскрывать преступления.</p>",
+  "poster": "https://channel9.vod.immergo.tv/channel9/uploaded/9873e7b2-295b-4e82-8491-8dd0ab5d4a6b.jpeg",
+  "image": "https://channel9.vod.immergo.tv/channel9/uploaded/d10ceed7-d5a2-4e6e-8178-224bfae7103a.jpeg",
+  "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/uploaded/9873e7b2-295b-4e82-8491-8dd0ab5d4a6b.jpeg",
+  "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/uploaded/d10ceed7-d5a2-4e6e-8178-224bfae7103a.jpeg",
+  "entity": "series",
+  "type": "show",
+  "seriesType": "series",
+  "guid": "47add2dc-ab1d-459a-adac-bc53d1b38e22",
+  "genre": "Детективы и мистика",
+  "amountOfEpisodes": 28,
+  "amountOfSeasons": 1,
+  "seasons": [
+    {
+      "id": "6a78dce9dbe689ac18e36f4d",
+      "title": "Все серии",
+      "season": [],
+      "totalEpisodes": 5,
+      "entity": "seasons",
+      "episodes": [
+        {
+          "id": "6a77ed222760d1118e620654",
+          "title": "След — серия 2637 — Дурак 4",
+          "description": "Дурак 4",
+          "poster": "https://channel9.vod.immergo.tv/channel9/uploaded/1b0afb57-ad3a-4040-8027-439e56d4cf33.jpeg",
+          "image": "https://channel9.vod.immergo.tv/channel9/uploaded/1b0afb57-ad3a-4040-8027-439e56d4cf33.jpeg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/uploaded/1b0afb57-ad3a-4040-8027-439e56d4cf33.jpeg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/uploaded/1b0afb57-ad3a-4040-8027-439e56d4cf33.jpeg",
+          "entity": null,
+          "type": "episode",
+          "guid": "d4ebc11c-dcf4-4750-874d-2aef3f6551c8",
+          "genre": null,
+          "videoUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/d4ebc11c-dcf4-4750-874d-2aef3f6551c8/hls/master.m3u8",
+          "date": 1786244386380,
+          "airDate": null,
+          "keywords": null
+        },
+        {
+          "id": "6a7bef0f60089ecb3eae4092",
+          "title": "След — серия 2656 — Лесной олень",
+          "description": "Лесной олень",
+          "poster": "https://channel9.vod.immergo.tv/channel9/transcoded/f5ea9931-805c-417d-8ffa-f4436e7f8004/poster.jpg",
+          "image": "https://channel9.vod.immergo.tv/channel9/transcoded/f5ea9931-805c-417d-8ffa-f4436e7f8004/poster.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/transcoded/f5ea9931-805c-417d-8ffa-f4436e7f8004/poster.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/transcoded/f5ea9931-805c-417d-8ffa-f4436e7f8004/poster.jpg",
+          "entity": null,
+          "type": "episode",
+          "guid": "f5ea9931-805c-417d-8ffa-f4436e7f8004",
+          "genre": null,
+          "videoUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/f5ea9931-805c-417d-8ffa-f4436e7f8004/hls/master.m3u8",
+          "date": 1786507023194,
+          "airDate": null,
+          "keywords": null
+        },
+        {
+          "id": "6a7beb5e60089ecb3eae3f3a",
+          "title": "След — серия 2658 — Не я один",
+          "description": "Не я один",
+          "poster": "https://channel9.vod.immergo.tv/channel9/transcoded/8d910d8c-e8d8-45bf-84f7-e5dec15bed1e/poster.jpg",
+          "image": "https://channel9.vod.immergo.tv/channel9/transcoded/8d910d8c-e8d8-45bf-84f7-e5dec15bed1e/poster.jpg",
+          "optimizedPoster": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/transcoded/8d910d8c-e8d8-45bf-84f7-e5dec15bed1e/poster.jpg",
+          "optimizedImage": "https://insight-images-do.immergo.tv/resize?url=https://channel9.vod.immergo.tv/channel9/transcoded/8d910d8c-e8d8-45bf-84f7-e5dec15bed1e/poster.jpg",
+          "entity": null,
+          "type": "episode",
+          "guid": "8d910d8c-e8d8-45bf-84f7-e5dec15bed1e",
+          "genre": null,
+          "videoUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/8d910d8c-e8d8-45bf-84f7-e5dec15bed1e/hls/master.m3u8",
+          "date": 1786506078326,
+          "airDate": null,
+          "keywords": null
+        }
+      ]
+    }
+  ]
+}

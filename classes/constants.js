@@ -192,6 +192,14 @@ module.exports = {
             delayBetweenBatches: 80,
             requestsPerSecond: 4,
             circuitBreakerThreshold: 8
+        },
+
+        'Ch9Scraper': {
+            parallelFetching: true,
+            batchSize: 2,
+            delayBetweenBatches: 280,
+            requestsPerSecond: 2,
+            circuitBreakerThreshold: 8
         }
 
         // Other scrapers will use defaults (sequential) unless specified here
@@ -404,6 +412,28 @@ module.exports = {
         TIMEOUT_MS: 30000,
         RETRIES: 3,
         RETRY_DELAY_MS: 400
+    },
+
+    // Channel 9 (9 канал) Univtec Insight API. x-tenant-id selects the tenant.
+    // CMS findOnlyPublish is shared across tenants, so series lists are filtered
+    // by ACCOUNT_ID. pages/* already scopes to channel9. Keep concurrency and
+    // request delay low so the Univtec host and the scraper box are not taxed.
+    CH9: {
+        API_BASE: "https://insight-api-shared.univtec.com",
+        TENANT_ID: "channel9",
+        ACCOUNT_ID: "686d1a07d9a706e5318b5d6b",
+        HOME_PAGE_ID: "686d1a07d9a706e5318b5e45",
+        PROGRAMS_SECTION_ID: "68850f7745dda4180ff2f84c",
+        ORIGIN: "https://stream.9tv.co.il",
+        REFERER: "https://stream.9tv.co.il/",
+        USER_AGENT: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        SERIES_CONCURRENCY: 2,
+        REQUEST_DELAY_MS: 280,
+        SECTION_PAGE_SIZE: 100,
+        CMS_PAGE_SIZE: 100,
+        TIMEOUT_MS: 30000,
+        RETRIES: 3,
+        RETRY_DELAY_MS: 500
     },
 
     //Knesset

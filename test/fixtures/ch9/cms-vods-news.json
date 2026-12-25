@@ -1,0 +1,200 @@
+[
+  {
+    "_id": "6a7241d1eafa2e8052757952",
+    "title": "ТРАМП УТВЕРЖДАЕТ, ЧТО ИРАН ГОТОВ НА ПЕРЕГОВОРЫ. ТЕГЕРАН ВСЕ ОТРИЦАЕТ. 4 августа. 16:00",
+    "description": "Смотрите подробности об этих и других новостях каждый день на 9 канале в прямом эфире.",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe",
+    "mainProgram": [
+      "68827256b3453106722732ad"
+    ],
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/b68a31ec-42a0-4706-9a90-79cd8bebe4f6.jpeg",
+        "format": "jpg"
+      },
+      {
+        "typeName": "uploadedMp4",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/fbf204f4-8c85-412a-a0fa-dfdfcf96a2b7.mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe/640x360_f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe/1280x720_f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe/1920x1080_f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "HLS Stream",
+        "assetTypes": [
+          "hls"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/f07fe8d5-f86e-4a3c-bb57-0c8657ed49fe/hls/master.m3u8",
+        "format": "m3u8"
+      },
+      {
+        "assetTypes": [
+          "clipInfo"
+        ],
+        "m3u8": "https://channel9.vod.immergo.tv/channel9/uploaded/fbf204f4-8c85-412a-a0fa-dfdfcf96a2b7.mp4"
+      }
+    ]
+  },
+  {
+    "_id": "6a7392f94a2ff1d9cb41c37b",
+    "title": "ТРАМП НАЦЕЛЕН «СНИЖАТЬ НАПРЯЖЕННОСТЬ» С ИРАНОМ. НА КАКИЕ УСТУПКИ ПОЙДУТ США? 5 августа. 16:00",
+    "description": "Смотрите подробности об этих и других новостях каждый день на 9 канале в прямом эфире.",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "31cf52da-e39c-4250-8636-30aedfebc3d8",
+    "mainProgram": [
+      "68827256b3453106722732ad"
+    ],
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/4f941038-3d70-4627-a316-156d4994729d.jpg",
+        "format": "jpg"
+      },
+      {
+        "typeName": "uploadedMp4",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/ef545e1f-dbf9-4423-a7e5-35aec223b411.mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/31cf52da-e39c-4250-8636-30aedfebc3d8/640x360_31cf52da-e39c-4250-8636-30aedfebc3d8.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/31cf52da-e39c-4250-8636-30aedfebc3d8/1280x720_31cf52da-e39c-4250-8636-30aedfebc3d8.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/31cf52da-e39c-4250-8636-30aedfebc3d8/1920x1080_31cf52da-e39c-4250-8636-30aedfebc3d8.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "HLS Stream",
+        "assetTypes": [
+          "hls"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/31cf52da-e39c-4250-8636-30aedfebc3d8/hls/master.m3u8",
+        "format": "m3u8"
+      },
+      {
+        "assetTypes": [
+          "clipInfo"
+        ],
+        "m3u8": "https://channel9.vod.immergo.tv/channel9/uploaded/ef545e1f-dbf9-4423-a7e5-35aec223b411.mp4"
+      }
+    ]
+  },
+  {
+    "_id": "6a748f8c6e5de181504d9068",
+    "title": "ТРАМП ОТМЕНИЛ «МОЩНЫЙ УДАР» ПО ИРАНУ. США СНОВА ДЕЛАЮТ СТАВКУ НА ДИПЛОМАТИЮ? 2 августа. 16:00",
+    "description": "Смотрите подробности об этих и других новостях каждый день на 9 канале в прямом эфире.",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676",
+    "mainProgram": [
+      "68827256b3453106722732ad"
+    ],
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/65b20dca-1074-444a-8cb7-b302e3f54f4a.jpg",
+        "format": "jpg"
+      },
+      {
+        "typeName": "uploadedMp4",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/ffc1e6f2-92b0-412f-b021-9dc7d05619b2.mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676/640x360_2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676/1280x720_2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "Mezzanine Video",
+        "assetTypes": [
+          "mp4"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676/1920x1080_2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676.mp4",
+        "format": "mp4"
+      },
+      {
+        "typeName": "HLS Stream",
+        "assetTypes": [
+          "hls"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/transcoded/2fe19a2c-8df9-4b8b-bbe8-6a9c0e1aa676/hls/master.m3u8",
+        "format": "m3u8"
+      },
+      {
+        "assetTypes": [
+          "clipInfo"
+        ],
+        "m3u8": "https://channel9.vod.immergo.tv/channel9/uploaded/ffc1e6f2-92b0-412f-b021-9dc7d05619b2.mp4"
+      }
+    ]
+  }
+]

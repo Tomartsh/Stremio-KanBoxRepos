@@ -1,0 +1,227 @@
+[
+  {
+    "_id": "68827256b3453106722732ad",
+    "title": "Главный выпуск новостей",
+    "description": "Все ключевые события в Израиле и в мире.",
+    "seriesType": "program",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "9ab466db-83b9-4635-b9cf-9b8ab994f571",
+    "airDate": null,
+    "keywords": [],
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/f15cf7c6-aa1f-4853-9153-cebeabb5e529.png",
+        "format": "png"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/ab82fb85-87f9-4007-96a5-d6e966cbcd1c.jpeg",
+        "format": "jpeg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/bf698380-2602-4fb4-8467-657e597eb613.jpg",
+        "format": "jpg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/5ba55d3d-bbb0-48cf-a8bb-83e11e1160dd.jpeg",
+        "format": "jpeg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/695658af-b1c3-4249-821d-51919a0546dc.jpeg",
+        "format": "jpeg"
+      }
+    ]
+  },
+  {
+    "_id": "6882adab303509760d7f91b6",
+    "title": "События дня.",
+    "seriesType": "series",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "90bbc02e-9d56-4365-97b4-ccf5d85fbe71",
+    "content": []
+  },
+  {
+    "_id": "6a763cf82760d1118e6172a7",
+    "title": "След",
+    "description": "Криминальный процедурал о команде Федеральной экспертной службы.",
+    "longDescription": "<p>Сотрудники вымышленной ФЭС объединяют криминалистику, оперативную работу и современные технологии, чтобы находить улики, проверять версии и раскрывать преступления.</p>",
+    "seriesType": "series",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "47add2dc-ab1d-459a-adac-bc53d1b38e22",
+    "genre": [
+      "6a7f5da914c9a0beb8f0f549"
+    ],
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/d10ceed7-d5a2-4e6e-8178-224bfae7103a.jpeg",
+        "format": "jpeg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/9873e7b2-295b-4e82-8491-8dd0ab5d4a6b.jpeg",
+        "format": "jpeg"
+      }
+    ]
+  },
+  {
+    "_id": "6a763d172760d1118e6172b9",
+    "title": "Обручальное кольцо",
+    "description": "Многосерийная мелодрама о любви, тайнах и судьбах трёх попутчиков.",
+    "longDescription": "<p>Настя едет в Москву разыскать отца и спасти мать; её попутчики Оля и Игорь тоже начинают новую жизнь. Их дороги вновь и вновь пересекаются вокруг семьи, любви и обручального кольца.</p>",
+    "seriesType": "series",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "7f5f572e-00c8-4d54-880c-3e6220d279b6",
+    "genre": [
+      "6a7f5d10d4222865ca2f4b8d"
+    ],
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/bea0dd78-fc3a-47a0-9df6-e38b6d54e04d.jpeg",
+        "format": "jpeg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "",
+        "format": "jpeg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/b812186b-ed37-4e6d-9809-db330462fab4.jpeg",
+        "format": "jpeg"
+      }
+    ]
+  },
+  {
+    "_id": "6a7fede7d4222865ca2f7925",
+    "title": "Яблоко раздора",
+    "description": "Авторская программа Елены Лагутиной — беседы с известными гостями.",
+    "longDescription": "<p>Авторская программа Елены Лагутиной: откровенные беседы с известными гостями о людях, событиях и спорных вопросах.</p>",
+    "seriesType": "program",
+    "accountId": "686d1a07d9a706e5318b5d6b",
+    "guid": "59367ecb-bacd-4894-864e-a7f0fc013571",
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/2f205ba6-e551-4980-b7f1-a42952eaaa89.jpg",
+        "format": "jpg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/fe6b1ee7-293d-43d5-beeb-faba33e19604.jpeg",
+        "format": "jpeg"
+      }
+    ]
+  },
+  {
+    "_id": "foreign-account-series",
+    "title": "Foreign",
+    "description": "Все ключевые события в Израиле и в мире.",
+    "seriesType": "program",
+    "accountId": "6397753fff871971ae6a3c03",
+    "guid": "9ab466db-83b9-4635-b9cf-9b8ab994f571",
+    "airDate": null,
+    "keywords": [],
+    "content": [
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/f15cf7c6-aa1f-4853-9153-cebeabb5e529.png",
+        "format": "png"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/ab82fb85-87f9-4007-96a5-d6e966cbcd1c.jpeg",
+        "format": "jpeg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster H",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/bf698380-2602-4fb4-8467-657e597eb613.jpg",
+        "format": "jpg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/5ba55d3d-bbb0-48cf-a8bb-83e11e1160dd.jpeg",
+        "format": "jpeg"
+      },
+      {
+        "type": "image",
+        "typeName": "Poster V",
+        "assetTypes": [
+          "Poster H"
+        ],
+        "downloadUrl": "https://channel9.vod.immergo.tv/channel9/uploaded/695658af-b1c3-4249-821d-51919a0546dc.jpeg",
+        "format": "jpeg"
+      }
+    ],
+    "id": "foreign-account-series"
+  }
+]
