@@ -9,6 +9,13 @@ const {
     TMDB
 } = require("./constants");
 const {fetchData, sleeperTimer, DeltaTracker, updateDatabaseFromJSON} = require("./utilities.js");
+const {
+    MAKO_BLOCK_RETRY_MS,
+    MAKO_REFERER,
+    makoJsonHeaders,
+    makoPageHeaders,
+    isMakoRadwareBlock
+} = require("./makoHeaders");
 const { v1: uuidv1 } = require('uuid');
 const log4js = require("log4js");
 
@@ -90,8 +97,44 @@ class MakoScraper {
         return true;
     }
 
+    /**
+     * JSON catalog / series / season / AjaxPage request with Chrome Client-Hints.
+     * A Radware interstitial is retried once after a short pause. Successful
+     * scrapes do not take that extra delay.
+     */
+    async fetchMakoJson(url) {
+        const headers = makoJsonHeaders(url);
+        let data = await fetchData(url, true, {}, headers);
+        if (this.isValidJsonResponse(data) && typeof data === "object") {
+            return data;
+        }
+
+        logger.warn(`fetchMakoJson => Possible Radware block for ${url}, retrying once after ${MAKO_BLOCK_RETRY_MS}ms`);
+        await sleeperTimer(MAKO_BLOCK_RETRY_MS);
+        data = await fetchData(url, true, {}, headers);
+        return data;
+    }
+
+    async fetchMakoHtml(url, referer) {
+        const headers = makoPageHeaders(referer ? { referer: referer } : {});
+        const response = await fetch(url, { headers });
+        const html = await response.text();
+        const blocked = isMakoRadwareBlock({ status: response.status, body: html, asJson: false });
+        if (response.ok && !blocked) {
+            return { ok: true, status: response.status, html };
+        }
+        if (!blocked && response.status !== 403 && response.status !== 429) {
+            return { ok: response.ok, status: response.status, html };
+        }
+
+        logger.warn(`fetchMakoHtml => Possible Radware block for ${url} (${response.status}), retrying once after ${MAKO_BLOCK_RETRY_MS}ms`);
+        await sleeperTimer(MAKO_BLOCK_RETRY_MS);
+        const retry = await fetch(url, { headers });
+        return { ok: retry.ok, status: retry.status, html: await retry.text() };
+    }
+
     async getSeries() {
-        const jsonPage = await fetchData(MAKO.URL_VOD, true);
+        const jsonPage = await this.fetchMakoJson(MAKO.URL_VOD);
         
         if (!this.isValidJsonResponse(jsonPage) || !jsonPage.items) {
             logger.error('getSeries => Invalid response from VOD page');
@@ -117,7 +160,7 @@ class MakoScraper {
 
         logger.debug(`processSeries => Processing: ${title} (${seriesUrl})`);
 
-        const seasons = await fetchData(seriesUrl + MAKO.URL_SUFFIX, true);
+        const seasons = await this.fetchMakoJson(seriesUrl + MAKO.URL_SUFFIX);
 
         // Validate response
         if (!this.isValidJsonResponse(seasons)) {
@@ -249,7 +292,7 @@ class MakoScraper {
 
         logger.debug(`processSeason => Mako Season ID: ${makoSeasonId}, number: ${seasonNumber}, URL: ${seasonUrl}`);
 
-        const seasonEpisodesPage = await fetchData(seasonUrl + MAKO.URL_SUFFIX, true);
+        const seasonEpisodesPage = await this.fetchMakoJson(seasonUrl + MAKO.URL_SUFFIX);
 
         if (!this.isValidJsonResponse(seasonEpisodesPage)) {
             logger.error(`processSeason => Invalid response for season ${makoSeasonId} at ${seasonUrl}`);
@@ -485,9 +528,9 @@ class MakoScraper {
         try {
             logger.debug(`🔍 ${episodeId}: Trying HTML page scraping...`);
 
-            const response = await fetch(episodePage);
+            const response = await this.fetchMakoHtml(episodePage, MAKO_REFERER);
             if (response.ok) {
-                const html = await response.text();
+                const html = response.html;
 
                 // Look for date patterns in Hebrew format (DD.MM.YYYY) or ISO format
                 const datePatterns = [
@@ -571,7 +614,7 @@ class MakoScraper {
             );
 
             // Fetch episode data (this has the media/CDN info)
-            const episodeAjax = await fetchData(MAKO.URL_EPISODE(vcmid, channelId), true);
+            const episodeAjax = await this.fetchMakoJson(MAKO.URL_EPISODE(vcmid, channelId));
 
             if (!this.isValidJsonResponse(episodeAjax)) {
                 logger.warn(`getEpisode => Invalid response for episode ${episodeId}`);
