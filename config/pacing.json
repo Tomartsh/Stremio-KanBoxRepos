@@ -86,6 +86,13 @@
       "requestDelayMinMs": 250,
       "requestDelayMaxMs": 300,
       "maxPerMinute": 80
+    },
+    "sport1": {
+      "governHttp": true,
+      "minIntervalMs": 300,
+      "requestDelayMinMs": 250,
+      "requestDelayMaxMs": 350,
+      "maxPerMinute": 80
     }
   }
 }

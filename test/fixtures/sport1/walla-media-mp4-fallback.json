@@ -1,0 +1,10 @@
+{
+  "result": "success",
+  "data": {
+    "id": "9990001",
+    "video": {
+      "url": "https://cdn.example.test/clip.mp4",
+      "stream_urls": []
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Stremio-KanBoxRepos
 
-Scraper project for Israeli TV content. Scrapes data from KAN, Mako, Reshet, Sport 5, Channel 14, i24NEWS, Channel 9, and other sources, then updates a shared Supabase database.
+Scraper project for Israeli TV content. Scrapes data from KAN, Mako, Reshet, Sport 5, Sport 1, Channel 14, i24NEWS, Channel 9, and other sources, then updates a shared Supabase database.
 
 ## Scraper Server
 
@@ -25,7 +25,7 @@ Trigger a scraper to run in the background.
 
 | Parameter | Required | Options |
 |-----------|----------|---------|
-| scraper | Yes | `kanDigital`, `kanArchive`, `kanKids`, `kanTeens`, `kanPodcasts`, `kanKidsPodcasts`, `kan88`, `mako`, `reshet`, `sport5`, `ch14`, `i24news`, `ch9`, `livetv` |
+| scraper | Yes | `kanDigital`, `kanArchive`, `kanKids`, `kanTeens`, `kanPodcasts`, `kanKidsPodcasts`, `kan88`, `mako`, `reshet`, `sport5`, `ch14`, `i24news`, `ch9`, `sport1`, `livetv` |
 | mode | No | `auto` (default), `full`, `incremental`, `skip` |
 
 **Examples:**
@@ -123,6 +123,7 @@ Check if the server is running.
 | ch14 | Channel 14 (עכשיו 14) | TV Series | Univtec JSON API (`x-tenant-id: channel14`); HLS/MP4 streams in `output/stremio-ch14.zip`. `channel14` is accepted as an alias. |
 | i24news | i24NEWS | News VOD | Univtec JSON API (`x-tenant-id: i24israel`) for Hebrew, English, French, and Arabic; Wiztivi fallback when a language catalog is empty. HLS/MP4 streams in `output/stremio-i24news.zip`. Series ids are `il_i24news_<lang>_<id>`. `i24` is accepted as an alias. |
 | ch9 | Channel 9 (9 канал) | TV Series | Univtec JSON API (`x-tenant-id: channel9`); HLS/MP4 streams in `output/stremio-ch9.zip`. Series ids are `il_ch9_<id>`. `channel9` is accepted as an alias. |
+| sport1 | Sport 1 | Sports VOD | WordPress JSON API (`/wp-json/sport1/v1/league/<id>/video/content`) plus Walla stream resolution. HLS/MP4 streams in `output/stremio-sport1.zip`. Series ids are `il_sport1_<id>`. Subtype `1`. |
 | livetv | Various | Live TV | |
 
 `kanKidsPodcasts` is the kids podcasts catalog (`output/stremio-kankidspodcasts.zip`, Supabase key `kankidspodcasts`, subtype `h`). `kanPodcasts` no longer publishes those shows.
