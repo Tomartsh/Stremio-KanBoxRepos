@@ -25,6 +25,10 @@ const {
     stableSlugToken,
     matchSeriesIdentity
 } = require("./seriesIdentity");
+const {
+    isMakoHost,
+    resolveMakoRequestHeaders
+} = require("./makoHeaders");
 
 const log4js = require("log4js");
 const {
@@ -620,10 +624,18 @@ async function fetchWithRetries(url, asJson = false, params = {}, headers, prefe
                 }
                 
                 if (errorMsg.includes('HTML page instead of JSON')) {
-                    logger.warn(`Got HTML instead of JSON - possible blocking. Switching method and adding delay...`);
-                    currentMethod = 'got-scraping';
-                    stickyMethods.delete(hostname);
-                    await new Promise(r => setTimeout(r, 5000));
+                    // Mako's Radware filter answers a blocked JSON call with an HTML
+                    // page. Stay on axios so the Chrome Client-Hints stay intact;
+                    // got-scraping would replace them with a generated header set.
+                    if (isMakoHost(url)) {
+                        logger.warn(`Mako returned HTML instead of JSON - possible Radware block. Retrying with the same Chrome headers...`);
+                        await new Promise(r => setTimeout(r, 2000));
+                    } else {
+                        logger.warn(`Got HTML instead of JSON - possible blocking. Switching method and adding delay...`);
+                        currentMethod = 'got-scraping';
+                        stickyMethods.delete(hostname);
+                        await new Promise(r => setTimeout(r, 5000));
+                    }
                 }
 
                 if (attempt === FETCH_METHOD_CONFIG.MAX_RETRIES) {
@@ -662,7 +674,8 @@ async function fetchDataResult(url, asJson = false, params = {}, headers = HEADE
         logger.trace(`fetchData => For URL: ${url}`);
         // Invalid URLs throw here, matching the previous fetchData wrapper.
         void getEnhancedHeaders(url, headers);
-        const doc = await fetchWithRetries(url, asJson, params, headers, preferredMethod);
+        const requestHeaders = resolveMakoRequestHeaders(url, asJson, headers) || headers;
+        const doc = await fetchWithRetries(url, asJson, params, requestHeaders, preferredMethod);
         return { doc: doc == null ? null : doc, timeout: false, error: null };
     } catch (error) {
         if (isKanBlockedError(error) || isKanBudgetError(error) || isKanBrowserError(error)) throw error;
