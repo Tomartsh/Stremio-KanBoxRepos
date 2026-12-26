@@ -91,6 +91,18 @@ function podcastVideosFromProgram(program, seriesId, previousVideos) {
     return preservePublishedVideoIds(videos, previousVideos, seriesId);
 }
 
+function playableEducationalStream(episode) {
+    if (!episode || !episode.stream || episode.stream.kind === "youtube") return null;
+    const url = typeof episode.stream.url === "string" ? episode.stream.url.trim() : "";
+    if (!url) return null;
+    return {
+        url,
+        type: "series",
+        name: episode.title,
+        description: episode.description || ""
+    };
+}
+
 function educationalEpisodesFromProgram(program) {
     const grouped = new Map();
     for (const episode of program.episodes || []) {
@@ -101,21 +113,58 @@ function educationalEpisodesFromProgram(program) {
     const numbered = [];
     for (const [season, list] of grouped) {
         list.forEach((episode, index) => {
-            numbered.push({
+            const row = {
                 url: episode.url,
                 title: episode.title,
                 image: episode.image,
                 description: episode.description,
                 season,
                 episodeNo: episode.episodeNo || (index + 1),
-                datePublished: episode.released || "",
-                stream: episode.stream && episode.stream.kind !== "youtube" && episode.stream.url
-                    ? { url: episode.stream.url, type: "series", name: episode.title, description: episode.description || "" }
-                    : undefined
-            });
+                datePublished: episode.released || ""
+            };
+            const stream = playableEducationalStream(episode);
+            if (stream) row.stream = stream;
+            numbered.push(row);
         });
     }
     return numbered;
+}
+
+function isBlankText(value) {
+    return value == null || String(value).trim() === "";
+}
+
+function isRelativeImagePath(value) {
+    const text = String(value || "").trim();
+    return text.startsWith("/") && !text.startsWith("//");
+}
+
+function isAbsoluteHttpsUrl(value) {
+    return /^https:\/\//i.test(String(value || "").trim());
+}
+
+/**
+ * Copy Mobile API fields onto an HTML/sitemap series that already exists.
+ * Sitemap rows often have an empty Image and no Description. Lobby cards
+ * often keep a relative /media/... poster. Prefer the mobile description
+ * and an absolute https poster when the HTML row is missing them.
+ */
+function fillExistingSeriesFromMobile(existing, mobileSeries) {
+    if (!existing || !mobileSeries) return existing;
+    if (!existing.programId && mobileSeries.programId) {
+        existing.programId = mobileSeries.programId;
+    }
+    if (isBlankText(existing.Description) && !isBlankText(mobileSeries.description)) {
+        existing.Description = String(mobileSeries.description).trim();
+    }
+    const existingImage = existing.Image;
+    const mobilePoster = mobileSeries.poster;
+    if (isBlankText(existingImage) && !isBlankText(mobilePoster)) {
+        existing.Image = String(mobilePoster).trim();
+    } else if (isRelativeImagePath(existingImage) && isAbsoluteHttpsUrl(mobilePoster)) {
+        existing.Image = String(mobilePoster).trim();
+    }
+    return existing;
 }
 
 async function programForSeries(seriesUrl, programId, previousVideos, logger) {
@@ -135,5 +184,6 @@ module.exports = {
     digitalVideosFromProgram,
     podcastVideosFromProgram,
     educationalEpisodesFromProgram,
-    programForSeries
+    programForSeries,
+    fillExistingSeriesFromMobile
 };

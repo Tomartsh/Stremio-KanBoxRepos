@@ -50,6 +50,23 @@ log4js.configure({
 });
 
 /**
+ * A sitemap or Mobile API episode may carry `stream`. Only a non-empty
+ * playable value should skip published-stream reuse and the page fetch.
+ * An omitted key, `undefined`, `""`, or an object without a URL must fall
+ * through so kids and teens can recover HLS from the published catalog
+ * or the episode page.
+ */
+function episodeHasPlayableStream(episode) {
+    if (!episode || !Object.prototype.hasOwnProperty.call(episode, "stream")) return false;
+    const stream = episode.stream;
+    if (typeof stream === "string") return stream.trim() !== "";
+    if (stream && typeof stream === "object") {
+        return typeof stream.url === "string" && stream.url.trim() !== "";
+    }
+    return false;
+}
+
+/**
  * BaseScraper - Abstract base class for all scrapers
  *
  * Provides common functionality:
@@ -723,8 +740,10 @@ class BaseScraper {
      * kids and teens date fallback whether this object came from the page.
      */
     async resolveEpisodeStreams(episodeId, episode, fetchStream) {
-        if (episode && Object.prototype.hasOwnProperty.call(episode, "stream")) {
-            const pageStream = episode.stream && episode.stream.url ? episode.stream : "";
+        if (episodeHasPlayableStream(episode)) {
+            const pageStream = typeof episode.stream === "string"
+                ? { url: episode.stream.trim() }
+                : episode.stream;
             return tagEducationalStream(pageStream, true);
         }
         const reused = this.reusablePublishedStream(episodeId);

@@ -8,8 +8,10 @@ const {
 const { extractEducationalStream, extractLobbySeries, collectEducationalEpisodes, applySeriesPoster } = require("./ScraperHelpers.js");
 const { supplementEducationalEpisodes, loadKidsSitemap, lastmodForEpisodeUrl } = require("./KanSitemap.js");
 const { finalizeEducationalEpisode, educationalRunStamp } = require("./educationalRelease.js");
-const { listCategory, CATEGORY, preservePublishedVideoIds } = require("./kanMobileApi.js");
-const { programForSeries, educationalEpisodesFromProgram } = require("./kanMobileCatalog.js");
+const kanMobileApi = require("./kanMobileApi.js");
+const { CATEGORY, preservePublishedVideoIds } = kanMobileApi;
+const kanMobileCatalog = require("./kanMobileCatalog.js");
+const { fillExistingSeriesFromMobile } = kanMobileCatalog;
 const BaseScraper = require("./BaseScraper.js");
 
 const log4js = require("log4js");
@@ -46,13 +48,14 @@ async function mergeMobileEducationalSeries(htmlSeries, categoryId, log) {
     const merged = Array.isArray(htmlSeries) ? htmlSeries.slice() : [];
     const seen = new Set(merged.map((series) => kidsContentUrl(series.Url).split("?")[0].replace(/\/+$/, "")));
     try {
-        const mobile = await listCategory(categoryId);
+        const mobile = await kanMobileApi.listCategory(categoryId);
         for (const series of mobile) {
             const url = String(series.url || "").split("?")[0];
             const key = url.replace(/\/+$/, "");
-            if (!url || seen.has(key)) {
+            if (!url) continue;
+            if (seen.has(key)) {
                 const existing = merged.find((item) => kidsContentUrl(item.Url).split("?")[0].replace(/\/+$/, "") === key);
-                if (existing && !existing.programId) existing.programId = series.programId;
+                fillExistingSeriesFromMobile(existing, series);
                 continue;
             }
             seen.add(key);
@@ -140,16 +143,16 @@ class KanKidsScraper extends BaseScraper {
         var seriesName = lobbySeriesName(series);
         var id = this.seriesIdFor(seriesPage, HINUKHIT.SUBPREFIX_KIDS, seriesName);
         const previousVideos = previousFromPublished(this, id);
-        const program = await programForSeries(seriesPage, series.programId, previousVideos, logger);
+        const program = await kanMobileCatalog.programForSeries(seriesPage, series.programId, previousVideos, logger);
         if (program) {
-            const mobileEpisodes = educationalEpisodesFromProgram(program);
+            const mobileEpisodes = kanMobileCatalog.educationalEpisodesFromProgram(program);
             if (mobileEpisodes.length > 0) {
                 const videosCollected = [];
                 await this.getKidsVideos(mobileEpisodes, id, subType, videosCollected);
                 const kept = preserveEducationalVideoIds(videosCollected, previousVideos, id);
                 if (kept.length > 0) {
                     const seriesTitle = seriesName || program.title;
-                    const imgUrl = series.Image || series.poster || "";
+                    const imgUrl = utils.getImageFromUrl(series.Image || series.poster || "", subType);
                     this.addToJsonObject(id, seriesTitle, seriesPage, imgUrl, series.Description || series.description || "", utils.setGenreFromString(series.Genres), kept, subType, "series");
                     logger.info(`processOneKidsSeries => Mobile API added ${seriesTitle} with ${kept.length} episodes`);
                     return { id, seriesTitle };
