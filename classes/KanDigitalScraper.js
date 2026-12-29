@@ -13,10 +13,10 @@ const { safeExecute } = require("./ScraperHelpers.js");
 const { rethrowIfKanBlocked } = require("./kanSession.js");
 const { loadPreviousCatalog } = require("./catalogGate.js");
 const { listCategory, CATEGORY } = require("./kanMobileApi.js");
-const {
-    programForSeries,
-    digitalVideosFromProgram
-} = require("./kanMobileCatalog.js");
+const mobileCatalog = require("./kanMobileCatalog.js");
+const { digitalVideosFromProgram } = mobileCatalog;
+const { normalizeSeriesLink, seriesLinkOf } = require("./seriesIdentity");
+const { programRoot, mobileTitle, matchesDigitalIdentity, reconcileDigitalObservation } = require("./kanDigitalIdentity.js");
 const {
     parseKanBoxLobby,
     selectLobbySeries,
@@ -89,6 +89,7 @@ class KanDigitalScraper extends BaseScraper {
             'total_unique': 0
         };
         this._handledThisRun = new Set();
+        this._acceptedThisRun = new Set();
     }
 
     /**
@@ -122,6 +123,8 @@ class KanDigitalScraper extends BaseScraper {
      * Main scraping logic - required by BaseScraper
      */
     async crawlContent() {
+        this._handledThisRun.clear();
+        this._acceptedThisRun.clear();
         await this.seedPreviousCatalog();
 
         await safeExecute(
@@ -433,7 +436,7 @@ class KanDigitalScraper extends BaseScraper {
 
                 // Seeded catalog rows are not duplicates. Skip only a series
                 // the Kan 11 lobby already handled in this run.
-                if (this.alreadyHandled(seriesId)) {
+                if (this.alreadyHandled(seriesId) && normalizeSeriesLink(seriesLinkOf(this._jsonObj[seriesId])) === normalizeSeriesLink(fullSeriesUrl)) {
                     logger.debug(`crawlKanBox => Duplicate found: ${seriesId} - skipping`);
                     this.deltaTracker.skipSeries();
                     duplicateCount++;
@@ -505,9 +508,11 @@ class KanDigitalScraper extends BaseScraper {
 
         var id = this.seriesIdFor(pageUrl, SUB_PREFIX, item.ImageAlt || item.TitleHint || "");
         var imgUrl = KAN_DIGITAL_IMAGE_PREFIX + item.Image;
-        this.noteHandled(id);
-
-        if (this.shouldReuseCachedSeries(id)) {
+        // Cached rows may be reused without fetching only when their identity also agrees.
+        if (this.shouldReuseCachedSeries(id) && matchesDigitalIdentity(this._jsonObj[id], {
+            id, pageUrl, titleEvidence: mobileTitle(null, item), evidenceVideos: []
+        })) {
+            this.noteHandled(id);
             const cached = this._jsonObj[id];
             const cachedName = (cached && cached.name) || title;
             const cachedCount = cached && cached.meta && cached.meta.videos ? cached.meta.videos.length : 0;
@@ -517,18 +522,24 @@ class KanDigitalScraper extends BaseScraper {
         }
 
         const mobilePreviousVideos = this.previousVideosFor(id);
-        const program = await programForSeries(pageUrl, item.programId, mobilePreviousVideos, logger);
+        // Do not trust a mismatched program hint over an explicit numeric page root.
+        const urlProgram = programRoot(pageUrl);
+        const program = item.programId && urlProgram && String(item.programId) !== urlProgram
+            ? null
+            : await mobileCatalog.programForSeries(pageUrl, item.programId, mobilePreviousVideos, logger);
         if (program) {
             const videoObj = digitalVideosFromProgram(program, id, mobilePreviousVideos);
             if (videoObj.length > 0) {
-                const seriesTitle = item.TitleHint || item.ImageAlt || program.title || title;
-                const poster = item.Image && /^https?:/i.test(item.Image) ? item.Image.split("?")[0] : (imgUrl || "");
-                this.recordSeriesDelta(id, seriesTitle, videoObj.length);
-                this.addToJsonObject(id, seriesTitle, pageUrl, poster, description || "", [], videoObj, SUBTYPE, "series");
-                this._sourceCounts[source] = (this._sourceCounts[source] || 0) + 1;
-                this._sourceCounts['total_unique'] += 1;
-                logger.info(`processOneDigitalSeries => [SOURCE: ${source}/mobile] Added series: ${seriesTitle} (URL: ${pageUrl})`);
-                return { id, title: seriesTitle, source };
+                const seriesTitle = mobileTitle(program, item);
+                const poster = item.Image && /^https?:/i.test(item.Image) ? item.Image.split("?")[0] : (item.Image ? imgUrl : "");
+                const accepted = this.commitDigitalObservation({
+                    id, title: seriesTitle, titleEvidence: seriesTitle, pageUrl, poster,
+                    description: description || "", genres: [], videos: videoObj,
+                    evidenceVideos: program.episodes.map(episode => ({ episodeLink: episode.url }))
+                }, source);
+                if (accepted) return accepted;
+                // An ambiguous mobile alias cannot replace a seeded row. HTML may still
+                // provide stronger evidence, so let the existing fallback decide.
             }
         }
 
@@ -611,6 +622,8 @@ class KanDigitalScraper extends BaseScraper {
             : { reuse: false, seasonUrls, keepUnseenSeasons: false };
 
         var videoObj = [];
+        let evidenceVideos = (parsedSeries.episodes || []).map(episode => ({ episodeLink: episode.url }));
+        if (parsedSeries.movieUrl) evidenceVideos.push({ episodeLink: parsedSeries.movieUrl });
         if (plan.reuse) {
             videoObj = previousVideos.map((video) => Object.assign({}, video));
             logger.info(`processOneDigitalSeries => Reusing ${videoObj.length} episodes for ${title || pageUrl} (series page unchanged)`);
@@ -623,6 +636,7 @@ class KanDigitalScraper extends BaseScraper {
                 plan.seasonUrls
             );
             const episodes = collected.episodes || [];
+            evidenceVideos = evidenceVideos.concat(episodes.map(episode => ({ episodeLink: episode.url })));
             let scraped = [];
             if (episodes.length > 0) {
                 scraped = carryPreviousEpisodeFields(this.videosFromParsedEpisodes(episodes, id), previousVideos);
@@ -661,14 +675,39 @@ class KanDigitalScraper extends BaseScraper {
             // last minute checks before add the series
             //check that we have a valid name for the series
 
-            this.recordSeriesDelta(id, title, videoObj.length);
-            this.addToJsonObject(id, title, pageUrl, imgUrl,description,genres,videoObj,SUBTYPE,"series");
-            // Track which source this series came from
-            this._sourceCounts[source] = (this._sourceCounts[source] || 0) + 1;
-            this._sourceCounts['total_unique'] += 1;
-            logger.info(`processOneDigitalSeries => [SOURCE: ${source}] Added series: ${title} (URL: ${pageUrl})`);
-            return { id, title, source };
+            return this.commitDigitalObservation({
+                id, title, titleEvidence: picked.source === "previous" ? "" : title, pageUrl,
+                poster: imgUrl, description, genres, videos: videoObj, evidenceVideos
+            }, source);
         }
+    }
+
+    /**
+     * Commit synchronously: parallel mobile/HTML jobs may finish in either order.
+     * The existing seeded row is the canonical anchor; a subsequent valid alias
+     * adds episodes to the already accepted row instead of replacing it.
+     */
+    commitDigitalObservation(candidate, source) {
+        const id = candidate.id;
+        const anchor = this._jsonObj[id] || (this._previousById && this._previousById.get(id));
+        const duplicate = this._acceptedThisRun.has(id);
+        const row = reconcileDigitalObservation(anchor, candidate, duplicate, this._previousById?.get(id));
+        if (!row) {
+            logger.warn(`KanDigital => Unvalidated identity or invalid title for ${id}; retaining accepted catalog row`);
+            return null;
+        }
+        this.noteHandled(id);
+        this._acceptedThisRun.add(id);
+        this.recordSeriesDelta(id, row.title, row.videos.length);
+        this.addToJsonObject(id, row.title, row.pageUrl, row.poster, row.description, row.genres, row.videos, SUBTYPE, "series");
+        if (duplicate) {
+            this._sourceCounts.skipped_duplicate += 1;
+            logger.info(`KanDigital => Consolidated validated alias for ${id}: ${row.videos.length} episodes`);
+        } else {
+            this._sourceCounts[source] = (this._sourceCounts[source] || 0) + 1;
+            this._sourceCounts.total_unique += 1;
+        }
+        return { id, title: row.title, source };
     }
 
     /**
