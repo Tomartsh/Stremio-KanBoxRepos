@@ -10,7 +10,7 @@ function seriesRow(id, videoCount) {
     return {
         id,
         name: id,
-        link: `https://www.kan.org.il/content/kan/kan-11/${id}/`,
+        link: `https://www.kan.org.il/content/kan/kan-11/${id.replace(/^il_kan_digital_/, "p-")}/`,
         meta: {
             id,
             name: id,
