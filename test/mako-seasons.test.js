@@ -11,6 +11,7 @@ utilities.fetchData = async url => {
     }
     return { channelId: "c", menu: [{ vods: [{ componentLayout: "vod", title: "episode", extraInfo: "פרק 1@01.01.26" }] }] };
 };
+utilities.fetchDataResult = async url => ({ doc: await utilities.fetchData(url), timeout: false, error: null });
 const MakoScraper = require("../classes/MakoScraper");
 
 // Runs processSeries on a season list as Mako returns it, and gives each season's
