@@ -8,7 +8,7 @@ const {
     PREFIX,
     TMDB
 } = require("./constants");
-const {fetchData, sleeperTimer, DeltaTracker, updateDatabaseFromJSON} = require("./utilities.js");
+const {fetchData, fetchDataResult, sleeperTimer, DeltaTracker, updateDatabaseFromJSON} = require("./utilities.js");
 const {
     MAKO_BLOCK_RETRY_MS,
     MAKO_REFERER,
@@ -104,9 +104,21 @@ class MakoScraper {
      */
     async fetchMakoJson(url) {
         const headers = makoJsonHeaders(url);
-        let data = await fetchData(url, true, {}, headers);
+        const result = await fetchDataResult(url, true, {}, headers);
+        let data = result.doc;
         if (this.isValidJsonResponse(data) && typeof data === "object") {
             return data;
+        }
+
+        // A missing page is not necessarily an access block. Preserve the
+        // conservative path when the 404 response itself signals a challenge.
+        const error = result.error;
+        const status = Number(error?.statusCode ?? error?.response?.status);
+        const body = error?.response?.data ?? error?.response?.body;
+        if (status === 404 &&
+            !isMakoRadwareBlock({ status, body, asJson: false })) {
+            logger.warn("fetchMakoJson => Page not found (404); skipping missing page");
+            return null;
         }
 
         logger.warn(`fetchMakoJson => Possible Radware block for ${url}, retrying once after ${MAKO_BLOCK_RETRY_MS}ms`);

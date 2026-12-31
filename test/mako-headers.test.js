@@ -19,6 +19,13 @@ utilities.fetchData = async (url, asJson, params, headers) => {
     fetchCalls.push({ url, asJson, params, headers });
     return fetchImpl(url, asJson, params, headers);
 };
+utilities.fetchDataResult = async (url, asJson, params, headers) => {
+    try {
+        return { doc: await utilities.fetchData(url, asJson, params, headers), timeout: false, error: null };
+    } catch (error) {
+        return { doc: null, timeout: false, error };
+    }
+};
 utilities.sleeperTimer = async () => {};
 const MakoScraper = require("../classes/MakoScraper");
 
@@ -194,6 +201,35 @@ test("a successful Mako JSON fetch is not retried", async () => {
     const data = await scraper.fetchMakoJson(CATALOG_URL);
     assert.equal(data.items[0].title, "ok");
     assert.equal(fetchCalls.length, 1);
+});
+
+test("an ordinary 404 is a missing page, not a challenge or retry", async () => {
+    fetchCalls.length = 0;
+    fetchImpl = async () => {
+        const error = new Error("HTTP 404");
+        error.statusCode = 404;
+        error.response = { status: 404, data: "<html><body>Page not found</body></html>" };
+        throw error;
+    };
+    const scraper = new MakoScraper();
+    assert.equal(await scraper.fetchMakoJson(SERIES_URL), null);
+    assert.equal(fetchCalls.length, 1);
+});
+
+test("a 404 with explicit access denial retains the conservative challenge path", async () => {
+    fetchCalls.length = 0;
+    let attempts = 0;
+    fetchImpl = async () => {
+        if (++attempts === 1) {
+            const error = new Error("HTTP 404");
+            error.response = { status: 404, data: "<html><body>Access denied</body></html>" };
+            throw error;
+        }
+        return { items: [] };
+    };
+    const scraper = new MakoScraper();
+    assert.deepEqual(await scraper.fetchMakoJson(SERIES_URL), { items: [] });
+    assert.equal(fetchCalls.length, 2);
 });
 
 test("an HTML Radware answer is retried once with the same Chrome JSON headers", async () => {
