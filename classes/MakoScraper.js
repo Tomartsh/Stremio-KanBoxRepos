@@ -5,8 +5,7 @@ const utils = require("./utilities.js");
 const {
     LOG4JS,
     MAKO,
-    PREFIX,
-    TMDB
+    PREFIX
 } = require("./constants");
 const {fetchData, fetchDataResult, sleeperTimer, DeltaTracker, updateDatabaseFromJSON} = require("./utilities.js");
 const {
@@ -463,66 +462,18 @@ class MakoScraper {
     }
 
     /**
-     * Try multiple methods to get episode release date
-     * Fallback chain: TMDB (by ID) -> TMDB (by S/E) -> extraInfo -> HTML page scraping
-     * TMDB is prioritized as it's more reliable than Mako's extraInfo
+     * Reuse the already fetched TMDB episode metadata before Mako fallbacks.
      */
-    async getEpisodeReleaseDate(episode, episodeId, episodePage, tmdbSeriesId, tmdbEpisodeId, seasonNum, episodeNum) {
-
-        // Method 1: Try TMDB API with episode ID (most efficient if we have it)
-        if (tmdbEpisodeId) {
-            try {
-                logger.debug(`🔍 ${episodeId}: Trying TMDB API with episode ID ${tmdbEpisodeId}...`);
-
-                const tmdbUrl = `https://api.themoviedb.org/3/tv/episode/${tmdbEpisodeId}?api_key=${this._tmdbApiKey}&language=he`;
-                const response = await fetch(tmdbUrl);
-
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data.air_date) {
-                        const airDate = new Date(data.air_date);
-                        if (!isNaN(airDate.getTime())) {
-                            logger.info(`✅ ${episodeId}: Date from TMDB (by ID): ${airDate.toISOString().substring(0, 10)}`);
-                            return airDate.toISOString();
-                        }
-                    }
-                }
-                logger.debug(`⚠️  ${episodeId}: TMDB (by ID): No air_date found`);
-            } catch (error) {
-                logger.debug(`⚠️  ${episodeId}: TMDB (by ID) error: ${error.message}`);
+    async getEpisodeReleaseDate(episode, episodeId, episodePage, tmdbEpisodeMetadata) {
+        if (tmdbEpisodeMetadata?.air_date) {
+            const airDate = new Date(tmdbEpisodeMetadata.air_date);
+            if (!isNaN(airDate.getTime())) {
+                logger.info(episodeId + ": Date from TMDB: " + airDate.toISOString().substring(0, 10));
+                return airDate.toISOString();
             }
         }
 
-        // Method 2: Try TMDB API with series/season/episode numbers
-        if (tmdbSeriesId) {
-            tmdbEpisodeId = await this.tmdbHelper.searchTMDBEpisode(tmdbSeriesId, seasonNum, episodeNum);
-            if (tmdbEpisodeId) {
-                try {
-                    logger.debug(`🔍 ${episodeId}: Trying TMDB API for S${seasonNum}E${episodeNum}...`);
-
-                    const tmdbUrl = `https://api.themoviedb.org/3/tv/episode/${tmdbEpisodeId}?api_key=${this._tmdbApiKey}&language=he`;
-                    const response = await fetch(tmdbUrl);
-
-                    if (response.ok) {
-                        const data = await response.json();
-                        if (data.air_date) {
-                            const airDate = new Date(data.air_date);
-                            if (!isNaN(airDate.getTime())) {
-                                logger.info(`✅ ${episodeId}: Date from TMDB (by S/E): ${airDate.toISOString().substring(0, 10)}`);
-                                return airDate.toISOString();
-                            }
-                        }
-                    }
-                    logger.debug(`⚠️  ${episodeId}: TMDB (by S/E): No air_date found`);
-                } catch (error) {
-                    logger.debug(`⚠️  ${episodeId}: TMDB (by S/E) error: ${error.message}`);
-                }
-            }
-        } else {
-            logger.debug(`⏭️  ${episodeId}: TMDB not enabled or no series ID`);
-        }
-
-        // Method 3: Try extraInfo from Mako API (less reliable than TMDB)
+        // Method 2: Try extraInfo from Mako API (less reliable than TMDB)
         if (episode.extraInfo) {
             const parsedDate = this.parseExtraInfoDate(episode.extraInfo);
 
@@ -536,7 +487,7 @@ class MakoScraper {
             logger.debug(`🔍 ${episodeId}: No extraInfo field, trying next fallback...`);
         }
 
-        // Method 4: Try fetching episode page and extracting date from HTML
+        // Method 3: Try fetching episode page and extracting date from HTML
         try {
             logger.debug(`🔍 ${episodeId}: Trying HTML page scraping...`);
 
@@ -607,22 +558,15 @@ class MakoScraper {
             const vcmid = episode.itemVcmId;
             const episodePage = MAKO.URL_BASE + episode.pageUrl;
 
-            // Search TMDB for this episode FIRST (needed for date lookup)
-            let tmdbEpisodeId = null;
-            tmdbEpisodeId = await this.tmdbHelper.searchTMDBEpisode(tmdbSeriesId, parseInt(seasonId), episodeNo);
-            if (tmdbEpisodeId) {
-                logger.debug(`getEpisode => Found TMDB episode ID ${tmdbEpisodeId} for ${episodeId}`);
-            }
+            // One authenticated episode request supplies both ID and air date.
+            const tmdbEpisodeMetadata = await this.tmdbHelper.getEpisodeMetadata(
+                tmdbSeriesId, parseInt(seasonId), episodeNo
+            );
+            const tmdbEpisodeId = tmdbEpisodeMetadata?.id ?? null;
 
-            // Try multiple methods to get release date
+            // Try multiple methods to get release date, without querying TMDB again.
             const episodeReleased = await this.getEpisodeReleaseDate(
-                episode,
-                episodeId,
-                episodePage,
-                tmdbSeriesId,
-                tmdbEpisodeId,
-                parseInt(seasonId),
-                episodeNo
+                episode, episodeId, episodePage, tmdbEpisodeMetadata
             );
 
             // Fetch episode data (this has the media/CDN info)
